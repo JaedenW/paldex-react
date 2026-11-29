@@ -181,7 +181,7 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
       {spots.length > 0 && (
         <Panel title="Best places to look">
           <p className="mb-3 text-sm text-pw-muted">
-            The areas with the most spawn points, busiest first.
+            The areas with the most spawn points, busiest first on each map.
           </p>
           <ol className="grid-fluid [--min:15rem]">
             {spots.map((s, i) => (

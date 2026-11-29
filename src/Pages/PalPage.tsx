@@ -81,7 +81,10 @@ export default function PalPage() {
     const onKey = (e: KeyboardEvent) => {
       if (
         e.defaultPrevented || // the map uses the arrow keys itself
-        (e.target as HTMLElement).matches('input, select, textarea') ||
+        // typing, or inside the menu drawer or another dialog
+        (e.target as HTMLElement).closest(
+          'input, select, textarea, [contenteditable], [role="dialog"]'
+        ) ||
         e.metaKey ||
         e.ctrlKey ||
         e.altKey // Alt+arrow is the browser's back and forward

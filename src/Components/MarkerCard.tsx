@@ -27,6 +27,8 @@ export default function MarkerCard({
   onClose: () => void;
 }) {
   const [note, setNote] = React.useState('');
+  const noteTimer = React.useRef<number | undefined>(undefined);
+  React.useEffect(() => () => window.clearTimeout(noteTimer.current), []);
   const def = layerById.get(marker.layer);
   const pal = marker.pal ? palById.get(marker.pal) : undefined;
   const coords = `${marker.x}, ${marker.y}`;
@@ -38,7 +40,9 @@ export default function MarkerCard({
     } catch {
       setNote('Copying isn’t available here');
     }
-    window.setTimeout(() => setNote(''), 1800);
+    // a newer copy gets its own full time on screen
+    window.clearTimeout(noteTimer.current);
+    noteTimer.current = window.setTimeout(() => setNote(''), 1800);
   };
 
   const coordsBadge = (
