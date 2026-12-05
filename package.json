@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.21"
+  },
   "scripts": {
     "start": "vite",
     "dev": "vite",
@@ -12,12 +15,13 @@
     "lint": "oxlint src scripts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "scrape": "node scripts/scrape-pals.ts && node scripts/scrape-worldmap.ts && node scripts/scrape-gear.ts && node scripts/scrape-obtain.ts",
-    "scrape:crawl": "node scripts/paldb-crawl.ts",
-    "scrape:obtain": "node scripts/scrape-obtain.ts",
-    "scrape:worldmap": "node scripts/scrape-worldmap.ts",
-    "scrape:gear": "node scripts/scrape-gear.ts",
-    "audit": "node scripts/audit.ts"
+    "scrape": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-pals.ts && node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-worldmap.ts && node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-gear.ts && node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-obtain.ts && npm run format:data",
+    "scrape:crawl": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/paldb-crawl.ts",
+    "scrape:obtain": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-obtain.ts && npm run format:data",
+    "scrape:worldmap": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-worldmap.ts && npm run format:data",
+    "scrape:gear": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-gear.ts && npm run format:data",
+    "audit": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/audit.ts",
+    "format:data": "prettier --write --log-level warn \"src/data/*.json\""
   },
   "dependencies": {
     "react": "^19.3.1",

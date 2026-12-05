@@ -566,6 +566,7 @@ const WorldMap = React.forwardRef<
       if (!awakeRef.current) return; // let the page scroll past
       e.preventDefault();
       cancelAnimationFrame(flyRef.current);
+      setHover(undefined); // the marker it pointed at is moving
       const rect = canvas.getBoundingClientRect();
       setView(
         zoomed(
@@ -712,6 +713,7 @@ const WorldMap = React.forwardRef<
     if (run) {
       e.preventDefault();
       cancelAnimationFrame(flyRef.current);
+      setHover(undefined);
       run();
     }
   };

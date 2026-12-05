@@ -169,6 +169,16 @@ describe('planCrafting', () => {
     });
     expect(plan.raw).toEqual([{ name: 'Medium Soul', qty: 1 }]);
   });
+
+  it('treats upgraded Crushers as conversion benches too', () => {
+    const plan = planCrafting('Fiber', 1, {
+      recipesOf: () => [
+        recipe('Fiber', [['Wood', 1]], { station: 'Refrigerated Crusher' }),
+      ],
+    });
+    expect(plan.steps).toEqual([]);
+    expect(plan.raw).toEqual([{ name: 'Fiber', qty: 1 }]);
+  });
 });
 
 describe('recipe variants', () => {
@@ -277,5 +287,23 @@ describe('flowLayout', () => {
       ['Gear', 'Ingot'],
       ['Machine'],
     ]);
+  });
+
+  it('lays out recipes that lead back to themselves without recursing forever', () => {
+    // two items made from each other, as Pal Souls of neighbouring sizes are
+    const loop = new Map([
+      ['Big', [recipe('Big', [['Little', 2]], { station: 'Bench' })]],
+      ['Little', [recipe('Little', [['Big', 1]], { station: 'Bench' })]],
+    ]);
+    const plan = planCrafting('Big', 1, {
+      recipesOf: (n) => loop.get(n) ?? [],
+    });
+    const layout = flowLayout(plan);
+    expect(
+      layout.columns
+        .flat()
+        .map((n) => n.id)
+        .sort()
+    ).toEqual(['Big', 'Little']);
   });
 });

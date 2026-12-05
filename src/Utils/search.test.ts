@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchScore, search } from './search';
+import { isPalNumber, matchScore, search } from './search';
 
 describe('matchScore', () => {
   it('ranks exact over prefix over word start over substring', () => {
@@ -20,10 +20,25 @@ describe('matchScore', () => {
   });
 });
 
+describe('isPalNumber', () => {
+  it('ignores #, leading zeros and letter case', () => {
+    for (const q of ['005B', '#005b', '5b', '05B'])
+      expect(isPalNumber('005B', q)).toBe(true);
+    expect(isPalNumber('005', '5')).toBe(true);
+    expect(isPalNumber('005B', '5')).toBe(false);
+    expect(isPalNumber('050', '5')).toBe(false);
+  });
+
+  it('only matches searches that start with a digit', () => {
+    expect(isPalNumber('005B', 'b')).toBe(false);
+  });
+});
+
 describe('search', () => {
   it('finds a Pal by name and by Paldeck number', () => {
     expect(search('lamball')[0].to).toBe('/pal/lamball');
     expect(search('#001')[0].to).toBe('/pal/lamball');
+    expect(search('1')[0].to).toBe('/pal/lamball');
   });
 
   it('returns nothing for an empty query', () => {

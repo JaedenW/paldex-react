@@ -102,7 +102,7 @@ points on the wiki yet; their tab shows the wiki's text and any boss locations. 
 ```bash
 npm run scrape:crawl                  # fill the page cache in one go (optional)
 npm run scrape                        # everything below, in order
-node scripts/scrape-pals.ts --no-images  # Pal data only, no pictures
+node --use-env-proxy scripts/scrape-pals.ts --no-images  # Pal data only, no pictures
 npm run scrape:worldmap               # map markers and pictures
 npm run scrape:gear                   # items, recipes, buildings, tech and icons
 npm run scrape:obtain                 # spawn points and where to find each Pal
@@ -112,6 +112,9 @@ npm run audit                         # look for gaps and check against the wiki
 Pages from paldb.cc are cached in `.cache/paldb` (a few at a time, backing off if
 the site asks), so only the first run downloads them. Add `--refresh` after a game
 update. The scrapers exit with an error if far fewer rows come back than expected.
+The npm scripts format the JSON they write with Prettier, so a fresh scrape only
+shows what changed, and pass `--use-env-proxy` so Node's `fetch` honours
+`HTTPS_PROXY` where there is one (Node 22.21 or newer).
 
 The data covers the game version paldb.cc shows, recorded in `src/data/meta.json`
 and shown in the footer. Items the game doesn't use, or the wiki flags as unused,

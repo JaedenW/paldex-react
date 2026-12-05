@@ -5,7 +5,7 @@ import ElementBadge from './ElementBadge';
 import PalImage from './PalImage';
 import { SectionLabel } from './ui';
 import { palById, pals } from '../data';
-import { matchScore } from '../Utils/search';
+import { isPalNumber, matchScore } from '../Utils/search';
 import type { Pal } from '../types';
 
 function PalOption({ pal }: { pal: Pal }) {
@@ -29,8 +29,7 @@ export function suggestPals(query: string): Pal[] {
   return pals
     .map((p) => ({
       p,
-      score:
-        p.number.toLowerCase() === q.toLowerCase() ? 5 : matchScore(p.name, q),
+      score: isPalNumber(p.number, q) ? 5 : matchScore(p.name, q),
     }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name))

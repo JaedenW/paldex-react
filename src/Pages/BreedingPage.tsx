@@ -119,11 +119,14 @@ function Calculator({
   const b = palById.get(params.get('b') ?? '');
 
   // A parent starts with the passives its species always has; picking some replaces that.
-  // Ids that don't exist (from an edited link) are dropped.
+  // Ids that don't exist (from an edited link) are dropped, and so is anything past
+  // what a Pal can have.
   const validPassives = (ids: string[]) =>
-    ids.filter((id) => passiveById.has(id));
+    ids.filter((id) => passiveById.has(id)).slice(0, MAX_PARENT_PASSIVES);
   const validSkills = (ids: string[]) =>
-    ids.filter((id) => inheritable.some((s) => s.id === id));
+    ids
+      .filter((id) => inheritable.some((s) => s.id === id))
+      .slice(0, MAX_PARENT_SKILLS);
   const passivesA = validPassives(
     readList(params.get('pa')) ?? innatePassives(a)
   );
