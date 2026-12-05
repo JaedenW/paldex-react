@@ -779,8 +779,9 @@ const WorldMap = React.forwardRef<
           </span>
         </div>
       )}
+      {/* the position under the pointer, so only for a mouse or trackpad */}
       <div
-        className="pointer-events-none absolute bottom-1.5 left-2 z-10 rounded bg-pw-deep/80 px-1.5 py-0.5 font-mono text-[11px] text-white/80"
+        className="pointer-events-none absolute bottom-1.5 left-2 z-10 hidden rounded bg-pw-deep/80 px-1.5 py-0.5 font-mono text-[11px] text-white/80 pointer-fine:block"
         aria-hidden="true"
       >
         X, Y <span ref={coordsRef}>–</span>

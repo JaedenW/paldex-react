@@ -32,6 +32,9 @@ const SORTS = {
 const PAGE_SIZE = 96;
 // 400+ near-identical upgrade schematics would bury everything else
 const HIDDEN_BY_DEFAULT = 'Schematic';
+const SCHEMATIC_COUNT = items.filter(
+  (i) => i.type === HIDDEN_BY_DEFAULT
+).length;
 
 const types = [...new Set(items.map((i) => i.type))].sort();
 
@@ -115,12 +118,15 @@ export default function ItemsPage() {
           className="ml-auto hidden text-sm text-pw-muted sm:inline"
           aria-live="polite"
         >
-          {list.length.toLocaleString()} item{list.length === 1 ? '' : 's'}
+          {list.length === items.length
+            ? `${items.length.toLocaleString()} items`
+            : `Showing ${list.length.toLocaleString()} of ${items.length.toLocaleString()}`}
         </span>
       </Toolbar>
       {!type && !query && (
         <p className="-mt-1 mb-3 text-xs text-pw-muted">
-          Upgrade schematics are hidden. Pick the Schematic type to see them.
+          {SCHEMATIC_COUNT.toLocaleString()} upgrade schematics are hidden. Pick
+          the Schematic type to see them.
         </p>
       )}
 

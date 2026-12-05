@@ -51,7 +51,7 @@
     "partnerSkill": {
       "name": "Fluffy Shield",
       "type": "Defense",
-      "description": "When activated, equips to the player and becomes a shield. Sometimes drops when assigned to ."
+      "description": "When activated, equips to the player and becomes a shield. Sometimes drops Wool when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -189,7 +189,7 @@
     "partnerSkill": {
       "name": "Cat Helper",
       "type": "Weight Down",
-      "description": "While in party, helps carry supplies, increasing the player's max carrying capacity by . (Does not stack)"
+      "description": "While in party, Cattiva helps carry supplies, increasing the player's max carrying capacity by (100~200). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -319,7 +319,7 @@
     "partnerSkill": {
       "name": "Egg Layer",
       "type": "Farming",
-      "description": "Sometimes lays an when assigned to ."
+      "description": "Sometimes lays an Egg when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -595,7 +595,7 @@
     "partnerSkill": {
       "name": "Surfing Slam",
       "type": "Attack Charge",
-      "description": "When activated, body surfs towards an enemy and slams into them."
+      "description": "When activated, Fuack body surfs towards an enemy and slams into them."
     },
     "activeSkills": [
       {
@@ -733,7 +733,7 @@
     "partnerSkill": {
       "name": "Fire Tackle",
       "type": "Attack Charge",
-      "description": "When activated, fire surfs towards an enemy and slams into them."
+      "description": "When activated, Fuack Ignis fire surfs towards an enemy and slams into them."
     },
     "activeSkills": [
       {
@@ -875,7 +875,7 @@
     "partnerSkill": {
       "name": "Dig Here!",
       "type": "Farming",
-      "description": "Sometimes digs up items from the ground when assigned to ."
+      "description": "Sometimes digs up items from the ground when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -1011,7 +1011,7 @@
     "partnerSkill": {
       "name": "Zephyr Glider",
       "type": "Glider",
-      "description": "While in party, modifies the performance of the equipped glider. and extends the duration of high-speed gliding."
+      "description": "While in party, modifies the performance of the equipped glider. Prevents fall damage and extends the duration of high-speed gliding."
     },
     "activeSkills": [
       {
@@ -1142,7 +1142,7 @@
     "partnerSkill": {
       "name": "Jolt Glider",
       "type": "Glider",
-      "description": "While in party, modifies the performance of the equipped glider. and extends the duration of high-speed gliding."
+      "description": "While in party, modifies the performance of the equipped glider. Prevents fall damage and extends the duration of high-speed gliding."
     },
     "activeSkills": [
       {
@@ -1272,7 +1272,7 @@
     "partnerSkill": {
       "name": "Fluffy Wool",
       "type": "Neutral Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Attack of Neutral Pals by (15~30)%. (Does not stack) Sometimes drops Wool when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -1404,7 +1404,7 @@
     "partnerSkill": {
       "name": "Leap Stance",
       "type": "Frog Jump",
-      "description": "When activated, channels its loyalty and puffs up its abdomen to store energy. Climbing on top will propel the player high into the air. While airborne, the player's Attack is increased by ."
+      "description": "When activated, Croajiro channels its loyalty and puffs up its abdomen to store energy. Climbing on top will propel the player high into the air. While airborne, the player's Attack is increased by (50~86)%."
     },
     "activeSkills": [
       {
@@ -1542,7 +1542,7 @@
     "partnerSkill": {
       "name": "Shadow Stance",
       "type": "Frog Jump",
-      "description": "When activated, channels its loyalty and puffs up its abdomen to store energy. Climbing on top will propel the player high into the air. While in party, increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "When activated, Croajiro Noct channels its loyalty and puffs up its abdomen to store energy. Climbing on top will propel the player high into the air. While in party, increases damage dealt by Player and Pals' Dark attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -1685,7 +1685,7 @@
     "partnerSkill": {
       "name": "Herbil Pulse",
       "type": "HP Recovery",
-      "description": "While in party, uses its healing powers to of the player's Max Health when incapacitated."
+      "description": "While in party, Herbil uses its healing powers to restore (30~60)% of the player's Max Health when incapacitated."
     },
     "activeSkills": [
       {
@@ -1820,7 +1820,7 @@
     "partnerSkill": {
       "name": "Soothing Shower",
       "type": "Heal",
-      "description": "While in party, restores of the player's Health when Health falls below 30%. (Does not stack) (120-second cooldown after activation)"
+      "description": "While in party, restores (20~40)% of the player's Health when Health falls below 30%. (Does not stack) (120-second cooldown after activation)"
     },
     "activeSkills": [
       {
@@ -1949,7 +1949,7 @@
     "partnerSkill": {
       "name": "Logging Assistance",
       "type": "Wood Drop Boost",
-      "description": "While in party, improves logging efficiency by and reduces weight of by . (Does not stack)"
+      "description": "While in party, improves logging efficiency by (30~50)% and reduces weight of all types of wood by (40~60)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -2092,7 +2092,7 @@
     "partnerSkill": {
       "name": "Best Boy",
       "type": "Attack Speed Combat",
-      "description": "While in party, increases the player's damage by . (Does not stack)"
+      "description": "While in party, increases the player's melee weapon damage by (10~35)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -2226,7 +2226,7 @@
     "partnerSkill": {
       "name": "Happy Clover",
       "type": "Gathering Boost",
-      "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While at a base, increases the Gathering Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -2355,7 +2355,7 @@
     "partnerSkill": {
       "name": "Jolt Bomb",
       "type": "Equip",
-      "description": "When activated, equips to the player to be thrown at an enemy, causing an explosion upon impact."
+      "description": "When activated, equips Jolthog to the player to be thrown at an enemy, causing an Electric explosion upon impact."
     },
     "activeSkills": [
       {
@@ -2484,7 +2484,7 @@
     "partnerSkill": {
       "name": "Cold Bomb",
       "type": "Equip",
-      "description": "When activated, equips to the player to be thrown at an enemy, causing an explosion upon impact."
+      "description": "When activated, equips Jolthog Cryst to the player to be thrown at an enemy, causing an Ice explosion upon impact."
     },
     "activeSkills": [
       {
@@ -2616,7 +2616,7 @@
     "partnerSkill": {
       "name": "Caffeine Inoculation",
       "type": "Self Boost",
-      "description": "When activated, chugs an entire energy drink, increasing its Movement Speed and Work Speed by . Sometimes drops when assigned to ."
+      "description": "When activated, Depresso chugs an entire energy drink, increasing its Movement Speed and Work Speed by (100~900)%. Sometimes drops Venom Gland when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -2748,7 +2748,7 @@
     "partnerSkill": {
       "name": "Pengullet Launcher",
       "type": "Equip",
-      "description": "When activated, the player equips a to fire as ammunition. explodes on impact and is incapacitated."
+      "description": "When activated, the player equips a Rocket Launcher to fire Pengullet as ammunition. Pengullet explodes on impact and is incapacitated."
     },
     "activeSkills": [
       {
@@ -2886,7 +2886,7 @@
     "partnerSkill": {
       "name": "Pengullet Lux Launcher",
       "type": "Equip",
-      "description": "When activated, the player equips a to fire as ammunition. explodes on impact and is incapacitated."
+      "description": "When activated, the player equips a Rocket Launcher to fire Pengullet Lux as ammunition. Pengullet Lux explodes on impact and is incapacitated."
     },
     "activeSkills": [
       {
@@ -3025,7 +3025,7 @@
     "partnerSkill": {
       "name": "Brave Sailor",
       "type": "Drop Boost",
-      "description": "While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "While in party, Fire Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -3182,7 +3182,7 @@
     "partnerSkill": {
       "name": "Unyielding Storm Commander",
       "type": "Weak Point Damage Up",
-      "description": "While in party, increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "While in party, increases damage dealt by Player and Pals' Water attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -3317,7 +3317,7 @@
     "partnerSkill": {
       "name": "Dark Knowledge",
       "type": "Dark Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack)"
+      "description": "While in party, increases Attack of Dark Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -3458,7 +3458,7 @@
     "partnerSkill": {
       "name": "Pacapaca Wool",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases 's Defense and Movement Speed. Sometimes drops when assigned to ."
+      "description": "Can be ridden. While in party, increases Kingpaca's Defense and Movement Speed. Sometimes drops Wool when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -3593,7 +3593,7 @@
     "partnerSkill": {
       "name": "King of Muscles",
       "type": "Mount",
-      "description": "Can be ridden. This Pal's Defense and Movement Speed increase by for each in party."
+      "description": "Can be ridden. This Pal's Defense and Movement Speed increase by (5~14)% for each Melpaca in party."
     },
     "activeSkills": [
       {
@@ -3790,7 +3790,7 @@
     "partnerSkill": {
       "name": "Coldhearted King",
       "type": "Mount",
-      "description": "Can be ridden. This Pal's Defense and Movement Speed increase by for each in party."
+      "description": "Can be ridden. This Pal's Defense and Movement Speed increase by (5~14)% for each Melpaca in party."
     },
     "activeSkills": [
       {
@@ -3937,7 +3937,7 @@
     "partnerSkill": {
       "name": "Dream Chaser",
       "type": "Follower",
-      "description": "While in party, appears near the player. Attacks hostile enemies with magic bullets. These bullets will not reduce the target's Health below 1."
+      "description": "While in party, appears near the player. Attacks hostile enemies with Dark magic bullets. These bullets will not reduce the target's Health below 1."
     },
     "activeSkills": [
       {
@@ -4076,7 +4076,7 @@
     "partnerSkill": {
       "name": "Cheery Rifle",
       "type": "Shooter",
-      "description": "When activated, will mercilessly fire an assault rifle at nearby enemies for a limited time."
+      "description": "When activated, Tanzee will mercilessly fire an assault rifle at nearby enemies for a limited time."
     },
     "activeSkills": [
       {
@@ -4208,7 +4208,7 @@
     "partnerSkill": {
       "name": "Chipper Chimp Gunfire",
       "type": "Shooter",
-      "description": "When activated, will mercilessly fire a assault rifle at nearby enemies for a limited time."
+      "description": "When activated, Tanzee Ignis will mercilessly fire a Fire assault rifle at nearby enemies for a limited time."
     },
     "activeSkills": [
       {
@@ -4343,7 +4343,7 @@
     "partnerSkill": {
       "name": "Kuudere",
       "type": "Detection",
-      "description": "When activated, detects the location of nearby ."
+      "description": "When activated, detects the location of nearby Pal Effigies."
     },
     "activeSkills": [
       {
@@ -4481,7 +4481,7 @@
     "partnerSkill": {
       "name": "Magma Tears",
       "type": "Farming",
-      "description": "While in party, recovers Health of the player and Party Pals by per second outside of combat. (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, recovers Health of the player and Party Pals by (0.1~0.5)% per second outside of combat. (Does not stack) Sometimes drops Flame Organ when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -4617,7 +4617,7 @@
     "partnerSkill": {
       "name": "Tiny Spark",
       "type": "Fire Boost",
-      "description": "While in party, increases Defense of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Defense of Fire Pals by (15~30)%. (Does not stack) Sometimes drops Flame Organ when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -4753,7 +4753,7 @@
     "partnerSkill": {
       "name": "Gold Digger",
       "type": "Farming",
-      "description": "Sometimes digs up when assigned to ."
+      "description": "Sometimes digs up Gold Coin when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -4889,7 +4889,7 @@
     "partnerSkill": {
       "name": "Icy Whispers",
       "type": "Farming",
-      "description": "Sometimes drops when assigned to ."
+      "description": "Sometimes drops Ice Organ when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -5024,7 +5024,7 @@
     "partnerSkill": {
       "name": "Hard Head",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, increases efficiency of destroying Stone by ."
+      "description": "Can be ridden. While mounted, increases efficiency of destroying Stone by (500~2000)%."
     },
     "activeSkills": [
       {
@@ -5723,7 +5723,7 @@
     "partnerSkill": {
       "name": "Mining Assistance",
       "type": "Mining",
-      "description": "While in party, improves player mining efficiency by and reduces weight by . (Does not stack)"
+      "description": "While in party, improves player mining efficiency by (30~60)% and reduces Stone weight by (80~100)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -5856,7 +5856,7 @@
     "partnerSkill": {
       "name": "Guardian of the Forest",
       "type": "Mount",
-      "description": "Can be ridden. Can perform a while mounted and increases lumbering efficiency by ."
+      "description": "Can be ridden. Can perform a double jump while mounted and increases lumbering efficiency by (220~500)%."
     },
     "activeSkills": [
       {
@@ -6060,7 +6060,7 @@
     "partnerSkill": {
       "name": "Guardian of the Golden Forest",
       "type": "Mount",
-      "description": "Can be ridden. Can perform a while mounted. While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "Can be ridden. Can perform a double jump while mounted. While at a base, increases the Lumbering Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -6420,7 +6420,7 @@
     "partnerSkill": {
       "name": "Berry Picker",
       "type": "Party Feeding",
-      "description": "Sometimes drops from its back when assigned to . While in party, restores Pal's Hunger to the Pal with the lowest Hunger every 5 minutes. (Does not stack)"
+      "description": "Sometimes drops Red Berries from its back when assigned to Ranch. While in party, restores (100~200) Pal's Hunger to the Pal with the lowest Hunger every 5 minutes. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -6562,7 +6562,7 @@
     "partnerSkill": {
       "name": "Venom Picker",
       "type": "Party Feeding",
-      "description": "Sometimes drops from its back when assigned to . While in party, restores Pal's Hunger to the Pal with the lowest Hunger every 5 minutes. (Does not stack)"
+      "description": "Sometimes drops Venom Gland from its back when assigned to Ranch. While in party, restores (100~200) Pal's Hunger to the Pal with the lowest Hunger every 5 minutes. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -6716,7 +6716,7 @@
     "partnerSkill": {
       "name": "Fluffy",
       "type": "Tribe Member",
-      "description": "While in party, increases Attack and Defense of ."
+      "description": "While in party, increases Attack and Defense of Sweepa."
     },
     "activeSkills": [
       {
@@ -6852,7 +6852,7 @@
     "partnerSkill": {
       "name": "King of Fluff",
       "type": "Mount",
-      "description": "Can be ridden. This Pal's Attack and Defense increase by for each in party."
+      "description": "Can be ridden. This Pal's Attack and Defense increase by (12~24)% for each Swee in party."
     },
     "activeSkills": [
       {
@@ -6989,7 +6989,7 @@
     "partnerSkill": {
       "name": "Spikey Carrier",
       "type": "Weight Down",
-      "description": "While in party, reduces the weight of the item by . (Does not stack)"
+      "description": "While in party, reduces the weight of the item Ore by (80~100)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -7126,7 +7126,7 @@
     "partnerSkill": {
       "name": "Shiny Hauler",
       "type": "Weight Down",
-      "description": "While in party, reduces weight of and by . Also increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "While in party, reduces weight of Sulfur and Coal by (80~100)%. Also increases damage dealt by Player and Pals' Ground attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -7536,7 +7536,7 @@
     "partnerSkill": {
       "name": "Candy Pop",
       "type": "Farming",
-      "description": "Sometimes drops when assigned to . While at a base, reduces Hunger depletion rate of Base Pals by . (Does not stack)"
+      "description": "Sometimes drops Cotton Candy when assigned to Ranch. While at a base, reduces Hunger depletion rate of Base Pals by (-10~-20)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -7671,7 +7671,7 @@
     "partnerSkill": {
       "name": "Bitter Pop",
       "type": "Farming",
-      "description": "Sometimes drops when assigned to . While at a base, reduces Hunger depletion rate of Base Pals by . (Does not stack)"
+      "description": "Sometimes drops Caramel Cotton Candy when assigned to Ranch. While at a base, reduces Hunger depletion rate of Base Pals by (-15~-25)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -7806,7 +7806,7 @@
     "partnerSkill": {
       "name": "Milk Maker",
       "type": "Farming",
-      "description": "Sometimes drops when assigned to ."
+      "description": "Sometimes drops Milk when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -7941,7 +7941,7 @@
     "partnerSkill": {
       "name": "Waterwing Dance",
       "type": "Water Mount",
-      "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to Water and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -8150,7 +8150,7 @@
     "partnerSkill": {
       "name": "Icewing Dance",
       "type": "Water Mount",
-      "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to Ice and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -8357,7 +8357,7 @@
     "partnerSkill": {
       "name": "Static Electricity",
       "type": "Electric Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Attack of Electric Pals by (15~30)%. (Does not stack) Sometimes drops Electric Organ when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -8487,7 +8487,7 @@
     "partnerSkill": {
       "name": "Aqua Spout",
       "type": "Water Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Attack of Water Pals by (15~30)%. (Does not stack) Sometimes drops Aquatic Pal Fluids when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -8623,7 +8623,7 @@
     "partnerSkill": {
       "name": "Lava Spout",
       "type": "Fire Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Attack of Fire Pals by (15~30)%. (Does not stack) Sometimes drops Flame Organ when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -8760,7 +8760,7 @@
     "partnerSkill": {
       "name": "Happy-Go-Lucky Bunny",
       "type": "Neutral Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While in party, increases Attack of Neutral Pals by (15~30)%. (Does not stack) While at a base, increases the Handiwork Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -8910,7 +8910,7 @@
     "partnerSkill": {
       "name": "Ground 'n' Pound",
       "type": "Grass Boost",
-      "description": "While in party, increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack) Increases 's efficiency by when working at a Weapon Workbench, Weapon Assembly Line, or other related facilities."
+      "description": "While in party, increases damage dealt by Player and Pals' Grass attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack) Increases Ribbuny Botan's efficiency by (200~400)% when working at a Weapon Workbench, Weapon Assembly Line, or other related facilities."
     },
     "activeSkills": [
       {
@@ -9065,7 +9065,7 @@
     "partnerSkill": {
       "name": "Jelliette Drop",
       "type": "Drop Boost",
-      "description": "While in party, increases items obtained from fishing by . While and are in your base, 's watering speed increases by . (Does not stack)"
+      "description": "While in party, increases items obtained from fishing by (55~95)%. While Jelliette and Jellroy are in your base, Jelliette's watering speed increases by (50~120)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -9203,7 +9203,7 @@
     "partnerSkill": {
       "name": "Jellroy Drop",
       "type": "Drop Boost",
-      "description": "While in party, increases items obtained from salvaging by . While and are in your base, 's watering speed increases by . (Does not stack)"
+      "description": "While in party, increases items obtained from salvaging by (55~95)%. While Jelliette and Jellroy are in your base, Jellroy's watering speed increases by (50~120)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -9340,7 +9340,7 @@
     "partnerSkill": {
       "name": "Magical Twin Powers",
       "type": "Watering Boost",
-      "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While at a base, increases the Watering Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -9471,7 +9471,7 @@
     "partnerSkill": {
       "name": "Sticky Princess",
       "type": "Fishing",
-      "description": "While in party, the capture gauge decreases more slowly while the bars are not overlapping during the fishing minigame. (Does not stack)"
+      "description": "While in party, the capture gauge decreases (12~35)% more slowly while the bars are not overlapping during the fishing minigame. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -9608,7 +9608,7 @@
     "partnerSkill": {
       "name": "Cephalo-Princess",
       "type": "Water Boost",
-      "description": "While in party, increases Defense of Pals by . (Does not stack)"
+      "description": "While in party, increases Defense of Water Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -9881,7 +9881,7 @@
     "partnerSkill": {
       "name": "Death-Cheating Feline",
       "type": "Capture Master",
-      "description": "While in party, increases the capture rate when awarded a . (Does not stack)"
+      "description": "While in party, increases the capture rate when awarded a back bonus. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -10279,7 +10279,7 @@
     "partnerSkill": {
       "name": "Ultrasonic Sensor",
       "type": "Detection",
-      "description": "When activated, uses ultrasonic waves to detect nearby ."
+      "description": "When activated, uses ultrasonic waves to detect nearby dungeons, treasure chests, and scrap."
     },
     "activeSkills": [
       {
@@ -10550,7 +10550,7 @@
     "partnerSkill": {
       "name": "Swift Deity",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "Can be ridden. While in party, increases damage dealt by Player and Pals' Electric attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -10765,7 +10765,7 @@
     "partnerSkill": {
       "name": "Frigid Deity",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden. While mounted, changes the player's attack type to Ice and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -11047,7 +11047,7 @@
     "partnerSkill": {
       "name": "Angry Shark",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier. While in party, increases the player's Attack by ."
+      "description": "When activated, attacks targeted enemy with Aqua Gun. When this Pal uses Aqua Gun, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's Attack by (10~20)%."
     },
     "activeSkills": [
       {
@@ -11178,7 +11178,7 @@
     "partnerSkill": {
       "name": "Angry Shark",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier. While in party, increases the player's Attack by ."
+      "description": "When activated, attacks targeted enemy with Spirit Fire. When this Pal uses Spirit Fire, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's Attack by (10~20)%."
     },
     "activeSkills": [
       {
@@ -11307,7 +11307,7 @@
     "partnerSkill": {
       "name": "Dark Gleam Strike",
       "type": "Attack Combat",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier. While in party, increases the player's by . (Does not stack)"
+      "description": "When activated, attacks targeted enemy with Jumping Claw. When this Pal uses Jumping Claw, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's melee weapon attack speed by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -11437,7 +11437,7 @@
     "partnerSkill": {
       "name": "Frozen Gleam Strike",
       "type": "Attack Combat",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier. While in party, increases the player's by . (Does not stack)"
+      "description": "When activated, attacks targeted enemy with Snow Claw. When this Pal uses Snow Claw, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's melee weapon attack speed by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -11573,7 +11573,7 @@
     "partnerSkill": {
       "name": "Eerie Nightstreaker",
       "type": "Night Vision",
-      "description": "When activated, grants to see in dark places. Activate again to turn off. Sometimes digs up when assigned to ."
+      "description": "When activated, grants Night Vision to see in dark places. Activate again to turn off. Sometimes digs up Bone when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -11715,7 +11715,7 @@
     "partnerSkill": {
       "name": "Warm Body",
       "type": "Mount",
-      "description": "Can be ridden. While in party,the player gains . (Does not stack)"
+      "description": "Can be ridden. While in party,the player gains Cold Resistance +2. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -11857,7 +11857,7 @@
     "partnerSkill": {
       "name": "Fluffy Flutterer",
       "type": "Capture Master",
-      "description": "While in party, increases the capture rate of Pals afflicted with . (Does not stack)"
+      "description": "While in party, increases the capture rate of Pals afflicted with Freeze. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -11990,7 +11990,7 @@
     "partnerSkill": {
       "name": "Princess Gaze",
       "type": "Grass Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack)"
+      "description": "While in party, increases Attack of Grass Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -12127,7 +12127,7 @@
     "partnerSkill": {
       "name": "Mysterious Scales",
       "type": "Attack",
-      "description": "When activated, attacks the targeted enemy with . While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "When activated, attacks the targeted enemy with Poison Fog. While at a base, increases the Farming Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -12269,7 +12269,7 @@
     "partnerSkill": {
       "name": "Crackle Booster",
       "type": "Generating Electricity Boost",
-      "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While at a base, increases the Generating Electricity Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -12402,7 +12402,7 @@
     "partnerSkill": {
       "name": "Amicable Holy Dragon",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. While in party, Dark Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -12587,7 +12587,7 @@
     "partnerSkill": {
       "name": "Amicable Water Dragon",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. While in party, player and party Pals take less damage and are immune to . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. While in party, player and party Pals take (15~30)% less Fire damage and are immune to Burn. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -12766,7 +12766,7 @@
     "partnerSkill": {
       "name": "Aerial Marauder",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While in party, increases damage player deals to enemy weak points by . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, increases damage player deals to enemy weak points by (20~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -12912,7 +12912,7 @@
     "partnerSkill": {
       "name": "Aerial Marauder",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While in party, increases damage player deals to enemy weak points by . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, increases damage player deals to enemy weak points by (30~50)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -13057,7 +13057,7 @@
     "partnerSkill": {
       "name": "Life Steal",
       "type": "Passive",
-      "description": "While fighting together, grants the player and a life steal effect that of damage dealt as ."
+      "description": "While fighting together, grants the player and Felbat a life steal effect that restores (5~9)% of damage dealt as Health."
     },
     "activeSkills": [
       {
@@ -13203,7 +13203,7 @@
     "partnerSkill": {
       "name": "Purification of Gaia",
       "type": "Drop Boost",
-      "description": "While in party, Pals drop more items when defeated. (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, Ground Pals drop (40~80)% more items when defeated. (Does not stack) Sometimes drops various seeds when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -13368,7 +13368,7 @@
     "partnerSkill": {
       "name": "Worker Bee",
       "type": "Farming",
-      "description": "While in party, increases 's Attack. Sometimes drops when assigned to ."
+      "description": "While in party, increases Elizabee's Attack. Sometimes drops Honey when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -13505,7 +13505,7 @@
     "partnerSkill": {
       "name": "Queen Bee Command",
       "type": "Passive",
-      "description": "This Pal's Attack increases by for each in party."
+      "description": "This Pal's Attack increases by (12~24)% for each Beegarde in party."
     },
     "activeSkills": [
       {
@@ -13661,7 +13661,7 @@
     "partnerSkill": {
       "name": "Heart Drain",
       "type": "Passive",
-      "description": "While fighting together, grants the player and a life steal effect that of damage dealt as ."
+      "description": "While fighting together, grants the player and Lovander a life steal effect that restores (5~9)% of damage dealt as Health."
     },
     "activeSkills": [
       {
@@ -13822,7 +13822,7 @@
     "partnerSkill": {
       "name": "Glaring Cat's Eye",
       "type": "Mount",
-      "description": "Can be ridden. While in party, picking up a has a chance of receiving one extra. (Does not stack)"
+      "description": "Can be ridden. While in party, picking up a Pal Egg has a (50~75)% chance of receiving one extra. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -13960,7 +13960,7 @@
     "partnerSkill": {
       "name": "Tarantriss’ Web",
       "type": "Mount",
-      "description": "Can be ridden. Can while mounted. Additionally, can shoot spider web to grapple and move at high speed."
+      "description": "Can be ridden. Can double jump while mounted. Additionally, can shoot spider web to grapple and move at high speed."
     },
     "activeSkills": [
       {
@@ -14102,7 +14102,7 @@
     "partnerSkill": {
       "name": "Rider of the Snowy Mountain",
       "type": "Water Mount",
-      "description": "Can be ridden. Movement Speed is increased by while mounted . Can also slide quickly down slopes."
+      "description": "Can be ridden. Movement Speed is increased by (80~160)% while mounted on snow. Can also slide quickly down slopes."
     },
     "activeSkills": [
       {
@@ -14232,7 +14232,7 @@
     "partnerSkill": {
       "name": "Snowy Mountain Slider",
       "type": "Mount",
-      "description": "Can be ridden. Movement Speed is increased by while mounted . Can also slide quickly down slopes. While it starts out slow, the top speed it can hit while sliding is no joke."
+      "description": "Can be ridden. Movement Speed is increased by (80~160)% while mounted on snow. Can also slide quickly down slopes. While it starts out slow, the top speed it can hit while sliding is no joke."
     },
     "activeSkills": [
       {
@@ -14369,7 +14369,7 @@
     "partnerSkill": {
       "name": "Too Cool to be Seen",
       "type": "Invisibility",
-      "description": "When activated, and the player become , making them undetectable to enemies for seconds."
+      "description": "When activated, Leezpunk and the player become invisible, making them undetectable to enemies for (10~20) seconds."
     },
     "activeSkills": [
       {
@@ -14519,7 +14519,7 @@
     "partnerSkill": {
       "name": "Too Cool to be Seen",
       "type": "Invisibility",
-      "description": "When activated, and the player become , making them undetectable to enemies for seconds."
+      "description": "When activated, Leezpunk Ignis and the player become invisible, making them undetectable to enemies for (10~20) seconds."
     },
     "activeSkills": [
       {
@@ -14668,7 +14668,7 @@
     "partnerSkill": {
       "name": "Full-Power Gorilla Mode",
       "type": "Self Boost",
-      "description": "When activated, unleashes a primal fury that increases 's Attack by for a limited time."
+      "description": "When activated, unleashes a primal fury that increases Gorirat's Attack by (75~300)% for a limited time."
     },
     "activeSkills": [
       {
@@ -14861,7 +14861,7 @@
     "partnerSkill": {
       "name": "Full-Power Gorilla Pound",
       "type": "Self Boost",
-      "description": "While in party, increases the player's climbing speed by . (Does not stack)"
+      "description": "While in party, increases the player's climbing speed by (50~100)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -15057,7 +15057,7 @@
     "partnerSkill": {
       "name": "Swift Swimmer",
       "type": "Mount",
-      "description": "Can be ridden to travel on water. Sometimes drops when assigned to ."
+      "description": "Can be ridden to travel on water. Sometimes drops Leather when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -15186,7 +15186,7 @@
     "partnerSkill": {
       "name": "Sand Swimmer",
       "type": "Mount",
-      "description": "Can be ridden. While in party, the player's attacks increase buildup by . (Does not stack)"
+      "description": "Can be ridden. While in party, the player's attacks increase Muddy buildup by (2~6). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -15332,7 +15332,7 @@
     "partnerSkill": {
       "name": "Grounded Archer",
       "type": "Bow",
-      "description": "While in party, increases the player's by . (Does not stack)"
+      "description": "While in party, increases the player's bow damage by (10~35)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -15471,7 +15471,7 @@
     "partnerSkill": {
       "name": "Master Archer",
       "type": "Bow",
-      "description": "While in party, increases the player's by . (Does not stack)"
+      "description": "While in party, increases the player's bow charge speed by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -15747,7 +15747,7 @@
     "partnerSkill": {
       "name": "Lord Fox",
       "type": "Fire Convert",
-      "description": "When activated, changes the player's attack type to and increases Attack by ."
+      "description": "When activated, Wixen changes the player's attack type to Fire and increases Attack by (30~50)%."
     },
     "activeSkills": [
       {
@@ -15896,7 +15896,7 @@
     "partnerSkill": {
       "name": "Black Fox Lord",
       "type": "Dark Convert",
-      "description": "When activated, changes the player's attack type to and increases Attack by ."
+      "description": "When activated, Wixen Noct changes the player's attack type to Dark and increases Attack by (30~50)%."
     },
     "activeSkills": [
       {
@@ -16039,7 +16039,7 @@
     "partnerSkill": {
       "name": "Mystical Black Magic",
       "type": "Drop Boost",
-      "description": "While in party, Pals drop more items when defeated. Also has a chance to prevent Pal Sphere consumption when thrown. (Does not stack)"
+      "description": "While in party, Neutral Pals drop (40~80)% more items when defeated. Also has a (10~50)% chance to prevent Pal Sphere consumption when thrown. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -16189,7 +16189,7 @@
     "partnerSkill": {
       "name": "Blazing Black Magic",
       "type": "Kindling Boost",
-      "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While at a base, increases the Kindling Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -16336,7 +16336,7 @@
     "partnerSkill": {
       "name": "Wings of Death",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Dark and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -16528,7 +16528,7 @@
     "partnerSkill": {
       "name": "Wings of Thunder",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Electric and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -16723,7 +16723,7 @@
     "partnerSkill": {
       "name": "Mother Nature's Menace",
       "type": "",
-      "description": "When activated, changes the player's attack type to and increases Attack by ."
+      "description": "When activated, Elgrove changes the player's attack type to Grass and increases Attack by (30~50)%."
     },
     "activeSkills": [
       {
@@ -16917,7 +16917,7 @@
     "partnerSkill": {
       "name": "Father Winter's Threat",
       "type": "",
-      "description": "While in party, grants the player the ability to enemies afflicted with in one strike."
+      "description": "While in party, grants the player the ability to Freeze enemies afflicted with Soak in one strike."
     },
     "activeSkills": [
       {
@@ -17193,7 +17193,7 @@
     "partnerSkill": {
       "name": "Antigravity",
       "type": "Passive",
-      "description": "While in party, spheres on Pals, and carrying capacity increases by . (Does not stack)"
+      "description": "While in party, spheres home in on Pals, and carrying capacity increases by (300~600). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -17328,7 +17328,7 @@
     "partnerSkill": {
       "name": "Wind and Clouds",
       "type": "Mount",
-      "description": "Can be ridden. Can while mounted."
+      "description": "Can be ridden. Can double jump while mounted."
     },
     "activeSkills": [
       {
@@ -17538,7 +17538,7 @@
     "partnerSkill": {
       "name": "Stormcloud",
       "type": "Mount",
-      "description": "Can be ridden. Can while mounted. While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "Can be ridden. Can double jump while mounted. While in party,Water Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -17749,7 +17749,7 @@
     "partnerSkill": {
       "name": "Fragrant Dragon",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increase Defense of Pals by . (Does not stack)"
+      "description": "Can be ridden. While in party, increase Defense of Dragon Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -17885,7 +17885,7 @@
     "partnerSkill": {
       "name": "Thunder Dragon",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases Defense of Pals by . (Does not stack)"
+      "description": "Can be ridden. While in party, increases Defense of Electric Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -18034,7 +18034,7 @@
     "partnerSkill": {
       "name": "Brandish Blade",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier."
+      "description": "When activated, attacks targeted enemy with Iaigiri. When this Pal uses Iaigiri, it has a x(1.1~2.5) damage multiplier."
     },
     "activeSkills": [
       {
@@ -18191,7 +18191,7 @@
     "partnerSkill": {
       "name": "Void Blade",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier. While in party, increases the player's by but only when not in combat. (Does not stack)"
+      "description": "When activated, attacks targeted enemy with Iaigiri. When this Pal uses Iaigiri, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's melee weapon damage by (30~65)% but only when not in combat. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -18338,7 +18338,7 @@
     "partnerSkill": {
       "name": "Icy Maw",
       "type": "Follower",
-      "description": "While in party, reduces the weight of and by . When paired with another Pal, their Rot Speed also reduces by . (Does not stack)"
+      "description": "While in party, reduces the weight of ingredient and food by (30~60)%. When paired with another Ice Pal, their Rot Speed also reduces by (-30~-80)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -18481,7 +18481,7 @@
     "partnerSkill": {
       "name": "Gaia Crusher",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, increases logging efficiency by and mining efficiency by ."
+      "description": "Can be ridden. While mounted, increases logging efficiency by (220~500)% and mining efficiency by (500~2000)%."
     },
     "activeSkills": [
       {
@@ -18693,7 +18693,7 @@
     "partnerSkill": {
       "name": "Ice Crusher",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, increases logging efficiency by and mining efficiency by ."
+      "description": "Can be ridden. While mounted, increases logging efficiency by (220~500)% and mining efficiency by (500~2000)%."
     },
     "activeSkills": [
       {
@@ -18898,7 +18898,7 @@
     "partnerSkill": {
       "name": "Water Gun",
       "type": "Follower",
-      "description": "When activated, changes the player's attack type to and increases Attack by ."
+      "description": "When activated, Finsider changes the player's attack type to Water and increases Attack by (30~50)%."
     },
     "activeSkills": [
       {
@@ -19041,7 +19041,7 @@
     "partnerSkill": {
       "name": "Ember Chamber",
       "type": "Follower",
-      "description": "While in party, helps carry supplies, reducing the weight of weapons in your inventory by . Also increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "While in party, Finsider Ignis helps carry supplies, reducing the weight of weapons in your inventory by (60~100)%. Also increases damage dealt by Player and Pals' Fire attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -19186,7 +19186,7 @@
     "partnerSkill": {
       "name": "Blessing of the Flower Spirit",
       "type": "Heal",
-      "description": "When activated, soothing blossoms restore the player's Health by . While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "When activated, soothing blossoms restore the player's Health by (75~85)%. While at a base, increases the Planting Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -19331,7 +19331,7 @@
     "partnerSkill": {
       "name": "Passion of the Flower Spirit",
       "type": "",
-      "description": "When activated, soothing blossoms restore the player's Health by . While in party, player and party Pals take less damage, and are immune to . (Does not stack)"
+      "description": "When activated, soothing blossoms restore the player's Health by (80~90)%. While in party, player and party Pals take (15~30)% less Grass damage, and are immune to Ivy-Covered. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -19601,7 +19601,7 @@
     "partnerSkill": {
       "name": "Selfless Discipline",
       "type": "",
-      "description": "This Pal's Attack and Defense increase by for each other Pal in your party."
+      "description": "This Pal's Attack and Defense increase by (2~6)% for each other Grass Pal in your party."
     },
     "activeSkills": [
       {
@@ -19733,7 +19733,7 @@
     "partnerSkill": {
       "name": "Flameclaw Hunter",
       "type": "Attack",
-      "description": "When activated, attacks the targeted enemy with . When this Pal uses , it has a damage multiplier."
+      "description": "When activated, attacks the targeted enemy with Hellfire Claw. When this Pal uses Hellfire Claw, it has a x(1.1~2.5) damage multiplier."
     },
     "activeSkills": [
       {
@@ -19870,7 +19870,7 @@
     "partnerSkill": {
       "name": "Darkclaw Hunter",
       "type": "Attack",
-      "description": "When activated, attacks the targeted enemy with . When this Pal uses , it has a damage multiplier."
+      "description": "When activated, attacks the targeted enemy with Nightmare Claw. When this Pal uses Nightmare Claw, it has a x(1.1~2.5) damage multiplier."
     },
     "activeSkills": [
       {
@@ -20011,7 +20011,7 @@
     "partnerSkill": {
       "name": "Lady of Lightning",
       "type": "Follower",
-      "description": "While in party, appears near the player. Attacks hostile enemies with bolts. These bolts will not reduce the target's Health below 1."
+      "description": "While in party, appears near the player. Attacks hostile enemies with Electric bolts. These bolts will not reduce the target's Health below 1."
     },
     "activeSkills": [
       {
@@ -20149,7 +20149,7 @@
     "partnerSkill": {
       "name": "Lady of Dark Lightning",
       "type": "Follower",
-      "description": "While in party, appears near the player. Attacks hostile enemies with bolts. These bolts will not reduce the target's Health below 1."
+      "description": "While in party, appears near the player. Attacks hostile enemies with Dark bolts. These bolts will not reduce the target's Health below 1."
     },
     "activeSkills": [
       {
@@ -20297,7 +20297,7 @@
     "partnerSkill": {
       "name": "Red Hare",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden. While mounted, changes the player's attack type to Fire and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -20495,7 +20495,7 @@
     "partnerSkill": {
       "name": "Black Hare",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden. While mounted, changes the player's attack type toDark and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -21090,7 +21090,7 @@
     "partnerSkill": {
       "name": "Aurora Guide",
       "type": "Ice Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Attack of Ice Pals by (15~30)%. (Does not stack) Sometimes drops Ice Organ when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -21233,7 +21233,7 @@
     "partnerSkill": {
       "name": "Thunderous",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to and increases Attack by . This Pal's Movement Speed increases by for each other Pal in your party. (Excluding )"
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Electric and increases Attack by (5~20)%. This Pal's Movement Speed increases by (5~25)% for each other Electric Pal in your party. (Excluding Beakon)"
     },
     "activeSkills": [
       {
@@ -21435,7 +21435,7 @@
     "partnerSkill": {
       "name": "Coldsnap",
       "type": "",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to and increases Attack by . This Pal's Movement Speed increases by for each other Pal in your party. (Excluding )"
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Ice and increases Attack by (5~20)%. This Pal's Movement Speed increases by (5~25)% for each other Ice Pal in your party. (Excluding Beakon Cryst)"
     },
     "activeSkills": [
       {
@@ -21690,7 +21690,7 @@
     "partnerSkill": {
       "name": "Master of Darkness",
       "type": "Water Mount",
-      "description": "Can be ridden to travel on water. This Pal's Movement Speed increases by for each other or Pal in your party. (Excluding )"
+      "description": "Can be ridden to travel on water. This Pal's Movement Speed increases by (5~25)% for each other Dark or Water Pal in your party. (Excluding Ghangler)"
     },
     "activeSkills": [
       {
@@ -21827,7 +21827,7 @@
     "partnerSkill": {
       "name": "Abyssal Celebrity Chef",
       "type": "Water Mount",
-      "description": "Can be ridden to travel on water. This Pal's Movement Speed increases by for each other or Pal in your party. (Excluding )"
+      "description": "Can be ridden to travel on water. This Pal's Movement Speed increases by (5~25)% for each other Fire or Water Pal in your party. (Excluding Ghangler Ignis)"
     },
     "activeSkills": [
       {
@@ -21962,7 +21962,7 @@
     "partnerSkill": {
       "name": "Lightning Shepherd",
       "type": "Mount",
-      "description": "Can be ridden. Can perform a while mounted. This Pal's Movement Speed increases by for each other Pal in your party. (Excluding )"
+      "description": "Can be ridden. Can perform a double jump while mounted. This Pal's Movement Speed increases by (5~25)% for each other Electric Pal in your party. (Excluding Rayhound)"
     },
     "activeSkills": [
       {
@@ -22103,7 +22103,7 @@
     "partnerSkill": {
       "name": "Snow Shepherd",
       "type": "Mount",
-      "description": "Can be ridden. Can perform a while mounted. While in party, increases Defense of Pals by . (Does not stack)"
+      "description": "Can be ridden. Can perform a double jump while mounted. While in party, increases Defense of Ice Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -22360,7 +22360,7 @@
     "partnerSkill": {
       "name": "Steel Scorpion",
       "type": "Drop Boost",
-      "description": "While in party, player's Defense increases by , and Pals drop more items when defeated. (Does not stack)"
+      "description": "While in party, player's Defense increases by (5~10)%, and Electric Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -22518,7 +22518,7 @@
     "partnerSkill": {
       "name": "Golden Scorpion",
       "type": "Drop Boost",
-      "description": "While in party, player's Defense increases by , and Pals drop more items when defeated. (Does not stack)"
+      "description": "While in party, player's Defense increases by (5~10)%, and Electric Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -22661,7 +22661,7 @@
     "partnerSkill": {
       "name": "Hug Me Please",
       "type": "",
-      "description": "While in party, increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
+      "description": "While in party, increases player's and Pals' damage to enemies afflicted with Ivy-Covered by (50~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -22798,7 +22798,7 @@
     "partnerSkill": {
       "name": "Hug You So Much",
       "type": "",
-      "description": "While in party, the player's attacks increase buildup by . (Does not stack)"
+      "description": "While in party, the player's attacks increase Ivy-Covered buildup by (2~6). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -22934,7 +22934,7 @@
     "partnerSkill": {
       "name": "Cool Body",
       "type": "Mount",
-      "description": "Can be ridden. While in party, the player gains . (Does not stack)"
+      "description": "Can be ridden. While in party, the player gains Heat Resistance +2. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -23642,7 +23642,7 @@
     "partnerSkill": {
       "name": "Wriggling Weasel",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden. While mounted, changes the player's attack type to Dragon and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -23862,7 +23862,7 @@
     "partnerSkill": {
       "name": "Sparkling Weasel",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden. While mounted, changes the player's attack type to Fire and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -24054,7 +24054,7 @@
     "partnerSkill": {
       "name": "Flame Wing",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Fire and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -24237,7 +24237,7 @@
     "partnerSkill": {
       "name": "Magma Overload",
       "type": "Mount",
-      "description": "Can be ridden as a mount. This Pal's Attack increases by for each other or Pal in your party."
+      "description": "Can be ridden as a mount. This Pal's Attack increases by (4~8)% for each other Fire or Ground Pal in your party."
     },
     "activeSkills": [
       {
@@ -24435,7 +24435,7 @@
     "partnerSkill": {
       "name": "Ice Overload",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "Can be ridden. While in party, increases damage dealt by Player and Pals' Ice attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -24690,7 +24690,7 @@
     "partnerSkill": {
       "name": "Samba Step",
       "type": "Mount",
-      "description": "Can be ridden. Movement Speed is increased by while mounted ."
+      "description": "Can be ridden. Movement Speed is increased by (155~240)% while mounted on grass."
     },
     "activeSkills": [
       {
@@ -24831,7 +24831,7 @@
     "partnerSkill": {
       "name": "Drill Crusher",
       "type": "Attack",
-      "description": "When activated, enters the state. Follows the player while spinning, increasing ore mining efficiency by ."
+      "description": "When activated, enters the Shell Spin state. Follows the player while spinning, increasing ore mining efficiency by (800~2000)%."
     },
     "activeSkills": [
       {
@@ -24966,7 +24966,7 @@
     "partnerSkill": {
       "name": "Love's First Blossom",
       "type": "Mount",
-      "description": "Can be ridden. While in party, Pal Eggs you pick up have a chance of becoming an Alpha Pal Egg. (Does not stack)"
+      "description": "Can be ridden. While in party, Pal Eggs you pick up have a (35~45)% chance of becoming an Alpha Pal Egg. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -25163,7 +25163,7 @@
     "partnerSkill": {
       "name": "Purity's Full Bloom",
       "type": "Mount",
-      "description": "Can be ridden. While in party, Pal Eggs you pick up have a chance of becoming an Alpha Pal Egg. (Does not stack)"
+      "description": "Can be ridden. While in party, Pal Eggs you pick up have a (45~55)% chance of becoming an Alpha Pal Egg. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -25367,7 +25367,7 @@
     "partnerSkill": {
       "name": "Soil Improver",
       "type": "Ground Boost",
-      "description": "While in party, increases Attack of Pals by . (Does not stack) Sometimes drops when assigned to ."
+      "description": "While in party, increases Attack of Ground Pals by (15~30)%. (Does not stack) Sometimes drops High Quality Pal Oil when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -25511,7 +25511,7 @@
     "partnerSkill": {
       "name": "Golden Harvest",
       "type": "Drop Boost",
-      "description": "While in party, increases amount of dropped by enemies by . Sometimes drops when assigned to , with a small chance to drop . (Does not stack)"
+      "description": "While in party, increases amount of Gold Coin dropped by enemies by +(100~200)%. Sometimes drops High Quality Pal Oil when assigned to Ranch, with a small chance to drop Gold Coin. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -25654,7 +25654,7 @@
     "partnerSkill": {
       "name": "Balmy Weather",
       "type": "Drop Boost",
-      "description": "Can be ridden. While in your base, increases the egg production speed of Pals assigned to by . (Does not stack)"
+      "description": "Can be ridden. While in your base, increases the egg production speed of Pals assigned to Breeding Farm by (20~50)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -25871,7 +25871,7 @@
     "partnerSkill": {
       "name": "Wolf of the Sun",
       "type": "Mount",
-      "description": "Can be ridden. While in party, player and party Pals take less damage and are immune to . (Does not stack)"
+      "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Ice damage and are immune to Freeze. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -26014,7 +26014,7 @@
     "partnerSkill": {
       "name": "Gloomhowl",
       "type": "Mount",
-      "description": "Can be ridden. While in party, player and party Pals take less damage and are immune to . (Does not stack)"
+      "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Dark damage and are immune to Blind. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -26170,7 +26170,7 @@
     "partnerSkill": {
       "name": "Hellflame Lion",
       "type": "Mount",
-      "description": "Can be ridden. While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "Can be ridden. While in party, Grass Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -26371,7 +26371,7 @@
     "partnerSkill": {
       "name": "Darkflame Lion",
       "type": "Mount",
-      "description": "Can be ridden. While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "Can be ridden. While in party, Neutral Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -26556,7 +26556,7 @@
     "partnerSkill": {
       "name": "Cast-Iron Shell",
       "type": "Passive",
-      "description": "While in party, around the player after 5 melee hits are landed within . (Does not stack)"
+      "description": "While in party, generates a barrier around the player after 5 melee hits are landed within (5~9) seconds. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -26754,7 +26754,7 @@
     "partnerSkill": {
       "name": "Fullmetal Shell",
       "type": "Passive",
-      "description": "While in party, around the player after 5 melee hits are landed within . (Does not stack)"
+      "description": "While in party, generates a barrier around the player after 5 melee hits are landed within (5~9) seconds. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -26890,7 +26890,7 @@
     "partnerSkill": {
       "name": "Peacock Pounce",
       "type": "Peacock Pounce",
-      "description": "While in party, 's icy aura sharpens focus, increasing the player's by . (Does not stack)"
+      "description": "While in party, Frostplume's icy aura sharpens focus, increasing the player's reload speeds by (20~50)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -27022,7 +27022,7 @@
     "partnerSkill": {
       "name": "Phantasmal Arcana",
       "type": "",
-      "description": "While in party, when the player attacks an enemy afflicted with , the enemy , dealing continuous damage equal to of the player's attack damage to enemies that come into contact with them. (Does not stack.)"
+      "description": "While in party, when the player attacks an enemy afflicted with Burn, the enemy creates flames around itself, dealing continuous damage equal to (15~30)% of the player's attack damage to enemies that come into contact with them. (Does not stack.)"
     },
     "activeSkills": [
       {
@@ -27285,7 +27285,7 @@
     "partnerSkill": {
       "name": "Silk Shroud",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier. Sometimes makes when assigned to ."
+      "description": "When activated, attacks targeted enemy with Blizzard Spike. When this Pal uses Blizzard Spike, it has a x(1.1~2.5) damage multiplier. Sometimes makes High Quality Cloth when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -27427,7 +27427,7 @@
     "partnerSkill": {
       "name": "Gilded Shroud",
       "type": "",
-      "description": "While in party, increases Defense of Pals by . (Does not stack) Sometimes makes when assigned to ."
+      "description": "While in party, increases Defense of Neutral Pals by (15~30)%. (Does not stack) Sometimes makes High Quality Cloth when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -27695,7 +27695,7 @@
     "partnerSkill": {
       "name": "Messenger of Death",
       "type": "Mount",
-      "description": "Can be ridden. While in party, all Party Pals' Active Skill cooldowns are reduced by whenever you defeat an enemy. (Does not stack)"
+      "description": "Can be ridden. While in party, all Party Pals' Active Skill cooldowns are reduced by (30~60)% whenever you defeat an enemy. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -27844,7 +27844,7 @@
     "partnerSkill": {
       "name": "Rampant Spores",
       "type": "Mount",
-      "description": "Can be ridden. Sometimes drops or when assigned to ."
+      "description": "Can be ridden. Sometimes drops Mushroom or Cavern Mushroom when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -28045,7 +28045,7 @@
     "partnerSkill": {
       "name": "Roiling Spores",
       "type": "Mount",
-      "description": "Can be ridden. While at a base, its mysterious spores slow the rate at which the SAN value of allies at the base decreases by ."
+      "description": "Can be ridden. While at a base, its mysterious spores slow the rate at which the SAN value of allies at the base decreases by (10~15)%."
     },
     "activeSkills": [
       {
@@ -28183,7 +28183,7 @@
     "partnerSkill": {
       "name": "Witch's Icy Veil",
       "type": "Witch's Icy Veil",
-      "description": "When activated, changes the player's attack type to and increases Attack by ."
+      "description": "When activated, Icelyn changes the player's attack type to Ice and increases Attack by (30~50)%."
     },
     "activeSkills": [
       {
@@ -28314,7 +28314,7 @@
     "partnerSkill": {
       "name": "Resurrection",
       "type": "",
-      "description": "While fighting together, when is incapacitated, it with its Hunger reduced to 0."
+      "description": "While fighting together, when Gildra is incapacitated, it revives with its Hunger reduced to 0."
     },
     "activeSkills": [
       {
@@ -28449,7 +28449,7 @@
     "partnerSkill": {
       "name": "Stormbringer Sea Dragon",
       "type": "Water Mount",
-      "description": "Can be ridden to travel on water. While in party, increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
+      "description": "Can be ridden to travel on water. While in party, increases player's and Pals' damage to enemies afflicted with Soak by (50~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -28637,7 +28637,7 @@
     "partnerSkill": {
       "name": "Stormbringer Lava Dragon",
       "type": "Mount",
-      "description": "Can be ridden. While in party, and increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
+      "description": "Can be ridden. While in party, nullifies lava damage and increases player's and Pals' damage to enemies afflicted with Burn by (50~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -28832,7 +28832,7 @@
     "partnerSkill": {
       "name": "Wings of Flame",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. This Pal's Movement Speed increases by for each other Pal in your party. (Excluding )"
+      "description": "Can be ridden as a flying mount. This Pal's Movement Speed increases by (5~25)% for each other Fire Pal in your party. (Excluding Suzaku)"
     },
     "activeSkills": [
       {
@@ -29028,7 +29028,7 @@
     "partnerSkill": {
       "name": "Wings of Water",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. This Pal's Movement Speed increases by for each other Pal in your party. (Excluding )"
+      "description": "Can be ridden as a flying mount. This Pal's Movement Speed increases by (5~25)% for each other Water Pal in your party. (Excluding Suzaku Aqua)"
     },
     "activeSkills": [
       {
@@ -29206,7 +29206,7 @@
     "partnerSkill": {
       "name": "Sand Sprint",
       "type": "Mount",
-      "description": "Can be ridden. Movement Speed is increased by while mounted ."
+      "description": "Can be ridden. Movement Speed is increased by (50~100)% while mounted on sand."
     },
     "activeSkills": [
       {
@@ -29338,7 +29338,7 @@
     "partnerSkill": {
       "name": "Sky Dragon Affection",
       "type": "Mount",
-      "description": "Can be ridden as a flying mount. While in party, increases Attack of Pals by . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, increases Attack of Dragon Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -29526,7 +29526,7 @@
     "partnerSkill": {
       "name": "Grass Dragon Affection",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Grass and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -29733,7 +29733,7 @@
     "partnerSkill": {
       "name": "Floral Boost",
       "type": "Heal",
-      "description": "While at a base, fills farms with good spirits, increasing the growth rate of the crops by ."
+      "description": "While at a base, Lullu fills farms with good spirits, increasing the growth rate of the crops by (50~70)%."
     },
     "activeSkills": [
       {
@@ -29868,7 +29868,7 @@
     "partnerSkill": {
       "name": "Sandball Soccer",
       "type": "Follower",
-      "description": "While in party, increases Defense of Pals by . (Does not stack)"
+      "description": "While in party, increases Defense of Ground Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -30009,7 +30009,7 @@
     "partnerSkill": {
       "name": "Birds of a Feather",
       "type": "Mount",
-      "description": "Can be ridden. While fighting together, increased chance of encountering pals with the same Passive Skill as this Pal. (Excludes certain Passive Skills)"
+      "description": "Can be ridden. While fighting together, (15~30)% increased chance of encountering pals with the same Passive Skill as this Pal. (Excludes certain Passive Skills)"
     },
     "activeSkills": [
       {
@@ -30148,7 +30148,7 @@
     "partnerSkill": {
       "name": "Fish Fillet",
       "type": "Sword",
-      "description": "When activated, becomes the player's katana (Attack: ). If it does not revert to its normal form quickly, will become incapacitated. It will also become incapacitated if Iaigiri is used."
+      "description": "When activated, Skutlass becomes the player's katana (Attack: (2600~3900)). If it does not revert to its normal form quickly, Skutlass will become incapacitated. It will also become incapacitated if Iaigiri is used."
     },
     "activeSkills": [
       {
@@ -30286,7 +30286,7 @@
     "partnerSkill": {
       "name": "Seared Fish Fillet",
       "type": "Sword",
-      "description": "When activated, becomes the player's katana (Attack: ). If it does not revert to its normal form quickly, will become incapacitated. It will also become incapacitated if Iaigiri is used."
+      "description": "When activated, Skutlass Ignis becomes the player's katana (Attack: (2900~4200)). If it does not revert to its normal form quickly, Skutlass Ignis will become incapacitated. It will also become incapacitated if Iaigiri is used."
     },
     "activeSkills": [
       {
@@ -30548,7 +30548,7 @@
     "partnerSkill": {
       "name": "Ore-Loving Beast",
       "type": "Mount",
-      "description": "Can be ridden. While in party, reduces weight of by . (Does not stack)"
+      "description": "Can be ridden. While in party, reduces weight of all types of ore by (30~60)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -30684,7 +30684,7 @@
     "partnerSkill": {
       "name": "Ice-Loving Beast",
       "type": "Mount",
-      "description": "Can be ridden. While in party, reduces weight of by . (Does not stack)"
+      "description": "Can be ridden. While in party, reduces weight of all types of ore by (35~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -30813,7 +30813,7 @@
     "partnerSkill": {
       "name": "Night Dancer",
       "type": "Mount",
-      "description": "Can be ridden. Boosts Jump Power while mounted. This Pal's movement speed increases by at night."
+      "description": "Can be ridden. Boosts Jump Power while mounted. This Pal's movement speed increases by +(50~100)% at night."
     },
     "activeSkills": [
       {
@@ -31014,7 +31014,7 @@
     "partnerSkill": {
       "name": "Light Dancer",
       "type": "Mount",
-      "description": "Can be ridden. Boosts Jump Power while mounted. This Pal's Movement Speed increases by for each other Pal in your party. (Excluding )"
+      "description": "Can be ridden. Boosts Jump Power while mounted. This Pal's Movement Speed increases by (5~25)% for each other Neutral Pal in your party. (Excluding Starryon Primo)"
     },
     "activeSkills": [
       {
@@ -31281,7 +31281,7 @@
     "partnerSkill": {
       "name": "Power Stone",
       "type": "Muddy Boost",
-      "description": "While in party, increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
+      "description": "While in party, increases player's and Pals' damage to enemies afflicted with Muddy by (50~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -31429,7 +31429,7 @@
     "partnerSkill": {
       "name": "Power Crystal",
       "type": "Dragon Boost",
-      "description": "While in party, player and party Pals take less damage. (Does not stack)"
+      "description": "While in party, player and party Pals take (15~30)% less Dragon damage. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -31579,7 +31579,7 @@
     "partnerSkill": {
       "name": "Dragon Hunter",
       "type": "Drop Boost",
-      "description": "While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "While in party, Dragon Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -31715,7 +31715,7 @@
     "partnerSkill": {
       "name": "Explosive Strength",
       "type": "Drop Boost",
-      "description": "While in party, when attacking , increases the power of the next weak point attack by . (Does not stack)"
+      "description": "While in party, when attacking enemy weak point, increases the power of the next weak point attack by (30~60)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -31995,7 +31995,7 @@
     "partnerSkill": {
       "name": "Guardian of the Snowy Mountain",
       "type": "Mount",
-      "description": "Can be ridden. While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "Can be ridden. While at a base, increases the Transporting Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -32193,7 +32193,7 @@
     "partnerSkill": {
       "name": "Guardian of the South",
       "type": "Mount",
-      "description": "Can be ridden. While in party, player and party Pals take less damage and are immune to status. (Does not stack)"
+      "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Ground damage and are immune to Muddy status. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -32411,7 +32411,7 @@
     "partnerSkill": {
       "name": "Grave Robber",
       "type": "Farming",
-      "description": "While in party, player and party Pals take less damage. (Does not stack) Sometimes digs up when assigned to ."
+      "description": "While in party, player and party Pals take (15~30)% less Neutral damage. (Does not stack) Sometimes digs up Bone when assigned to Ranch."
     },
     "activeSkills": [
       {
@@ -32555,7 +32555,7 @@
     "partnerSkill": {
       "name": "Entangling Tongue",
       "type": "",
-      "description": "While in party, when the player performs a dodge roll or dodge step, creates a whirlwind that deals damage to enemies it touches ( / Power: ). (Does not stack)"
+      "description": "While in party, when the player performs a dodge roll or dodge step, Carnibora creates a whirlwind that deals damage to enemies it touches (Grass / Power: (40~80)). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -32691,7 +32691,7 @@
     "partnerSkill": {
       "name": "Magma Kaiser",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases the Attack and Defense of the Pal fighting alongside you by whenever you defeat an enemy. This effect lasts 20 seconds and stacks up to five times."
+      "description": "Can be ridden. While in party, increases the Attack and Defense of the Pal fighting alongside you by (5~10)% whenever you defeat an enemy. This effect lasts 20 seconds and stacks up to five times."
     },
     "activeSkills": [
       {
@@ -32905,7 +32905,7 @@
     "partnerSkill": {
       "name": "Dragon Kaiser",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases damage dealt by Player and Pals' attacks when hitting the enemy's elemental weakness by . (Does not stack)"
+      "description": "Can be ridden. While in party, increases damage dealt by Player and Pals' Dragon attacks when hitting the enemy's elemental weakness by (25~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -33142,7 +33142,7 @@
     "partnerSkill": {
       "name": "Forest Laser",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, fires a powerful laser from its right hand."
+      "description": "Can be ridden. While mounted, Dualith fires a powerful Grass laser from its right hand."
     },
     "activeSkills": [
       {
@@ -33469,7 +33469,7 @@
     "partnerSkill": {
       "name": "Corruption Laser",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, fires a powerful laser from its right hand."
+      "description": "Can be ridden. While mounted, Dualith Noct fires a powerful Dark laser from its right hand."
     },
     "activeSkills": [
       {
@@ -33675,7 +33675,7 @@
     "partnerSkill": {
       "name": "Guardian of the Desert",
       "type": "Ground Convert",
-      "description": "When activated, changes the player's attack type to and increases Attack by . Occasionally evades attacks with a flash sidestep during battle."
+      "description": "When activated, Anubis changes the player's attack type to Ground and increases Attack by (30~50)%. Occasionally evades attacks with a flash sidestep during battle."
     },
     "activeSkills": [
       {
@@ -33891,7 +33891,7 @@
     "partnerSkill": {
       "name": "Desert Empress",
       "type": "",
-      "description": "While at a base, boosts 's work speed by . Increases efficiency by if is working at a Workbench, Workshop, or other related facilities. (Does not stack)"
+      "description": "While at a base, boosts Anubis's work speed by (20~40)%. Increases efficiency by (30~60)% if Sekhmet is working at a Workbench, Workshop, or other related facilities. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -34084,7 +34084,7 @@
     "partnerSkill": {
       "name": "Phantom Venom",
       "type": "Poison",
-      "description": "While in party, increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
+      "description": "While in party, increases player's and Pals' damage to enemies afflicted with Poison by (50~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -34216,7 +34216,7 @@
     "partnerSkill": {
       "name": "Scorpion Longwave",
       "type": "",
-      "description": "When activated, changes the player's attack type to and increases Attack by ."
+      "description": "When activated, Prixter Lux changes the player's attack type to Electric and increases Attack by (30~50)%."
     },
     "activeSkills": [
       {
@@ -34351,7 +34351,7 @@
     "partnerSkill": {
       "name": "Masonry Archelon",
       "type": "",
-      "description": "Can be ridden While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "Can be ridden While at a base, increases the Mining Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -34548,7 +34548,7 @@
     "partnerSkill": {
       "name": "Stone-Chaser Archelon",
       "type": "",
-      "description": "Can be ridden. While in party, reduces durability loss of all and by . (Does not stack)"
+      "description": "Can be ridden. While in party, reduces durability loss of all weapons and armor by (80~100)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -34755,7 +34755,7 @@
     "partnerSkill": {
       "name": "Shot-Nyan Mode",
       "type": "Shooter",
-      "description": "When activated, will fire a shotgun at nearby enemies for a limited time. While in party, increases the player's shotgun damage by . (Does not stack)"
+      "description": "When activated, Nyafia will fire a shotgun at nearby enemies for a limited time. While in party, increases the player's shotgun damage by (10~35)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -34891,7 +34891,7 @@
     "partnerSkill": {
       "name": "Master of Unlocking",
       "type": "Chest",
-      "description": "While fighting together, can open treasure chests without using a key. Does not apply to chests that require a specific Work Suitability."
+      "description": "While fighting together, Mimog can open treasure chests without using a key. Does not apply to chests that require a specific Work Suitability."
     },
     "activeSkills": [
       {
@@ -35423,7 +35423,7 @@
     "partnerSkill": {
       "name": "Unknown Invader",
       "type": "Bullet",
-      "description": "While in party, increases the damage of the last bullet fired from a full-auto weapon by . (Does not stack)"
+      "description": "While in party, increases the damage of the last bullet fired from a full-auto weapon by (100~160)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -35552,7 +35552,7 @@
     "partnerSkill": {
       "name": "Unknown Intruder",
       "type": "Mount",
-      "description": "Can be ridden. While in party, increases the player's damage by . (Does not stack)"
+      "description": "Can be ridden. While in party, increases the player's energy weapon damage by (10~35)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -35691,7 +35691,7 @@
     "partnerSkill": {
       "name": "Prayer for Abundant Harvest",
       "type": "Drop Boost",
-      "description": "While at a base, 's prayers bless the crops, increasing their harvest by ."
+      "description": "While at a base, Prunelia's prayers bless the crops, increasing their harvest by (18~35)%."
     },
     "activeSkills": [
       {
@@ -35839,7 +35839,7 @@
     "partnerSkill": {
       "name": "Soul Collector",
       "type": "Drop Boost",
-      "description": "While fighting together, Pals drop more Pal Souls when defeated. (Does not stack)"
+      "description": "While fighting together, Pals drop +(100~200)% more Pal Souls when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -35976,7 +35976,7 @@
     "partnerSkill": {
       "name": "Soul Binder",
       "type": "Grass Boost",
-      "description": "While in party, increases Defense of Pals by . (Does not stack)"
+      "description": "While in party, increases Defense of Grass Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -36111,7 +36111,7 @@
     "partnerSkill": {
       "name": "Dig, Smokie! Dig!",
       "type": "Detection",
-      "description": "When activated, uses its sharp sense of smell to detect nearby . While fighting together, acquisition increases by ."
+      "description": "When activated, uses its sharp sense of smell to detect nearby Chromite. While fighting together, Chromite acquisition increases by +(100~200)%."
     },
     "activeSkills": [
       {
@@ -36255,7 +36255,7 @@
     "partnerSkill": {
       "name": "Cryo Instincts",
       "type": "",
-      "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While at a base, increases the Cooling Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -36400,7 +36400,7 @@
     "partnerSkill": {
       "name": "Masquerade Dance",
       "type": "Drop Boost",
-      "description": "While in party, increases Party Pals' by . (Does not stack)"
+      "description": "While in party, increases Party Pals' EXP gained by (40~80)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -36536,7 +36536,7 @@
     "partnerSkill": {
       "name": "Chilled Whale Cruiser",
       "type": "Water Mount",
-      "description": "Can be ridden. While in party, fishing minigames start with the capture gauge increased by . Additionally, while the bars overlap, capture progress increases by . (Does not stack)"
+      "description": "Can be ridden. While in party, fishing minigames start with the capture gauge increased by (5~14)%. Additionally, while the bars overlap, capture progress increases by (5~14)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -36760,7 +36760,7 @@
     "partnerSkill": {
       "name": "Cozy Whale Cruiser",
       "type": "Mount",
-      "description": "Can be ridden. While in party, fishing minigame begins with the capture gauge higher than usual, and capture progress increases by while the bars overlap. (Does not stack)"
+      "description": "Can be ridden. While in party, fishing minigame begins with the capture gauge (7~17)% higher than usual, and capture progress increases by (7~17)% while the bars overlap. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -37057,7 +37057,7 @@
     "partnerSkill": {
       "name": "Grassland Gymnast",
       "type": "Air Dash",
-      "description": "While in party, grants additional jump and additional mid-air dash. (Does not stack)"
+      "description": "While in party, grants 1 additional jump and 1 additional mid-air dash. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -37217,7 +37217,7 @@
     "partnerSkill": {
       "name": "Blade of Uncontrolled Passion",
       "type": "Dismantling",
-      "description": "While in party, the amount of items obtained from using the increases by . (Does not stack)"
+      "description": "While in party, the amount of items obtained from using the Meat Cleaver increases by (100~200)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -37401,7 +37401,7 @@
     "partnerSkill": {
       "name": "Sandstorm's Blessing",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, changes the player's attack type to and increases Attack by ."
+      "description": "Can be ridden. While mounted, changes the player's attack type to Ground and increases Attack by (5~20)%."
     },
     "activeSkills": [
       {
@@ -37678,7 +37678,7 @@
     "partnerSkill": {
       "name": "Yokozuna's Presence",
       "type": "Mount",
-      "description": "Can be ridden. While in party, player and party Pals take less damage and are immune to . (Does not stack)"
+      "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Electric damage and are immune to Electrify. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -37814,7 +37814,7 @@
     "partnerSkill": {
       "name": "Blessing of Purification",
       "type": "Mount",
-      "description": "Can be ridden. This Pal's Attack and Movement Speed increases by for each other Pal in your party. When in party, recovers Health of the player and Party Pals by per second. (Does not stack)"
+      "description": "Can be ridden. This Pal's Attack and Movement Speed increases by (2~6)% for each other Neutral Pal in your party. When in party, recovers Health of the player and Party Pals by (0.15~0.75)% per second. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -38137,7 +38137,7 @@
     "partnerSkill": {
       "name": "Blessing of Chaos",
       "type": "",
-      "description": "Can be ridden. While in party, the Pal fighting alongside you gradually loses Health in exchange for Attack increase. (Does not stack)"
+      "description": "Can be ridden. While in party, the Pal fighting alongside you gradually loses Health in exchange for (40~80)% Attack increase. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -38418,7 +38418,7 @@
     "partnerSkill": {
       "name": "Black Ankylosaur",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. Increases the damage dealt to ores by , and you can obtain more while mounted."
+      "description": "Can be ridden as a flying mount. Increases the damage dealt to ores by (1100~3300)%, and you can obtain (150~300)% more Ore while mounted."
     },
     "activeSkills": [
       {
@@ -38633,7 +38633,7 @@
     "partnerSkill": {
       "name": "Steel Guardian Mode",
       "type": "Self Boost",
-      "description": "When activated, a steel resolve increases 's Attack by and Defense by for a limited time."
+      "description": "When activated, a steel resolve increases Knocklem's Attack by (50~200)% and Defense by (50~200)% for a limited time."
     },
     "activeSkills": [
       {
@@ -38875,7 +38875,7 @@
     "partnerSkill": {
       "name": "Iron Guardian Mode",
       "type": "",
-      "description": "When activated, a steel resolve increases 's Attack by and Defense by for a limited time."
+      "description": "When activated, a steel resolve increases Knocklem Ignis's Attack by (60~210)% and Defense by (60~210)% for a limited time."
     },
     "activeSkills": [
       {
@@ -39142,7 +39142,7 @@
     "partnerSkill": {
       "name": "Aegis Shield",
       "type": "Mount",
-      "description": "Can be ridden. While in party, reduces shield regeneration delay by and reduces damage taken by your shield by . (Does not stack)"
+      "description": "Can be ridden. While in party, reduces shield regeneration delay by (30~60)% and reduces damage taken by your shield by (65~80)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -39326,7 +39326,7 @@
     "partnerSkill": {
       "name": "Plasma Dash",
       "type": "Mount",
-      "description": "Can be ridden. Grants , to move at even higher speeds."
+      "description": "Can be ridden. Grants Air Dash, to move at even higher speeds."
     },
     "activeSkills": [
       {
@@ -39655,7 +39655,7 @@
     "partnerSkill": {
       "name": "Charging Shell",
       "type": "",
-      "description": "While in party, the player's attacks increase buildup by . (Does not stack)"
+      "description": "While in party, the player's attacks increase Electrify buildup by (2~6). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -39796,7 +39796,7 @@
     "partnerSkill": {
       "name": "Grounding Shell",
       "type": "",
-      "description": "While in party, player and party Pals take less damage, and are immune to . (Does not stack)"
+      "description": "While in party, player and party Pals take (15~30)% less Water damage, and are immune to Soak. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -40065,7 +40065,7 @@
     "partnerSkill": {
       "name": "Fuzzy Fairy",
       "type": "",
-      "description": "While in party, increases the capture rate of Pals afflicted with . (Does not stack)"
+      "description": "While in party, increases the capture rate of Pals afflicted with Ivy-Covered. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -40197,7 +40197,7 @@
     "partnerSkill": {
       "name": "Friend of Earth",
       "type": "",
-      "description": "While in party, increases the player's Defense by while sprinting. (Does not stack)"
+      "description": "While in party, increases the player's Defense by (50~65)% while sprinting. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -40327,7 +40327,7 @@
     "partnerSkill": {
       "name": "Void-Dweller",
       "type": "",
-      "description": "While in party, increases the player's damage dealt to enemies that are not in combat by . (Does not stack)"
+      "description": "While in party, increases the player's damage dealt to enemies that are not in combat by (50~100)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -40462,7 +40462,7 @@
     "partnerSkill": {
       "name": "Chillswitch",
       "type": "",
-      "description": "While in party, when the player attacks an enemy afflicted with , the enemy , dealing damage equal to of the player's attack damage to nearby enemies. (Does not stack.)"
+      "description": "While in party, when the player attacks an enemy afflicted with Electrify, the enemy discharges electricity, dealing damage equal to (40~60)% of the player's attack damage to nearby enemies. (Does not stack.)"
     },
     "activeSkills": [
       {
@@ -40605,7 +40605,7 @@
     "partnerSkill": {
       "name": "Grinning Death",
       "type": "",
-      "description": "While in party, attacking enemies afflicted with reduces their Attack by . (Does not stack)"
+      "description": "While in party, attacking enemies afflicted with Poison reduces their Attack by (40~80)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -40746,7 +40746,7 @@
     "partnerSkill": {
       "name": "Charming Fish",
       "type": "",
-      "description": "Can be ridden to travel on water. While in party, makes it easier to fish up . (Does not stack)"
+      "description": "Can be ridden to travel on water. While in party, makes it easier to fish up talented Pals. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -40882,7 +40882,7 @@
     "partnerSkill": {
       "name": "Shocking Fish",
       "type": "",
-      "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to and increases Attack by . While in party, makes it easier to fish up . (Does not stack)"
+      "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to Electric and increases Attack by (5~20)%. While in party, makes it easier to fish up talented Pals. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -41081,7 +41081,7 @@
     "partnerSkill": {
       "name": "Long-Sleeved Hurray",
       "type": "Cooldown",
-      "description": "While in party, reduces the for other party Pals by . (Does not stack)"
+      "description": "While in party, reduces the Partner Skill cooldowns for other party Pals by (10~50)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -41210,7 +41210,7 @@
     "partnerSkill": {
       "name": "Liberated Pterosaur",
       "type": "",
-      "description": "Can be ridden as a flying mount. This Pal's Attack and Movement Speed increase by for each other or Pal in your party."
+      "description": "Can be ridden as a flying mount. This Pal's Attack and Movement Speed increase by (2~6)% for each other Dragon or Dark Pal in your party."
     },
     "activeSkills": [
       {
@@ -41408,7 +41408,7 @@
     "partnerSkill": {
       "name": "Resentful Pterosaur",
       "type": "",
-      "description": "Can be ridden as a flying mount. This Pal's Attack and Movement Speed increase by for each other or Pal in your party. (Excluding )"
+      "description": "Can be ridden as a flying mount. This Pal's Attack and Movement Speed increase by (2~6)% for each other Dragon or Fire Pal in your party. (Excluding Eidrolon Ignis)"
     },
     "activeSkills": [
       {
@@ -41684,7 +41684,7 @@
     "partnerSkill": {
       "name": "Electro-Massage Incubation",
       "type": "",
-      "description": "Can be ridden as a flying mount. While at a base, shortens the time it takes to incubate eggs by . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While at a base, shortens the time it takes to incubate eggs by (20~40)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -41820,7 +41820,7 @@
     "partnerSkill": {
       "name": "Flower Dance",
       "type": "",
-      "description": "While in party, extends the invincibility period during dodge rolls and dodge steps by . (Does not stack)"
+      "description": "While in party, extends the invincibility period during dodge rolls and dodge steps by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -41957,7 +41957,7 @@
     "partnerSkill": {
       "name": "Burning Future",
       "type": "",
-      "description": "While in party, when the player attacks an enemy afflicted with , the enemy , dealing damage equal to of the player's attack damage to nearby enemies. (Does not stack.)"
+      "description": "While in party, when the player attacks an enemy afflicted with Burn, the enemy explodes, dealing damage equal to (40~60)% of the player's attack damage to nearby enemies. (Does not stack.)"
     },
     "activeSkills": [
       {
@@ -42162,7 +42162,7 @@
     "partnerSkill": {
       "name": "Glorious Mist",
       "type": "Mount",
-      "description": "Can be ridden. While in party, the player's attacks increase buildup by . (Does not stack)"
+      "description": "Can be ridden. While in party, the player's attacks increase Soak buildup by (2~6). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -42362,7 +42362,7 @@
     "partnerSkill": {
       "name": "Trick-Loving Fluffle",
       "type": "",
-      "description": "While in party, when the player's Health falls below 50%, generates an explosion around the player ( / Power: / buildup: ). Additionally, while the player's Health is below 50%, the player's Attack is increased by . (Does not stack)"
+      "description": "While in party, when the player's Health falls below 50%, Dupin generates an explosion around the player (Fire / Power: (100~200) / Burn buildup: 777). Additionally, while the player's Health is below 50%, the player's Attack is increased by (30~50)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -42624,7 +42624,7 @@
     "partnerSkill": {
       "name": "Dark-Nester",
       "type": "",
-      "description": "Can be ridden as a flying mount. While in party, increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, increases player's and Pals' damage to enemies afflicted with Blind by (50~65)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -42888,7 +42888,7 @@
     "partnerSkill": {
       "name": "Snake's Sagacity",
       "type": "",
-      "description": "While in party, the player's attacks increase buildup by . (Does not stack)"
+      "description": "While in party, the player's attacks increase Blind buildup by (2~6). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -43152,7 +43152,7 @@
     "partnerSkill": {
       "name": "Charming Spore",
       "type": "",
-      "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
+      "description": "While at a base, increases the Medicine Production Work Suitability Level for all other Base Pals by +1. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -43421,7 +43421,7 @@
     "partnerSkill": {
       "name": "Lantern Enchantment",
       "type": "",
-      "description": "While in party, the player's arrows , dealing additional damage equal to of the player's attack damage. (Does not stack)"
+      "description": "While in party, the player's arrows explode on contact, dealing additional damage equal to (15~30)% of the player's attack damage. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -43697,7 +43697,7 @@
     "partnerSkill": {
       "name": "Hidden Dark Energy",
       "type": "Dark Boost",
-      "description": "While in party, increases Defense of Pals by . (Does not stack)"
+      "description": "While in party, increases Defense of Dark Pals by (15~30)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -43966,7 +43966,7 @@
     "partnerSkill": {
       "name": "Untainted Maiden",
       "type": "",
-      "description": "While in party, increases the player's Attack by if all Pals in party are different species. (Does not stack)"
+      "description": "While in party, increases the player's Attack by (30~80)% if all Pals in party are different species. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -44230,7 +44230,7 @@
     "partnerSkill": {
       "name": "Stage Combat",
       "type": "",
-      "description": "While in party, the player's attacks increase buildup by . (Does not stack)"
+      "description": "While in party, the player's attacks increase Burn buildup by (2~6). (Does not stack)"
     },
     "activeSkills": [
       {
@@ -44553,7 +44553,7 @@
     "partnerSkill": {
       "name": "Indestructible Fortress",
       "type": "Mount",
-      "description": "Can be ridden. While in party, player and party Pals take less damage from , and are immune to . (Does not stack)"
+      "description": "Can be ridden. While in party, player and party Pals take (60~80)% less damage from explosive attacks, and are immune to Stun. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -45146,7 +45146,7 @@
     "partnerSkill": {
       "name": "Harvest Goddess",
       "type": "Heal",
-      "description": "When activated, the queen's soothing graces restore the Health of the player and Party Pals by ."
+      "description": "When activated, the queen's soothing graces restore the Health of the player and Party Pals by (80~90)%."
     },
     "activeSkills": [
       {
@@ -45432,7 +45432,7 @@
     "partnerSkill": {
       "name": "Goddess of the Tranquil Light",
       "type": "Heal",
-      "description": "When activated, the queen's soothing graces restore the Health of the player and Party Pals by ."
+      "description": "When activated, the queen's soothing graces restore the Health of the player and Party Pals by (85~95)%."
     },
     "activeSkills": [
       {
@@ -45730,7 +45730,7 @@
     "partnerSkill": {
       "name": "Ferocious Thunder Dragon",
       "type": "Orserk",
-      "description": "While in party, hitting an enemy with a bullet increases the Attack and Defense of the Pal fighting alongside you by for 5 seconds. This effect stacks up to 30 times. (Does not stack.)"
+      "description": "While in party, hitting an enemy with a bullet increases the Attack and Defense of the Pal fighting alongside you by (1~5)% for 5 seconds. This effect stacks up to 30 times. (Does not stack.)"
     },
     "activeSkills": [
       {
@@ -45976,7 +45976,7 @@
     "partnerSkill": {
       "name": "Scorching Predator",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, Ice Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -46215,7 +46215,7 @@
     "partnerSkill": {
       "name": "Tidal Predator",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While in party, Pals drop more items when defeated. (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, Fire Pals drop (40~80)% more items when defeated. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -46455,7 +46455,7 @@
     "partnerSkill": {
       "name": "Modified DNA",
       "type": "Mount",
-      "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. Enhances attacks by while mounted."
+      "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. Enhances Dark attacks by (15~30)% while mounted."
     },
     "activeSkills": [
       {
@@ -46678,7 +46678,7 @@
     "partnerSkill": {
       "name": "Celestial Darkness",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, enhances and attacks by ."
+      "description": "Can be ridden as a flying mount. While mounted, enhances Neutral and Dark attacks by (15~30)%."
     },
     "activeSkills": [
       {
@@ -46938,7 +46938,7 @@
     "partnerSkill": {
       "name": "Blizzard Crash",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, delivers crushing blows with a hammer forged from ."
+      "description": "Can be ridden. While mounted, delivers crushing blows with a hammer forged from Ice."
     },
     "activeSkills": [
       {
@@ -47260,7 +47260,7 @@
     "partnerSkill": {
       "name": "Azure Sovereign",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. This Pal's Attack increases by for each other Pal in your party."
+      "description": "Can be ridden as a flying mount. This Pal's Attack increases by (4~8)% for each other Dragon Pal in your party."
     },
     "activeSkills": [
       {
@@ -47475,7 +47475,7 @@
     "partnerSkill": {
       "name": "Spore Stalwart",
       "type": "",
-      "description": "While in party, when the player attacks an enemy afflicted with , the enemy , dealing additional damage equal to of the player's attack damage. (Does not stack) Also grants to both the player and their Pals."
+      "description": "While in party, when the player attacks an enemy afflicted with Ivy-Covered, the enemy explodes, dealing additional damage equal to (40~60)% of the player's attack damage. (Does not stack) Also grants immunity to the World Tree's Explosive Spores to both the player and their Pals."
     },
     "activeSkills": [
       {
@@ -47830,7 +47830,7 @@
     "partnerSkill": {
       "name": "Mist Stalwart",
       "type": "",
-      "description": "When activated, the player's attacks increase buildup by . While in party, grants the player and party Pals immunity to , and in the World Tree area. (Does not stack)"
+      "description": "When activated, the player's attacks increase Poison buildup by (2~6). While in party, grants the player and party Pals immunity to Poison, and nullifies the effects of toxic gas in the World Tree area. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -48196,7 +48196,7 @@
     "partnerSkill": {
       "name": "Nightmare Iris",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier."
+      "description": "When activated, attacks targeted enemy with Nightmare Ray. When this Pal uses Nightmare Ray, it has a x(1.1~2.5) damage multiplier."
     },
     "activeSkills": [
       {
@@ -48363,7 +48363,7 @@
     "partnerSkill": {
       "name": "Nightmare Stare",
       "type": "Attack",
-      "description": "When activated, attacks targeted enemy with . When this Pal uses , it has a damage multiplier."
+      "description": "When activated, attacks targeted enemy with Nightmare Bloom. When this Pal uses Nightmare Bloom, it has a x(1.1~2.5) damage multiplier."
     },
     "activeSkills": [
       {
@@ -48540,7 +48540,7 @@
     "partnerSkill": {
       "name": "Meteor Wings",
       "type": "Mount",
-      "description": "Can be ridden as a flying mount. While in party, damage done by increases by . (Does not stack)"
+      "description": "Can be ridden as a flying mount. While in party, damage done by Partner Skills of weapon-wielding Pals increases by (20~50)%. (Does not stack)"
     },
     "activeSkills": [
       {
@@ -48670,7 +48670,7 @@
     "partnerSkill": {
       "name": "Sacred Barrier",
       "type": "Mount",
-      "description": "Can be ridden. While mounted, it generates a barrier that blocks all attacks. Can while mounted."
+      "description": "Can be ridden. While mounted, it generates a barrier that blocks all attacks. Can triple jump while mounted."
     },
     "activeSkills": [
       {
@@ -48818,7 +48818,7 @@
     "partnerSkill": {
       "name": "Holy Knight of the Firmament",
       "type": "Mount",
-      "description": "Can be ridden. Can while mounted. Activate to have stay by your side and attack enemies in tandem."
+      "description": "Can be ridden. Can triple jump while mounted. Activate Spear Thrust to have Necromus stay by your side and attack enemies in tandem."
     },
     "activeSkills": [
       {
@@ -48986,7 +48986,7 @@
     "partnerSkill": {
       "name": "Dark Knight of the Abyss",
       "type": "Mount",
-      "description": "Can be ridden. Can while mounted. When skill is activated, a in your party will appear and attack alongside you."
+      "description": "Can be ridden. Can double jump while mounted. When Twin Spears skill is activated, a Paladius in your party will appear and attack alongside you."
     },
     "activeSkills": [
       {
@@ -49147,7 +49147,7 @@
     "partnerSkill": {
       "name": "Icy Steed",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to , increases Attack by , and apply buildup by ."
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Ice, increases Attack by (10~40)%, and apply Freeze buildup by (2~6)."
     },
     "activeSkills": [
       {
@@ -49308,7 +49308,7 @@
     "partnerSkill": {
       "name": "Black Steed",
       "type": "Flying Mount",
-      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to , increases Attack by , and apply buildup by ."
+      "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Dark, increases Attack by (10~40)%, and apply Blind buildup by (2~6)."
     },
     "activeSkills": [
       {
@@ -49473,7 +49473,7 @@
     "partnerSkill": {
       "name": "Sentinel of the Great Sea",
       "type": "Water Mount",
-      "description": "While in party, it follows up the player's attacks with spear strikes. Can be ridden to travel on water. While mounted, it can leap high into the air over water."
+      "description": "While in party, it follows up the player's attacks with Water spear strikes. Can be ridden to travel on water. While mounted, it can leap high into the air over water."
     },
     "activeSkills": [
       {

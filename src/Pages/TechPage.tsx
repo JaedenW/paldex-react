@@ -14,6 +14,8 @@ import {
 import { techs } from '../data/gear';
 import { useDocumentTitle } from '../Hooks/useDocumentTitle';
 import { useHashTarget } from '../Hooks/useHashTarget';
+import { useInfiniteScroll } from '../Hooks/useInfiniteScroll';
+import InfiniteSentinel from '../Components/InfiniteSentinel';
 import { useQueryPatch, useQueryState } from '../Hooks/useQueryState';
 import {
   byLevel,
@@ -27,36 +29,43 @@ import { cn } from '../Utils/cn';
 const MAX_LEVEL = Math.max(...techs.map((t) => t.level));
 const totals = runningTotals(techs);
 
-/** The level whose section is nearest the top of the screen, for the level list */
+/**
+ * The level being read, for the level list: the last one whose heading has
+ * scrolled past a line just under the sticky bar, or the first one before that.
+ */
 function useActiveLevel(groups: { level: number }[]) {
   const [active, setActive] = React.useState<number>();
   React.useEffect(() => {
-    const els = groups
-      .map((g) => document.getElementById(`level-${g.level}`))
-      .filter((e): e is HTMLElement => !!e);
-    if (els.length === 0) return;
-    const visible = new Set<number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const level = Number((e.target as HTMLElement).dataset.level);
-          if (e.isIntersecting) visible.add(level);
-          else visible.delete(level);
-        }
-        if (visible.size) setActive(Math.min(...visible));
-      },
-      { rootMargin: '-130px 0px -60% 0px' }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    if (groups.length === 0) return;
+    const READING_LINE = 140; // px from the top of the screen
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = groups[0].level;
+      for (const g of groups) {
+        const el = document.getElementById(`level-${g.level}`);
+        if (!el || el.getBoundingClientRect().top > READING_LINE) break;
+        current = g.level;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [groups]);
   return active;
 }
 
-const goToLevel = (level: number) =>
-  document
-    .getElementById(`level-${level}`)
-    ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+/** Levels drawn at first, and added each time the reader nears the end */
+const LEVELS_PER_PAGE = 6;
 
 export default function TechPage() {
   useDocumentTitle('Technology');
@@ -109,8 +118,43 @@ export default function TechPage() {
 
   const groups = React.useMemo(() => byLevel(shown), [shown]);
   const sum = totalCost(shown);
-  const active = useActiveLevel(groups);
   const filtered = !!(query || kind || unlocks || level);
+
+  // All 588 cards at once make a very long page, so levels are drawn a few at a time
+  const { limit, hasMore, sentinelRef, showAll, showUpTo } = useInfiniteScroll(
+    groups.length,
+    LEVELS_PER_PAGE,
+    [query, kind, unlocks, level].join('|')
+  );
+  const drawn = React.useMemo(() => groups.slice(0, limit), [groups, limit]);
+  const active = useActiveLevel(drawn);
+
+  // Jumping to a level or tech that isn't drawn yet draws up to it, then scrolls there
+  const [jump, setJump] = React.useState<{
+    id: string;
+    block: ScrollLogicalPosition;
+  }>();
+  React.useEffect(() => {
+    if (!jump) return;
+    const el = document.getElementById(jump.id);
+    if (!el) return; // not drawn yet; this runs again once it is
+    el.scrollIntoView({ block: jump.block, behavior: 'smooth' });
+    setJump(undefined);
+  }, [jump, drawn]);
+  const goToLevel = (lv: number) => {
+    showUpTo(groups.findIndex((g) => g.level === lv) + 1);
+    setJump({ id: `level-${lv}`, block: 'start' });
+  };
+  // a link to one tech, such as from search
+  React.useEffect(() => {
+    const id = hash.slice(1);
+    const index = groups.findIndex((g) => g.techs.some((t) => t.id === id));
+    if (index < 0) return;
+    showUpTo(index + 1);
+    setJump({ id, block: 'center' });
+    // only when the link changes, not as more levels are drawn
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash]);
 
   const counts = {
     all: techs.length,
@@ -257,8 +301,8 @@ export default function TechPage() {
               : `Showing all ${MAX_LEVEL} levels`}
           </p>
         </div>
-        <dl className="grid min-w-0 flex-1 grid-cols-3 gap-2 sm:max-w-xl">
-          <Stat label="Technologies">{sum.count}</Stat>
+        <dl className="grid min-w-0 flex-1 basis-full grid-cols-3 gap-2 sm:max-w-xl sm:basis-0">
+          <Stat label="Techs">{sum.count}</Stat>
           <Stat label="Tech points">{sum.points}</Stat>
           <Stat label="Ancient points">{sum.ancientPoints}</Stat>
         </dl>
@@ -295,7 +339,7 @@ export default function TechPage() {
             </nav>
 
             <div className="space-y-8">
-              {groups.map((g) => {
+              {drawn.map((g) => {
                 const cost = totalCost(g.techs);
                 const running = totals.get(g.level);
                 return (
@@ -344,6 +388,11 @@ export default function TechPage() {
                 );
               })}
             </div>
+            <InfiniteSentinel
+              sentinelRef={sentinelRef}
+              hasMore={hasMore}
+              showAll={showAll}
+            />
           </div>
         </div>
       )}

@@ -120,7 +120,11 @@
 @utility grid-fluid {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(var(--min, 10rem), 1fr));
+  /* never wider than the box, so a large --min still fits a narrow phone */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--min, 10rem), 100%), 1fr)
+  );
 }
 @media (min-width: 40rem) {
   .grid-fluid {
