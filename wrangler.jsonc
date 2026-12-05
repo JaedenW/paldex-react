@@ -1,0 +1,13 @@
+// Cloudflare Workers config: the site is static files built by `npm run build`.
+{
+  "name": "paldex-react",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./build",
+    // any address that isn't a file gets index.html, so React Router can show it
+    "not_found_handling": "single-page-application",
+  },
+  // Workers Builds runs `wrangler preview` for branches other than main, and it
+  // needs this block. The site has no bindings or variables, so it stays empty.
+  "previews": {},
+}
