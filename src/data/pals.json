@@ -4342,7 +4342,7 @@
     },
     "partnerSkill": {
       "name": "Kuudere",
-      "type": "Dig, Dog! Dig!",
+      "type": "Detection",
       "description": "When activated, detects the location of nearby ."
     },
     "activeSkills": [
@@ -12268,7 +12268,7 @@
     },
     "partnerSkill": {
       "name": "Crackle Booster",
-      "type": "",
+      "type": "Generating Electricity Boost",
       "description": "While at a base, increases the Work Suitability Level for all other Base Pals by . (Does not stack)"
     },
     "activeSkills": [
@@ -14368,7 +14368,7 @@
     },
     "partnerSkill": {
       "name": "Too Cool to be Seen",
-      "type": "Detection",
+      "type": "Invisibility",
       "description": "When activated, and the player become , making them undetectable to enemies for seconds."
     },
     "activeSkills": [
@@ -14518,7 +14518,7 @@
     },
     "partnerSkill": {
       "name": "Too Cool to be Seen",
-      "type": "Detection",
+      "type": "Invisibility",
       "description": "When activated, and the player become , making them undetectable to enemies for seconds."
     },
     "activeSkills": [
@@ -15331,7 +15331,7 @@
     },
     "partnerSkill": {
       "name": "Grounded Archer",
-      "type": "Passive",
+      "type": "Bow",
       "description": "While in party, increases the player's by . (Does not stack)"
     },
     "activeSkills": [
@@ -15470,7 +15470,7 @@
     },
     "partnerSkill": {
       "name": "Master Archer",
-      "type": "Passive",
+      "type": "Bow",
       "description": "While in party, increases the player's by . (Does not stack)"
     },
     "activeSkills": [
@@ -34083,7 +34083,7 @@
     },
     "partnerSkill": {
       "name": "Phantom Venom",
-      "type": "Detection",
+      "type": "Poison",
       "description": "While in party, increases player's and Pals' damage to enemies afflicted with by . (Does not stack)"
     },
     "activeSkills": [
@@ -34890,7 +34890,7 @@
     },
     "partnerSkill": {
       "name": "Master of Unlocking",
-      "type": "Follower",
+      "type": "Chest",
       "description": "While fighting together, can open treasure chests without using a key. Does not apply to chests that require a specific Work Suitability."
     },
     "activeSkills": [
@@ -35422,7 +35422,7 @@
     },
     "partnerSkill": {
       "name": "Unknown Invader",
-      "type": "Drop Boost",
+      "type": "Bullet",
       "description": "While in party, increases the damage of the last bullet fired from a full-auto weapon by . (Does not stack)"
     },
     "activeSkills": [
@@ -35975,7 +35975,7 @@
     },
     "partnerSkill": {
       "name": "Soul Binder",
-      "type": "",
+      "type": "Grass Boost",
       "description": "While in party, increases Defense of Pals by . (Does not stack)"
     },
     "activeSkills": [
@@ -36110,7 +36110,7 @@
     },
     "partnerSkill": {
       "name": "Dig, Smokie! Dig!",
-      "type": "Dig, Dog! Dig!",
+      "type": "Detection",
       "description": "When activated, uses its sharp sense of smell to detect nearby . While fighting together, acquisition increases by ."
     },
     "activeSkills": [
@@ -36535,7 +36535,7 @@
     },
     "partnerSkill": {
       "name": "Chilled Whale Cruiser",
-      "type": "Mount",
+      "type": "Water Mount",
       "description": "Can be ridden. While in party, fishing minigames start with the capture gauge increased by . Additionally, while the bars overlap, capture progress increases by . (Does not stack)"
     },
     "activeSkills": [
@@ -37056,7 +37056,7 @@
     },
     "partnerSkill": {
       "name": "Grassland Gymnast",
-      "type": "Grass Convert",
+      "type": "Air Dash",
       "description": "While in party, grants additional jump and additional mid-air dash. (Does not stack)"
     },
     "activeSkills": [
@@ -37216,7 +37216,7 @@
     },
     "partnerSkill": {
       "name": "Blade of Uncontrolled Passion",
-      "type": "Drop Boost",
+      "type": "Dismantling",
       "description": "While in party, the amount of items obtained from using the increases by . (Does not stack)"
     },
     "activeSkills": [
@@ -37677,7 +37677,7 @@
     },
     "partnerSkill": {
       "name": "Yokozuna's Presence",
-      "type": "",
+      "type": "Mount",
       "description": "Can be ridden. While in party, player and party Pals take less damage and are immune to . (Does not stack)"
     },
     "activeSkills": [
@@ -41080,7 +41080,7 @@
     },
     "partnerSkill": {
       "name": "Long-Sleeved Hurray",
-      "type": "",
+      "type": "Cooldown",
       "description": "While in party, reduces the for other party Pals by . (Does not stack)"
     },
     "activeSkills": [
@@ -49812,7 +49812,7 @@
     },
     "partnerSkill": {
       "name": "Resonant Guardian",
-      "type": "",
+      "type": "Panthalus",
       "description": "Can be ridden as a flying mount. Only 1 can be summoned to a base. While at a base, it constantly patrols the skies and bombards intruders from high above."
     },
     "activeSkills": [
