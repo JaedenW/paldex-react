@@ -358,18 +358,6 @@
       "pal": "azurmane"
     },
     {
-      "id": "alpha/azurmane/-1106,-1315",
-      "layer": "alpha",
-      "map": "world",
-      "name": "Azurmane",
-      "pal": "azurmane",
-      "x": -1106,
-      "y": -1315,
-      "level": 57,
-      "region": "The Oculus Gate, Tower in Sight",
-      "note": "Position from the wiki"
-    },
-    {
       "id": "alpha/azurobe/-176,-266",
       "layer": "alpha",
       "map": "world",
@@ -616,15 +604,15 @@
       "pal": "faleris-aqua"
     },
     {
-      "id": "alpha/faleris-aqua/-628,-1048",
+      "id": "alpha/faleris-aqua/-1306,-1320",
       "layer": "alpha",
       "map": "world",
       "name": "Faleris Aqua",
       "pal": "faleris-aqua",
-      "x": -628,
-      "y": -1048,
-      "level": 56,
-      "region": "Withered Seaside",
+      "x": -1306,
+      "y": -1320,
+      "level": 66,
+      "region": "-",
       "note": "Position from the wiki"
     },
     {
@@ -1021,18 +1009,6 @@
       "pal": "nyafia"
     },
     {
-      "id": "alpha/nyafia/-1114,-940",
-      "layer": "alpha",
-      "map": "world",
-      "name": "Nyafia",
-      "pal": "nyafia",
-      "x": -1114,
-      "y": -940,
-      "level": 57,
-      "region": "Scorched Hill",
-      "note": "Position from the wiki"
-    },
-    {
       "id": "alpha/omascul/-708,-930",
       "layer": "alpha",
       "map": "world",
@@ -1042,18 +1018,6 @@
       "region": "Scorched Ashland",
       "name": "Omascul",
       "pal": "omascul"
-    },
-    {
-      "id": "alpha/omascul/-1183,-1490",
-      "layer": "alpha",
-      "map": "world",
-      "name": "Omascul",
-      "pal": "omascul",
-      "x": -1183,
-      "y": -1490,
-      "level": 55,
-      "region": "Frozen Coral Hill",
-      "note": "Position from the wiki"
     },
     {
       "id": "alpha/ophydia/-590,-1478",
@@ -1201,18 +1165,6 @@
       "region": "The Oculus Gate, Tower in Sight",
       "name": "Splatterina",
       "pal": "splatterina"
-    },
-    {
-      "id": "alpha/splatterina/-1209,-1326",
-      "layer": "alpha",
-      "map": "world",
-      "name": "Splatterina",
-      "pal": "splatterina",
-      "x": -1209,
-      "y": -1326,
-      "level": 58,
-      "region": "-",
-      "note": "Position from the wiki"
     },
     {
       "id": "alpha/starryon/-893,-1293",

@@ -1032,7 +1032,7 @@
     "prose": [
       "Caprity is passive and will flee when it sees the player, though it will fight back when attacked.",
       "Caprity can be found in the Windswept Hills, the northern Moonless Shore, the southern Verdant Brook, the Isle of Silence, the Isle of Murmurs, and the Foot of the Astral Mountains. It typically spawns alone or in a pair.",
-      "A group of Caprity can also be found being attacked by Syndicate Thugs as an incident. It can also be found accompanied by numerous early-game Pals or Caprity Noct.",
+      "A group of Caprity can also be found being attacked by Syndicate Thugs as an incident in the Grassland Region. It can also be found accompanied by numerous early-game Pals or Caprity Noct.",
       "Caprity can also be found caged within PAL Genetic Research Unit camps in the Astral Mountains."
     ],
     "regions": [
@@ -2884,15 +2884,18 @@
   },
   "finsider-ignis": {
     "prose": [
-      "Finsider Ignis can be fished up on the Phantom Isle and throughout most of Feybreak."
+      "Finsider Ignis can be fished up on the Phantom Isle, the No. 2 Wildlife Sanctuary, the Flamepulse Islet, and throughout most of Feybreak.",
+      "Finsider Ignis can also show up in Palpagos Islands Defense Force raiding parties to the player's base if the Gold Coin Assembly Line is constructed."
     ],
     "eggTemperature": "Cool",
     "spawns": 1124
   },
   "petallia": {
     "prose": [
-      "Petallia can be found in the No. 1 Wildlife Sanctuary and Mount Flopie Summit.",
-      "Petallia is passive and will flee when it sees the player, though it will fight back when attacked."
+      "Petallia can be found in the northern Moonless Shore and the Northern Rock Field.",
+      "Petallia can also be found caged in Moonflower Clan camps throughout Sakurajima.",
+      "Petallia is passive and will flee when it sees the player, though it will fight back when attacked.",
+      "An Alpha Petallia can spawn together with an Alpha Petallia Ignis as an incident in the World Tree."
     ],
     "regions": ["Dancing Sakura Shrine"],
     "eggTemperature": "Warm",
@@ -2902,7 +2905,8 @@
   "petallia-ignis": {
     "prose": [
       "Petallia Ignis is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed, Petallia Ignis can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages.",
-      "It is found at the Whimsical Wisteria Grove in the World Tree."
+      "It is found at the Whimsical Wisteria Grove in the World Tree.",
+      "An Alpha Petallia Ignis can spawn together with an Alpha Petallia as an incident in the World Tree."
     ],
     "eggTemperature": "Warm",
     "treeSpawns": 44,
@@ -2911,7 +2915,11 @@
   "leafan": {
     "prose": [
       "Leafan is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed, Leafan can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages.",
-      "It is found in the Mossanda Forest, and the Enchanted Firmament, an area of Sunreach."
+      "It is found in the southeastern Verdant Brook and the Enchanted Firmament, an area of Sunreach.",
+      "A Leafan fighting a Mossanda can also spawn as an incident in Sunreach.",
+      "Leafan can also be found caged in Azure Covenant camps throughout Sunreach.",
+      "A group of Leafan can also show up as a raiding party to the player's base in Sunreach, occasionally accompanied by Tropicaw, Carnibora, Valentail, or Lapure.",
+      "A lone Leafan can also spawn as a Predator Pal."
     ],
     "regions": ["Verdant Brook"],
     "eggTemperature": "Warm",
@@ -4697,16 +4705,6 @@
         "y": -917,
         "map": "world",
         "markerId": "alpha/nyafia/-920,-917"
-      },
-      {
-        "variant": "Alpha",
-        "location": "Scorched Hill",
-        "level": 57,
-        "x": -1114,
-        "y": -940,
-        "map": "world",
-        "markerId": "alpha/nyafia/-1114,-940",
-        "note": "Position from the wiki"
       }
     ],
     "dungeons": [
@@ -4900,16 +4898,6 @@
         "markerId": "alpha/omascul/-708,-930"
       },
       {
-        "variant": "Alpha",
-        "location": "Frozen Coral Hill",
-        "level": 55,
-        "x": -1183,
-        "y": -1490,
-        "map": "world",
-        "markerId": "alpha/omascul/-1183,-1490",
-        "note": "Position from the wiki"
-      },
-      {
         "variant": "Predator",
         "location": "Crescent Moon Shore",
         "level": null,
@@ -4981,7 +4969,7 @@
   "verdash": {
     "prose": [
       "Verdash is aggressive and will attack the player on sight.",
-      "Verdash appears in the No. 2 Wildlife Sanctuary and in the grassy areas bordering the Dancing Sakura Shrine in Sakurajima."
+      "Verdash appears in the grassy areas bordering the Dancing Sakura Shrine in Sakurajima."
     ],
     "regions": ["Dancing Sakura Shrine", "Verdant Brook"],
     "bosses": [
@@ -5015,16 +5003,6 @@
         "y": -1455,
         "map": "world",
         "markerId": "alpha/splatterina/-1079,-1455"
-      },
-      {
-        "variant": "Alpha",
-        "location": "-",
-        "level": 58,
-        "x": -1209,
-        "y": -1326,
-        "map": "world",
-        "markerId": "alpha/splatterina/-1209,-1326",
-        "note": "Position from the wiki"
       },
       {
         "variant": "Predator",
@@ -5284,16 +5262,6 @@
         "y": -1668,
         "map": "world",
         "markerId": "alpha/azurmane/-1131,-1668"
-      },
-      {
-        "variant": "Alpha",
-        "location": "The Oculus Gate, Tower in Sight",
-        "level": 57,
-        "x": -1106,
-        "y": -1315,
-        "map": "world",
-        "markerId": "alpha/azurmane/-1106,-1315",
-        "note": "Position from the wiki"
       }
     ],
     "eggTemperature": "Warm",
@@ -5735,8 +5703,7 @@
   "lyleen": {
     "prose": [
       "Lyleen is uninterested towards the player, but will fight back when attacked.",
-      "Lyleen can be found in the Spore Cloister.",
-      "There is a Alpha Lyleen boss in the overworld, found on the Sakurajima Island at (-632, 302)."
+      "Lyleen can be found in the Spore Cloister."
     ],
     "regions": ["Sakurajima Island"],
     "bosses": [
@@ -5784,7 +5751,7 @@
   "faleris": {
     "prose": [
       "Faleris is aggressive and will attack the player on sight.",
-      "Faleris can be found in the Lacrymal Shoal."
+      "Faleris can be found at the Lacrymal Shoal in the World Tree."
     ],
     "eggTemperature": "Hot",
     "treeSpawns": 136,
@@ -5808,12 +5775,12 @@
       },
       {
         "variant": "Alpha",
-        "location": "Withered Seaside",
-        "level": 56,
-        "x": -628,
-        "y": -1048,
+        "location": "-",
+        "level": 66,
+        "x": -1306,
+        "y": -1320,
         "map": "world",
-        "markerId": "alpha/faleris-aqua/-628,-1048",
+        "markerId": "alpha/faleris-aqua/-1306,-1320",
         "note": "Position from the wiki"
       },
       {
