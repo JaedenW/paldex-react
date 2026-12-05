@@ -20,6 +20,18 @@ export function matchScore(name: string, query: string): number {
   return n.includes(q) ? 1 : 0;
 }
 
+/** A Paldeck number without its #, leading zeros or letter case: "#005B" and "5b" are both "5b" */
+const numberKey = (s: string) =>
+  s
+    .trim()
+    .replace(/^#/, '')
+    .replace(/^0+(?=\d)/, '')
+    .toLowerCase();
+
+/** Whether a search is a Pal's Paldeck number, written with or without # and leading zeros */
+export const isPalNumber = (number: string, query: string) =>
+  /^#?\d/.test(query.trim()) && numberKey(number) === numberKey(query);
+
 export interface Scored {
   score: number;
   result: SearchResult;
@@ -54,7 +66,7 @@ export function searchScored(query: string): Scored[] {
       to: `/pal/${p.id}`,
       icon: palIcon(p),
     };
-    if (q.replace(/^#/, '') === p.number) scored.push({ score: 100, result });
+    if (isPalNumber(p.number, q)) scored.push({ score: 100, result });
     else push(p.name, result, 5);
   }
   for (const s of activeSkills) {

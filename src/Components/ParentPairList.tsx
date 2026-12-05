@@ -43,7 +43,8 @@ export function MethodChips({
   const counts: Partial<Record<BreedMethod, number>> = {};
   for (const p of pairs) counts[p.method] = (counts[p.method] ?? 0) + 1;
   const present = METHODS.filter((m) => counts[m]);
-  if (present.length < 2) return null; // nothing to choose between
+  // nothing to choose between, unless a filter is set (say from an old link) and needs clearing
+  if (present.length < 2 && !value) return null;
   return (
     <div
       className="flex flex-wrap gap-1.5"

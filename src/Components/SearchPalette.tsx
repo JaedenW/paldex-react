@@ -20,9 +20,10 @@ function Palette({ onClose }: { onClose: () => void }) {
   const [gearSearch, setGearSearch] =
     React.useState<typeof import('../Utils/gearSearch').searchGear>();
   React.useEffect(() => {
-    import('../Utils/gearSearch').then((m) =>
-      setGearSearch(() => m.searchGear)
-    );
+    import('../Utils/gearSearch').then((m) => {
+      setGearSearch(() => m.searchGear);
+      setIndex(0); // the results reorder, so a highlighted row would now be another one
+    });
   }, []);
   const results = React.useMemo(
     () => topResults([...searchScored(query), ...(gearSearch?.(query) ?? [])]),

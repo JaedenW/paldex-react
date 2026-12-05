@@ -45,10 +45,11 @@ export interface CraftPlan {
 
 /**
  * Benches whose recipes turn one resource into another (Wood into Fiber, Stone
- * into Paldium Fragment, Pal Souls between sizes). Nobody crafts toward these,
- * since the resources are gathered, so the planner leaves them out.
+ * into Paldium Fragment, Pal Souls between sizes): the Crusher and its upgrades,
+ * such as the Refrigerated Crusher. Nobody crafts toward these, since the
+ * resources are gathered, so the planner leaves them out.
  */
-const CONVERSION_STATIONS = new Set(['Crusher']);
+const isConversionStation = (station: string) => /\bCrusher$/.test(station);
 
 const signature = (r: Recipe) =>
   `${r.qty}|${r.quality ?? ''}|${r.schematic ?? ''}|${r.ingredients.map((i) => `${i.name}:${i.qty}`).join(',')}`;
@@ -77,8 +78,7 @@ export function groupRecipes(recipes: Recipe[]): RecipeVariant[] {
 export function recipeVariants(recipes: Recipe[]): RecipeVariant[] {
   const usable = recipes.filter(
     (r) =>
-      r.ingredients.length > 0 &&
-      !(r.station && CONVERSION_STATIONS.has(r.station))
+      r.ingredients.length > 0 && !(r.station && isConversionStation(r.station))
   );
   const base = usable.filter((r) => !r.quality);
   return groupRecipes(base.length > 0 ? base : usable);
@@ -216,6 +216,9 @@ export function flowLayout(plan: CraftPlan): FlowLayout {
   const tierOf = (name: string): number => {
     const known = tiers.get(name);
     if (known !== undefined) return known;
+    // Mark it first, so a recipe that leads back to itself ends here instead of
+    // recursing forever
+    tiers.set(name, 0);
     const step = stepBy.get(name);
     const tier = step
       ? 1 + Math.max(0, ...step.recipe.ingredients.map((i) => tierOf(i.name)))

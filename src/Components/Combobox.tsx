@@ -66,7 +66,7 @@ export default function Combobox<T>({
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
-      setIndex((i) => Math.min(i + 1, items.length - 1));
+      setIndex((i) => Math.max(0, Math.min(i + 1, items.length - 1)));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setIndex((i) => Math.max(i - 1, 0));
