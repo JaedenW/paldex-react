@@ -314,6 +314,8 @@ function OverviewTab({ pal }: { pal: Pal }) {
             <Stat label="Capture rate">
               {formatNumber(stats.captureRate, 2)}×
             </Stat>
+            <Stat label="Food">{pal.hunger ?? '–'}</Stat>
+            <Stat label="EXP ratio">{formatNumber(stats.expRatio, 2)}×</Stat>
           </dl>
         </Panel>
 
@@ -380,15 +382,6 @@ function OverviewTab({ pal }: { pal: Pal }) {
             </li>
           ))}
         </ul>
-      </Panel>
-
-      <Panel title="Details">
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Stat label="Size">{pal.size || '–'}</Stat>
-          <Stat label="Food">{pal.hunger ?? '–'}</Stat>
-          <Stat label="Sell price">{formatNumber(pal.sellPrice)}</Stat>
-          <Stat label="EXP ratio">{formatNumber(stats.expRatio, 2)}×</Stat>
-        </dl>
       </Panel>
     </>
   );

@@ -120,7 +120,7 @@ export default function ParentPairList({
         {pairs.slice(0, shown).map(({ a, b, method }) => (
           <li
             key={`${a.id}|${b.id}`}
-            className="grid grid-cols-[1fr_auto_1fr] items-center gap-1 card p-1.5"
+            className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 card p-1.5"
           >
             <ParentLink pal={a} highlight={a.id === highlightId} />
             <Link

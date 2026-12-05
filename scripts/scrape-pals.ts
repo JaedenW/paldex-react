@@ -255,18 +255,18 @@ for (const entry of listed) {
       .first()
       .text()
   );
-  const partnerText = tidy(
-    $('a[href="Partner_Skill"]')
-      .first()
-      .closest('.mt-4')
-      .nextAll('.d-flex')
-      .first()
-      .find('.flex-grow-1')
-      .first()
-      .contents()
-      .filter((_, n) => n.type === 'text')
-      .text()
-  );
+  // The text, with the item names, places and amounts paldb puts in links and
+  // spans. Nested divs hold the saddle's technology level, so they're left out.
+  const partnerBody = $('a[href="Partner_Skill"]')
+    .first()
+    .closest('.mt-4')
+    .nextAll('.d-flex')
+    .first()
+    .find('.flex-grow-1')
+    .first()
+    .clone();
+  partnerBody.find('div').remove();
+  const partnerText = tidy(partnerBody.text());
 
   // the first Active Skills card; a second one belongs to another form
   const activeSkills: Pal['activeSkills'] = [];

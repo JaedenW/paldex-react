@@ -16,6 +16,7 @@ export default function Combobox<T>({
   emptyHint,
   disabled,
   inputId,
+  current,
   className,
 }: {
   label: string;
@@ -30,6 +31,8 @@ export default function Combobox<T>({
   disabled?: boolean;
   /** For a visible <label> to point at */
   inputId?: string;
+  /** What is chosen now, shown in the box until something is typed */
+  current?: React.ReactNode;
   className?: string;
 }) {
   const id = React.useId();
@@ -95,7 +98,7 @@ export default function Combobox<T>({
         autoComplete="off"
         disabled={disabled}
         value={query}
-        placeholder={placeholder}
+        placeholder={current ? '' : placeholder}
         onFocus={() => setOpen(true)}
         onChange={(e) => {
           setQuery(e.target.value);
@@ -105,6 +108,17 @@ export default function Combobox<T>({
         onKeyDown={onKeyDown}
         className="h-11 w-full rounded-full border bg-pw-field px-4 outline-none focus:border-pw-teal disabled:opacity-50"
       />
+      {current && !query && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-4 left-4 flex items-center gap-2"
+        >
+          <span className="flex min-w-0 flex-1 items-center gap-2 font-semibold">
+            {current}
+          </span>
+          <span className="shrink-0 text-xs text-pw-muted">Type to change</span>
+        </span>
+      )}
       {open && (
         <ul
           id={listId}

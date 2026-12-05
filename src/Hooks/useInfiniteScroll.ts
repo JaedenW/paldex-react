@@ -36,5 +36,8 @@ export function useInfiniteScroll(
     sentinelRef: setNode,
     /** Shows the rest at once; used where there is no IntersectionObserver */
     showAll: () => setLimit(total),
+    /** Makes sure at least the first `count` are shown, such as to jump to one further down */
+    showUpTo: (count: number) =>
+      setLimit((l) => Math.max(l, Math.min(count, total))),
   };
 }

@@ -31,6 +31,7 @@ import {
 } from '../Utils/crafting';
 import { matchScore } from '../Utils/search';
 import { formatNumber } from '../Utils/text';
+import { cn } from '../Utils/cn';
 
 // Everything that has a recipe to expand
 const targets: CraftTarget[] = [
@@ -107,10 +108,19 @@ export default function CraftingPage() {
             <Combobox<CraftTarget>
               inputId="craft-search"
               label="Item or building"
-              placeholder={
-                target
-                  ? `${target.name} (search to change)`
-                  : 'Search for something to craft'
+              placeholder="Search for something to craft"
+              current={
+                target && (
+                  <>
+                    <ItemIcon
+                      kind={target.kind}
+                      id={target.id}
+                      name={target.name}
+                      className="size-7 shrink-0"
+                    />
+                    <span className="truncate">{target.name}</span>
+                  </>
+                )
               }
               suggest={suggestTargets}
               onPick={choose}
@@ -155,10 +165,33 @@ export default function CraftingPage() {
           </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Chip active={expand} onClick={() => setExpand(expand ? '0' : '1')}>
-            {expand ? 'Breaking down every ingredient' : 'First level only'}
-          </Chip>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={expand}
+            onClick={() => setExpand(expand ? '0' : '1')}
+            className="flex items-center gap-2 rounded-full py-1 pr-2 text-sm font-semibold"
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                'relative h-6 w-10 shrink-0 rounded-full transition',
+                expand ? 'bg-pw-teal' : 'bg-pw-line'
+              )}
+            >
+              <span
+                className={cn(
+                  'absolute top-0.5 size-5 rounded-full bg-white shadow transition-all',
+                  expand ? 'left-[1.125rem]' : 'left-0.5'
+                )}
+              />
+            </span>
+            Break down every ingredient
+          </button>
           <span className="text-sm text-pw-muted">
+            {expand
+              ? 'Down to what you gather.'
+              : 'Only the direct ingredients.'}{' '}
             Uses the base (Common) recipe; schematic upgrades aren’t included.
           </span>
         </div>

@@ -12,6 +12,7 @@ import { unlockCategory } from '../Utils/tech';
 import NotFoundPage from './NotFoundPage';
 import {
   itemById,
+  recipesFor,
   recipesUsing,
   techByName,
   buildingByName,
@@ -59,6 +60,11 @@ function ItemDetail({ item }: { item: Item }) {
     return [...merged.values()];
   }, [item.name]);
   const tech = item.tech ? techByName.get(item.tech) : undefined;
+  // "How to get it" names the technology beside the recipe, so Details only
+  // needs it for something that is unlocked but not crafted
+  const showTech = !!tech && recipesFor(item.name).length === 0;
+  const hasDetails =
+    item.weight != null || !!item.sell || showTech || !!item.food;
   const columns = GEAR_COLUMNS.filter((c) =>
     item.gear?.some((g) => g[c.key] !== undefined)
   );
@@ -102,47 +108,49 @@ function ItemDetail({ item }: { item: Item }) {
       </section>
 
       <div className="mt-4 space-y-4">
-        <Panel title="Details">
-          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <Stat label="Weight">{formatNumber(item.weight, 2)}</Stat>
-            <Stat label="Sell value">
-              {item.sell ? formatNumber(item.sell) : '–'}
-            </Stat>
-            <Stat label="Unlocked by">
-              {tech ? (
-                <Link
-                  to={`/technology?q=${encodeURIComponent(tech.name)}`}
-                  className="hover:underline"
-                >
-                  {tech.name}{' '}
-                  <span className="text-sm font-semibold text-pw-muted">
-                    (Lv. {tech.level})
-                  </span>
-                </Link>
-              ) : (
-                '–'
+        {hasDetails && (
+          <Panel title="Details">
+            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {item.weight != null && (
+                <Stat label="Weight">{formatNumber(item.weight, 2)}</Stat>
               )}
-            </Stat>
-            {item.food && (
-              <Stat label="Nutrition">
-                {formatNumber(item.food.nutrition, 1)}
-              </Stat>
-            )}
-          </dl>
-          {item.food &&
-            (item.food.effect || item.food.sanity !== undefined) && (
-              <dl className="mt-4 grid grid-cols-2 gap-4 border-t pt-4 sm:grid-cols-4">
-                {item.food.sanity !== undefined && (
-                  <Stat label="Sanity">
-                    {formatNumber(item.food.sanity, 1)}
-                  </Stat>
-                )}
-                {item.food.effect && (
-                  <Stat label="Effect">{item.food.effect}</Stat>
-                )}
-              </dl>
-            )}
-        </Panel>
+              {!!item.sell && (
+                <Stat label="Sell value">{formatNumber(item.sell)}</Stat>
+              )}
+              {showTech && tech && (
+                <Stat label="Unlocked by">
+                  <Link
+                    to={`/technology?q=${encodeURIComponent(tech.name)}`}
+                    className="hover:underline"
+                  >
+                    {tech.name}{' '}
+                    <span className="text-sm font-semibold text-pw-muted">
+                      (Lv. {tech.level})
+                    </span>
+                  </Link>
+                </Stat>
+              )}
+              {item.food && (
+                <Stat label="Nutrition">
+                  {formatNumber(item.food.nutrition, 1)}
+                </Stat>
+              )}
+            </dl>
+            {item.food &&
+              (item.food.effect || item.food.sanity !== undefined) && (
+                <dl className="mt-4 grid grid-cols-2 gap-4 border-t pt-4 sm:grid-cols-4">
+                  {item.food.sanity !== undefined && (
+                    <Stat label="Sanity">
+                      {formatNumber(item.food.sanity, 1)}
+                    </Stat>
+                  )}
+                  {item.food.effect && (
+                    <Stat label="Effect">{item.food.effect}</Stat>
+                  )}
+                </dl>
+              )}
+          </Panel>
+        )}
 
         {item.gear && item.gear.length > 0 && (
           <Panel title="Stats by quality">

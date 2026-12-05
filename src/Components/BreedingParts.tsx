@@ -68,7 +68,7 @@ export function ResultPanel({
 }) {
   return (
     <Panel title="Offspring">
-      <div className="grid gap-5 md:grid-cols-[minmax(0,16rem)_1fr]">
+      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,16rem)_1fr]">
         {result.method === 'gender' && result.alternatives ? (
           <div className="grid gap-3">
             {result.alternatives.map((alt) => (
