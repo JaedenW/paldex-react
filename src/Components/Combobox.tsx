@@ -92,6 +92,7 @@ export default function Combobox<T>({
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
+        aria-describedby={`${id}-current`}
         aria-activedescendant={
           open && items[index] ? `${id}-${keyOf(items[index])}` : undefined
         }
@@ -108,17 +109,24 @@ export default function Combobox<T>({
         onKeyDown={onKeyDown}
         className="h-11 w-full rounded-full border bg-pw-field px-4 outline-none focus:border-pw-teal disabled:opacity-50"
       />
-      {current && !query && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-4 left-4 flex items-center gap-2"
-        >
-          <span className="flex min-w-0 flex-1 items-center gap-2 font-semibold">
-            {current}
-          </span>
-          <span className="shrink-0 text-xs text-pw-muted">Type to change</span>
-        </span>
-      )}
+      {/* a status, so a new choice is read out; it also describes the box */}
+      <div
+        id={`${id}-current`}
+        role="status"
+        className="pointer-events-none absolute inset-y-0 right-4 left-4 flex items-center gap-2"
+      >
+        {current && !query && (
+          <>
+            <span className="sr-only">Chosen: </span>
+            <span className="flex min-w-0 flex-1 items-center gap-2 font-semibold">
+              {current}
+            </span>
+            <span className="shrink-0 text-xs text-pw-muted">
+              Type to change
+            </span>
+          </>
+        )}
+      </div>
       {open && (
         <ul
           id={listId}

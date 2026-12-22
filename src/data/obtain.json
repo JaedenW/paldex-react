@@ -2101,7 +2101,7 @@
     "bosses": [
       {
         "variant": "Alpha",
-        "location": "Verdant Sream",
+        "location": "Verdant Stream",
         "level": 39,
         "x": 164,
         "y": -84,
@@ -2587,7 +2587,7 @@
     "bosses": [
       {
         "variant": "Alpha",
-        "location": "Verdant Sream",
+        "location": "Verdant Stream",
         "level": 35,
         "x": 129,
         "y": -50,
@@ -3085,7 +3085,7 @@
     "bosses": [
       {
         "variant": "Alpha",
-        "location": "Fortress Ruins",
+        "location": "Fort Ruins",
         "level": 15,
         "x": 242,
         "y": -332,
@@ -3186,7 +3186,7 @@
     "bosses": [
       {
         "variant": "Predator",
-        "location": "Verdant Sream",
+        "location": "Verdant Stream",
         "level": null,
         "x": 246,
         "y": -105,
@@ -3368,7 +3368,7 @@
     "bosses": [
       {
         "variant": "Alpha",
-        "location": "Fortress Ruins",
+        "location": "Fort Ruins",
         "level": 11,
         "x": 172,
         "y": -418,
@@ -3876,7 +3876,7 @@
     "bosses": [
       {
         "variant": "Predator",
-        "location": "Verdant Sream",
+        "location": "Verdant Stream",
         "level": null,
         "x": 166,
         "y": -50,
@@ -4371,7 +4371,7 @@
     "bosses": [
       {
         "variant": "Alpha",
-        "location": "-",
+        "location": "Deserted Ash Plateau",
         "level": 62,
         "x": -1285,
         "y": -1302,
@@ -4975,7 +4975,7 @@
     "bosses": [
       {
         "variant": "Alpha",
-        "location": "Verdant Sream",
+        "location": "Verdant Stream",
         "level": 35,
         "x": 285,
         "y": 10,
@@ -5775,7 +5775,7 @@
       },
       {
         "variant": "Alpha",
-        "location": "-",
+        "location": "Deserted Ash Plateau",
         "level": 66,
         "x": -1306,
         "y": -1320,
@@ -6055,5 +6055,9 @@
   "panthalus": {
     "eggTemperature": "Cool"
   },
-  "astralym": {}
+  "astralym": {
+    "prose": [
+      "Astralym can be hatched from an Astralym Egg, obtained through the Side Mission The End of the World."
+    ]
+  }
 }

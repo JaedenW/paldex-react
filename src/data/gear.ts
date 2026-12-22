@@ -1,4 +1,4 @@
-import type { Building, Item, ItemSources, Recipe, Tech } from '../types';
+import type { Building, Drop, Item, ItemSources, Recipe, Tech } from '../types';
 import { pals } from './index';
 import { rarityRank } from '../Utils/rarity';
 import itemsJson from './gear/items.json';
@@ -64,9 +64,7 @@ export const palDrops = new Map<
     palId: string;
     palName: string;
     alpha: boolean;
-    chance: number | null;
-    min: number | null;
-    max: number | null;
+    drop: Drop;
   }[]
 >();
 for (const p of pals) {
@@ -80,9 +78,7 @@ for (const p of pals) {
         palId: p.id,
         palName: p.name,
         alpha,
-        chance: d.chance,
-        min: d.min,
-        max: d.max,
+        drop: d,
       });
     }
   }

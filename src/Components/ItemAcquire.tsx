@@ -16,8 +16,8 @@ import {
 } from '../data/gear';
 import { createLinker } from '../Utils/linkify';
 import { groupRecipes } from '../Utils/crafting';
-import { formatNumber } from '../Utils/text';
-import type { Item, ItemSources } from '../types';
+import { dropChance, formatNumber } from '../Utils/text';
+import type { Drop, Item, ItemSources } from '../types';
 
 // Pals, then buildings, then items: the first match for a name wins
 const linkText = createLinker([
@@ -219,25 +219,38 @@ interface PalDropGroup {
   alpha?: PalDropRow;
 }
 
+/** How much has to be true for a drop to happen, for picking the simplest one */
+const conditions = (d: Drop) => (d.worldTree ? 100 : 0) + (d.minLevel ?? 0);
+
 /** A Pal's normal and Alpha drops of an item are one entry, not two */
 function groupByPal(rows: PalDropRow[]): PalDropGroup[] {
   const groups = new Map<string, PalDropGroup>();
   for (const r of rows) {
     const g = groups.get(r.palId) ?? { palId: r.palId, palName: r.palName };
-    if (r.alpha) g.alpha = r;
-    else g.normal = r;
+    // several rows are for higher levels or the World Tree; show the plainest
+    const side = r.alpha ? 'alpha' : 'normal';
+    const known = g[side];
+    if (!known || conditions(r.drop) < conditions(known.drop)) g[side] = r;
     groups.set(r.palId, g);
   }
   // Pals that drop it normally and most reliably first
   return [...groups.values()].sort(
     (a, b) =>
-      (b.normal?.chance ?? -1) - (a.normal?.chance ?? -1) ||
-      (b.alpha?.chance ?? -1) - (a.alpha?.chance ?? -1) ||
+      (b.normal?.drop.chance ?? -1) - (a.normal?.drop.chance ?? -1) ||
+      (b.alpha?.drop.chance ?? -1) - (a.alpha?.drop.chance ?? -1) ||
       a.palName.localeCompare(b.palName)
   );
 }
 
-const dropLine = (r: PalDropRow) => `${range(r.min, r.max)} · ${r.chance}%`;
+const dropLine = ({ drop: d }: PalDropRow) =>
+  [
+    range(d.min, d.max),
+    dropChance(d),
+    d.minLevel && `Lv. ${d.minLevel}+`,
+    d.worldTree && 'World Tree',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
 function PalDrops({ groups }: { groups: PalDropGroup[] }) {
   const [kind, setKind] = React.useState<'all' | 'normal' | 'alpha'>('all');

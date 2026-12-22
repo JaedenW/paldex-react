@@ -11,7 +11,7 @@ export const RARITIES: Rarity[] = [
 export const rarityColours: Record<Rarity, string> = {
   Common: '#8a8f98',
   Uncommon: '#3f9d4b',
-  Rare: '#2f7fd1',
+  Rare: '#2873c2',
   Epic: '#8b4fd3',
   Legendary: '#e08a0b',
 };

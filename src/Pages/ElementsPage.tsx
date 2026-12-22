@@ -36,7 +36,12 @@ export default function ElementsPage() {
       />
 
       <Panel title="Type chart" className="mb-4">
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto"
+          role="region"
+          aria-label="Type chart"
+          tabIndex={0}
+        >
           <table className="w-full min-w-[34rem] border-separate border-spacing-1 text-center">
             <caption className="sr-only">
               Damage multiplier of each attacking element (rows) against each
@@ -182,7 +187,7 @@ export default function ElementsPage() {
               </p>
               <a
                 href={`/paldex?el=${e}`}
-                className="mt-2 inline-block text-sm font-semibold text-pw-link hover:underline"
+                className="mt-2 tap inline-block text-sm font-semibold text-pw-link hover:underline"
               >
                 {count} Pals →
               </a>

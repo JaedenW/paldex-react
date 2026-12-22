@@ -32,36 +32,55 @@ const totals = runningTotals(techs);
 /**
  * The level being read, for the level list: the last one whose heading has
  * scrolled past a line just under the sticky bar, or the first one before that.
+ * Near the end of the page the line moves down the screen, since the last
+ * levels can't scroll up to it.
  */
 function useActiveLevel(groups: { level: number }[]) {
   const [active, setActive] = React.useState<number>();
+  // a level jumped to stays the active one while the end of the page keeps it
+  // from reaching the line, until the reader scrolls by hand
+  const jumped = React.useRef<number>(undefined);
   React.useEffect(() => {
     if (groups.length === 0) return;
     const READING_LINE = 140; // px from the top of the screen
     let frame = 0;
     const update = () => {
       frame = 0;
+      const vh = window.innerHeight;
+      const left = document.documentElement.scrollHeight - vh - window.scrollY;
+      const line = Math.max(READING_LINE, vh - left);
       let current = groups[0].level;
       for (const g of groups) {
         const el = document.getElementById(`level-${g.level}`);
-        if (!el || el.getBoundingClientRect().top > READING_LINE) break;
+        if (!el || el.getBoundingClientRect().top > line) break;
         current = g.level;
       }
-      setActive(current);
+      const el =
+        left < vh - READING_LINE && jumped.current !== undefined
+          ? document.getElementById(`level-${jumped.current}`)
+          : null;
+      const top = el?.getBoundingClientRect().top ?? -1;
+      setActive(top >= 0 && top < vh ? jumped.current : current);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const byHand = () => {
+      jumped.current = undefined;
+    };
+    const HAND = ['wheel', 'touchmove', 'keydown'];
     update();
+    for (const e of HAND) window.addEventListener(e, byHand, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      for (const e of HAND) window.removeEventListener(e, byHand);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
   }, [groups]);
-  return active;
+  return { active, jumped };
 }
 
 /** Levels drawn at first, and added each time the reader nears the end */
@@ -120,14 +139,14 @@ export default function TechPage() {
   const sum = totalCost(shown);
   const filtered = !!(query || kind || unlocks || level);
 
-  // All 588 cards at once make a very long page, so levels are drawn a few at a time
+  // All 600 cards at once make a very long page, so levels are drawn a few at a time
   const { limit, hasMore, sentinelRef, showAll, showUpTo } = useInfiniteScroll(
     groups.length,
     LEVELS_PER_PAGE,
     [query, kind, unlocks, level].join('|')
   );
   const drawn = React.useMemo(() => groups.slice(0, limit), [groups, limit]);
-  const active = useActiveLevel(drawn);
+  const { active, jumped } = useActiveLevel(drawn);
 
   // Jumping to a level or tech that isn't drawn yet draws up to it, then scrolls there
   const [jump, setJump] = React.useState<{
@@ -142,6 +161,7 @@ export default function TechPage() {
     setJump(undefined);
   }, [jump, drawn]);
   const goToLevel = (lv: number) => {
+    jumped.current = lv;
     showUpTo(groups.findIndex((g) => g.level === lv) + 1);
     setJump({ id: `level-${lv}`, block: 'start' });
   };
@@ -220,7 +240,7 @@ export default function TechPage() {
               active={kind === value}
               onClick={() => setKind(value)}
             >
-              {label} <span className="font-normal opacity-70">{n}</span>
+              {label} <span className="font-normal opacity-85">{n}</span>
             </Chip>
           ))}
         </div>

@@ -105,7 +105,10 @@ function InnateTo({ pals }: { pals: Pal[] }) {
       {shown.map((p, i) => (
         <React.Fragment key={p.id}>
           {i > 0 && ', '}
-          <Link to={`/pal/${p.id}`} className="text-pw-link hover:underline">
+          <Link
+            to={`/pal/${p.id}`}
+            className="text-pw-link underline underline-offset-2 hover:decoration-2"
+          >
             {p.name}
           </Link>
         </React.Fragment>
@@ -116,7 +119,7 @@ function InnateTo({ pals }: { pals: Pal[] }) {
           <button
             type="button"
             onClick={() => setAll(!all)}
-            className="font-semibold text-pw-link hover:underline"
+            className="tap font-semibold text-pw-link hover:underline"
           >
             {all ? 'show fewer' : `and ${pals.length - INNATE_SHOWN} more`}
           </button>

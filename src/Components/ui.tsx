@@ -197,13 +197,16 @@ export function Stat({
 export function EmptyState({
   title,
   children,
+  as: Heading = 'p',
 }: {
   title: string;
+  /** h1 when this is all the page has */
+  as?: 'p' | 'h1';
   children?: ReactNode;
 }) {
   return (
     <div className="rounded-2xl border-2 border-dashed px-4 py-14 text-center">
-      <p className="font-display text-2xl font-bold">{title}</p>
+      <Heading className="font-display text-2xl font-bold">{title}</Heading>
       {children && <div className="mt-1 text-pw-muted">{children}</div>}
     </div>
   );
@@ -242,7 +245,7 @@ export function Breadcrumbs({
     <nav aria-label="Breadcrumb" className="mb-4">
       <ol className="flex flex-wrap items-center gap-1 text-sm">
         <li>
-          <Link to="/" className="font-medium text-pw-link hover:underline">
+          <Link to="/" className="tap font-medium text-pw-link hover:underline">
             Home
           </Link>
         </li>
@@ -252,7 +255,7 @@ export function Breadcrumbs({
             {item.to ? (
               <Link
                 to={item.to}
-                className="font-medium text-pw-link hover:underline"
+                className="tap font-medium text-pw-link hover:underline"
               >
                 {item.label}
               </Link>
@@ -331,7 +334,7 @@ export function Chip({
       className={cn(
         'inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold ring-1 transition',
         active
-          ? 'bg-pw-navy text-white ring-pw-navy'
+          ? 'bg-pw-pick text-pw-on-pick ring-pw-pick'
           : 'bg-pw-field text-pw-ink ring-pw-line hover:bg-pw-cream hover:ring-pw-teal',
         className
       )}

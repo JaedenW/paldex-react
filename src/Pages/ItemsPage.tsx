@@ -32,9 +32,6 @@ const SORTS = {
 const PAGE_SIZE = 96;
 // 400+ near-identical upgrade schematics would bury everything else
 const HIDDEN_BY_DEFAULT = 'Schematic';
-const SCHEMATIC_COUNT = items.filter(
-  (i) => i.type === HIDDEN_BY_DEFAULT
-).length;
 
 const types = [...new Set(items.map((i) => i.type))].sort();
 
@@ -60,6 +57,14 @@ export default function ItemsPage() {
       )
       .sort(SORTS[sort as keyof typeof SORTS] ?? SORTS.name);
   }, [query, type, rarity, sort]);
+
+  const hiddenSchematics =
+    type || query
+      ? 0
+      : items.filter(
+          (i) =>
+            i.type === HIDDEN_BY_DEFAULT && (!rarity || i.rarity === rarity)
+        ).length;
 
   const { limit, hasMore, sentinelRef, showAll } = useInfiniteScroll(
     list.length,
@@ -123,10 +128,10 @@ export default function ItemsPage() {
             : `Showing ${list.length.toLocaleString()} of ${items.length.toLocaleString()}`}
         </span>
       </Toolbar>
-      {!type && !query && (
+      {hiddenSchematics > 0 && (
         <p className="-mt-1 mb-3 text-xs text-pw-muted">
-          {SCHEMATIC_COUNT.toLocaleString()} upgrade schematics are hidden. Pick
-          the Schematic type to see them.
+          {hiddenSchematics.toLocaleString()} {rarity} upgrade schematics are
+          hidden. Pick the Schematic type to see them.
         </p>
       )}
 

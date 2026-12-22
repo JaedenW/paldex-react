@@ -28,8 +28,10 @@
   --color-pw-ink: #14212e;
   --color-pw-muted: #5d6b78;
   --color-pw-heading: #12304a;
-  --color-pw-link: #118075;
-  --color-pw-teal-dark: #118075;
+  --color-pw-link: #0e6e64;
+  --color-pw-teal-dark: #0e6e64;
+  --color-pw-pick: #12304a; /* a chosen tab, chip or toggle, and its text */
+  --color-pw-on-pick: #ffffff;
 
   --shadow-card:
     0 1px 0 rgb(255 255 255 / 0.8) inset, 0 2px 0 rgb(11 29 46 / 0.12);
@@ -47,6 +49,8 @@
   --color-pw-heading: #c4dff5;
   --color-pw-link: #52d6c9;
   --color-pw-teal-dark: #52d6c9;
+  --color-pw-pick: #1fb5a8;
+  --color-pw-on-pick: #0b1d2e;
   --shadow-card:
     0 1px 0 rgb(255 255 255 / 0.05) inset, 0 2px 0 rgb(0 0 0 / 0.35);
   --shadow-lift:
@@ -66,6 +70,16 @@
 
 @utility font-display {
   font-family: var(--font-display);
+}
+
+/* A text link or button that stands alone: big enough for a finger on touch screens */
+@utility tap {
+  @media (pointer: coarse) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    min-width: 1.5rem;
+  }
 }
 
 /* A panel or card surface. Hover and focus states are added where it's used. */

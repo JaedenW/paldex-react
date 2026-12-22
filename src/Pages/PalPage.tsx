@@ -36,7 +36,12 @@ import {
   formatMultiplier,
   elementColours,
 } from '../Utils/elements';
-import { compareNumbers, formatNumber, slugify } from '../Utils/text';
+import {
+  compareNumbers,
+  dropChance,
+  formatNumber,
+  slugify,
+} from '../Utils/text';
 import { workDescriptions, workId } from '../Utils/work';
 import type { Drop, Pal, PalStats, WorkType } from '../types';
 import { cn } from '../Utils/cn';
@@ -139,6 +144,11 @@ export default function PalPage() {
               {pal.elements.map((e) => (
                 <ElementBadge key={e} element={e} size="lg" />
               ))}
+              {pal.elements.length === 0 && (
+                <span className="inline-flex h-9 items-center rounded-full bg-pw-cream px-4 font-semibold">
+                  No element
+                </span>
+              )}
               {pal.nocturnal && (
                 <span className="inline-flex h-9 items-center rounded-full bg-pw-deep px-4 font-semibold text-white">
                   Nocturnal
@@ -156,7 +166,9 @@ export default function PalPage() {
           <Stat label="HP">{formatNumber(pal.stats.hp)}</Stat>
           <Stat label="Attack">{formatNumber(pal.stats.attack)}</Stat>
           <Stat label="Defense">{formatNumber(pal.stats.defense)}</Stat>
-          <Stat label="Breeding rank">{pal.breeding.rank}</Stat>
+          <Stat label="Breeding rank">
+            {pal.breeding.never ? '–' : pal.breeding.rank}
+          </Stat>
           <Stat label="Size">{pal.size || '–'}</Stat>
           <Stat label="Sells for">{formatNumber(pal.sellPrice)}</Stat>
         </dl>
@@ -217,7 +229,11 @@ export default function PalPage() {
         ) : tab === 'skills' ? (
           <SkillsTab pal={pal} />
         ) : tab === 'breeding' ? (
-          <BreedingTab pal={pal} />
+          pal.breeding.never ? (
+            <NoBreeding pal={pal} />
+          ) : (
+            <BreedingTab pal={pal} />
+          )
         ) : tab === 'drops' ? (
           <DropsTab pal={pal} />
         ) : (
@@ -482,6 +498,17 @@ function SkillsTab({ pal }: { pal: Pal }) {
   );
 }
 
+function NoBreeding({ pal }: { pal: Pal }) {
+  return (
+    <Panel title="Breeding">
+      <p>
+        {pal.name} has no gender, so it can’t be bred, and no pair of parents
+        produces one.
+      </p>
+    </Panel>
+  );
+}
+
 function BreedingTab({ pal }: { pal: Pal }) {
   const parents = React.useMemo(() => breeder.parentsOf(pal), [pal]);
   const [text, setText] = React.useState('');
@@ -511,7 +538,7 @@ function BreedingTab({ pal }: { pal: Pal }) {
         actions={
           <Link
             to={`/breeding?mode=find&c=${pal.id}`}
-            className="text-sm font-semibold text-pw-link hover:underline"
+            className="tap text-sm font-semibold text-pw-link hover:underline"
           >
             Open in the calculator
           </Link>
@@ -539,7 +566,7 @@ function DropList({ drops }: { drops: Drop[] }) {
   return (
     <ul className="grid-fluid [--min:9rem]">
       {drops.map((d) => (
-        <li key={`${d.item}${d.minLevel ?? ''}`}>
+        <li key={`${d.item}${d.minLevel ?? ''}${d.worldTree ?? ''}`}>
           <Tile
             to={
               linkableDrops.has(d.item) ? `/item/${slugify(d.item)}` : undefined
@@ -556,7 +583,7 @@ function DropList({ drops }: { drops: Drop[] }) {
               <>
                 {d.min === d.max ? `×${d.min}` : `×${d.min}–${d.max}`}
                 <span className="mx-1">·</span>
-                <b className="text-pw-ink">{d.chance}%</b>
+                <b className="text-pw-ink">{dropChance(d)}</b>
                 {d.minLevel && ` · Lv. ${d.minLevel}+`}
               </>
             }
@@ -569,14 +596,23 @@ function DropList({ drops }: { drops: Drop[] }) {
 }
 
 function DropsTab({ pal }: { pal: Pal }) {
+  const atTree = pal.drops.filter((d) => d.worldTree);
   return (
     <>
       <Panel title="Drops">
-        <DropList drops={pal.drops} />
+        <DropList drops={pal.drops.filter((d) => !d.worldTree)} />
       </Panel>
       <Panel title="Alpha drops">
         <DropList drops={pal.alphaDrops} />
       </Panel>
+      {atTree.length > 0 && (
+        <Panel title="Extra drops at the World Tree">
+          <p className="mb-4 text-sm text-pw-muted">
+            On top of its usual drops, when you beat one in the World Tree area.
+          </p>
+          <DropList drops={atTree} />
+        </Panel>
+      )}
     </>
   );
 }

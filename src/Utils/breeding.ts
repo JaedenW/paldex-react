@@ -46,6 +46,7 @@ export function createBreeder(pals: Pal[], rules: BreedingRules) {
 
   const isEligible = (p: Pal) => rules.pool[p.id] ?? false;
   const pool = pals.filter(isEligible);
+  const parents = pals.filter((p) => !p.breeding.never);
   const priority = (p: Pal) => p.breeding.priority ?? -Infinity;
 
   /** Eligible Pals nearest a rank, closest first */
@@ -119,6 +120,7 @@ export function createBreeder(pals: Pal[], rules: BreedingRules) {
   /** Every pair of parents that produce this Pal, its own species and listed pairings first */
   function parentsOf(child: Pal): { a: Pal; b: Pal; method: BreedMethod }[] {
     const pairs: { a: Pal; b: Pal; method: BreedMethod }[] = [];
+    if (child.breeding.never) return pairs;
     const seen = new Set<string>();
     const add = (a: Pal, b: Pal, method: BreedMethod) => {
       const key = pairKey(a.id, b.id);
@@ -127,7 +129,7 @@ export function createBreeder(pals: Pal[], rules: BreedingRules) {
         pairs.push({ a, b, method });
       }
     };
-    add(child, child, 'same'); // every Pal can be bred from two of its own species
+    add(child, child, 'same'); // any Pal that can breed gives its own species
     for (const [x, y, c] of rules.special) {
       const a = byId.get(x),
         b = byId.get(y);
@@ -141,11 +143,11 @@ export function createBreeder(pals: Pal[], rules: BreedingRules) {
     }
     if (!isEligible(child)) return pairs; // never the result of a rank lookup
     // A rank lookup only reaches this child from a narrow band of parent averages
-    for (let i = 0; i < pals.length; i++) {
-      for (let j = i + 1; j < pals.length; j++) {
-        const r = resolve(pals[i], pals[j]);
+    for (let i = 0; i < parents.length; i++) {
+      for (let j = i + 1; j < parents.length; j++) {
+        const r = resolve(parents[i], parents[j]);
         if (r.child.id === child.id && r.method === 'rank')
-          add(pals[i], pals[j], 'rank');
+          add(parents[i], parents[j], 'rank');
       }
     }
     return pairs;

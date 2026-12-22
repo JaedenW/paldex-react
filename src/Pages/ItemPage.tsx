@@ -39,7 +39,8 @@ export default function ItemPage() {
   const item = itemById.get(id ?? '');
   useDocumentTitle(item?.name);
   if (!item) return <NotFoundPage />;
-  return <ItemDetail item={item} />;
+  // keyed, so filters don't carry over from one item to the next
+  return <ItemDetail key={item.id} item={item} />;
 }
 
 function ItemDetail({ item }: { item: Item }) {
@@ -154,7 +155,12 @@ function ItemDetail({ item }: { item: Item }) {
 
         {item.gear && item.gear.length > 0 && (
           <Panel title="Stats by quality">
-            <div className="overflow-x-auto">
+            <div
+              className="overflow-x-auto"
+              role="region"
+              aria-label="Stats by quality"
+              tabIndex={0}
+            >
               <table className="w-full min-w-[28rem] text-left">
                 <thead>
                   <tr className="text-xs tracking-wide text-pw-muted uppercase">
@@ -239,8 +245,7 @@ const productGroup = (r: Recipe) =>
 function UsedIn({ uses, itemName }: { uses: Use[]; itemName: string }) {
   const [cat, setCat] = React.useState('');
   const shown = React.useMemo(
-    () =>
-      cat ? uses.filter((u) => productCategory(u.recipe).key === cat) : uses,
+    () => (cat ? uses.filter((u) => productGroup(u.recipe).key === cat) : uses),
     [uses, cat]
   );
   return (

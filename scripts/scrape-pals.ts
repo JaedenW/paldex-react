@@ -2,13 +2,14 @@
 // drops and breeding values, the active and passive skills, and the breeding
 // rules. Writes pals.json, skills.json, passives.json, breeding.json and meta.json
 // into src/data, with icons and art in public/pals (--no-images skips those).
-// Run with `npm run scrape`. The wiki on wiki.gg adds the one thing paldb has no
+// Run with `npm run scrape:pals`. The wiki on wiki.gg adds the one thing paldb has no
 // place for: the category of each partner skill.
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import {
   cardFacts,
+  cardText,
   cdn,
   gameVersion,
   headings,
@@ -16,6 +17,7 @@ import {
   page,
   palSource,
   tidy,
+  unmark,
   type Page,
 } from './paldb.ts';
 import {
@@ -95,14 +97,12 @@ function drops($: Page, alpha: boolean): Drop[] {
   const out: Drop[] = [];
   const seen = new Set<string>();
   // only the first table of each kind: a later one belongs to another form
-  const card = $('h5.card-title')
+  const cards = $('h5.card-title')
     .toArray()
-    .find((h) => {
-      const title = tidy($(h).text());
-      return (
-        title.includes('Possible Drops') && title.includes('Alpha') === alpha
-      );
-    });
+    .filter((h) => tidy($(h).text()).includes('Possible Drops'));
+  const isAlpha = (h: (typeof cards)[number]) => $(h).text().includes('Alpha');
+  const card = cards.find((h) => isAlpha(h) === alpha);
+  const hasAlpha = cards.some(isAlpha);
   if (!card) return out;
   {
     $(card)
@@ -114,15 +114,25 @@ function drops($: Page, alpha: boolean): Drop[] {
         if (!item) return;
         const [min, max] = tidy(cells.eq(1).text()).split(/[–-]/);
         const level = num(tidy(cells.eq(2).text()));
-        const key = `${item}|${level ?? ''}`;
+        // Rows with a fifth cell come from other tables: with the cell filled in,
+        // what a Pal drops at the World Tree; with it blank, what its Alpha adds.
+        // Both kinds of Pal have both on their page.
+        const from = cells.length > 4 ? tidy(cells.eq(3).text()) : undefined;
+        if (from === '' && !alpha && hasAlpha) return;
+        const worldTree = from === 'WorldTree';
+        const firstDefeat = /First Defeat/.test($(tr).text());
+        // the World Tree's are the same at every level
+        const key = `${item}|${worldTree ? 'tree' : (level ?? '')}`;
         if (seen.has(key)) return;
         seen.add(key);
         out.push({
           item,
-          chance: num(tidy(cells.eq(3).text()).replace('%', '')),
+          chance: num(tidy(cells.last().text()).replace('%', '')),
           min: num(min),
           max: num(max ?? min),
-          ...(level ? { minLevel: level } : {}),
+          ...(level && !worldTree ? { minLevel: level } : {}),
+          ...(worldTree ? { worldTree } : {}),
+          ...(firstDefeat ? { firstDefeat } : {}),
         });
       });
   }
@@ -162,9 +172,12 @@ list('.col[data-filters]').each((_, col) => {
   const no = tidy(list(col).find('span.text-white-50').first().text());
   const m = no.match(/#(\d+)([A-Z]?)/);
   if (!a.length || !m) return; // the list ends with Pals not in the Paldeck
+  // another form of a listed Pal, such as the golden Chikipi, shares its page
+  const href = a.attr('href') ?? '';
+  if (listed.some((p) => p.href === href)) return;
   listed.push({
     name: tidy(a.text()),
-    href: a.attr('href') ?? '',
+    href,
     code: a.attr('data-pal-id') ?? '',
     number: `${(m[1] ?? '').padStart(3, '0')}${m[2] ?? ''}`,
   });
@@ -193,6 +206,7 @@ for (const entry of listed) {
   const elements = [
     ...new Set(
       $('.page-content div[style*="T_prt_palstatus_element"] > span')
+        .filter((_, x) => $(x).closest('.activeSkill').length === 0)
         .first()
         .parent()
         .parent()
@@ -209,7 +223,12 @@ for (const entry of listed) {
 
   // the Alpha form has a page of its own, named with its title
   const bossLink = $('a[data-pal-id]')
-    .filter((_, x) => /^boss_/i.test($(x).attr('data-pal-id') ?? ''))
+    // Panthalus's own page is for the form you catch, itself marked as a boss
+    .filter(
+      (_, x) =>
+        /^boss_/i.test($(x).attr('data-pal-id') ?? '') &&
+        $(x).attr('href') !== entry.href
+    )
     .first();
   const bossHref = bossLink.attr('href');
   const boss$ = bossHref ? await page(bossHref) : undefined;
@@ -266,7 +285,12 @@ for (const entry of listed) {
     .first()
     .clone();
   partnerBody.find('div').remove();
-  const partnerText = tidy(partnerBody.text());
+  // an element's icon stands where the space before its name would be, and some
+  // of the game's own lines have no space after a comma
+  partnerBody.find('img').replaceWith(' ');
+  const partnerText = unmark(tidy(partnerBody.text()))
+    .replace(/,(?=[A-Za-z])/g, ', ')
+    .replace(/ (?=[,.])/g, '');
 
   // the first Active Skills card; a second one belongs to another form
   const activeSkills: Pal['activeSkills'] = [];
@@ -288,17 +312,25 @@ for (const entry of listed) {
 
   const summary = $('h5.card-title')
     .filter((_, h) => tidy($(h).text()) === 'Summary')
+    .first() // a Pal with a trailer has it twice
     .parent()
     .clone();
   summary.find('h5').remove();
+
+  // -1 for Astralym, which has no gender and can't be bred at all
+  const genderless = (num(s.get('MaleProbability')) ?? 0) < 0;
+
+  // one that can't be bred may still have an egg of its own, given by a mission
+  const ownEgg = genderless && (await page(`${entry.href}_Egg`));
+  const egg = s.get('Egg') ?? (ownEgg ? `${entry.name} Egg` : '');
 
   pals.push({
     id: slug(entry.name),
     name: entry.name,
     number: entry.number,
     code: entry.code,
-    title,
-    description: tidy(summary.text()) || undefined,
+    title: title || undefined,
+    description: cardText(summary.text()) || undefined,
     elements,
     size: SIZES[s.get('Size') ?? ''] ?? s.get('Size') ?? '',
     work,
@@ -306,7 +338,7 @@ for (const entry of listed) {
     nocturnal: o.get('Nocturnal') === '1',
     sellPrice: num(s.get('Gold Coin')),
     stats: stats($),
-    alphaStats: boss$ ? stats(boss$) : undefined,
+    alphaStats: boss$ && !genderless ? stats(boss$) : undefined,
     partnerSkill: partnerHead
       ? {
           name: partnerHead,
@@ -328,10 +360,11 @@ for (const entry of listed) {
     ],
     breeding: {
       rank: rank ?? 0,
-      maleProbability: num(s.get('MaleProbability')),
-      egg: s.get('Egg') ?? '',
+      maleProbability: genderless ? null : num(s.get('MaleProbability')),
+      egg,
       priority: num(o.get('CombiDuplicatePriority')),
       unique: false,
+      ...(genderless ? { never: true } : {}),
     },
     drops: drops($, false),
     alphaDrops: drops(boss$ ?? $, !boss$),
@@ -371,7 +404,9 @@ const pool = Object.fromEntries(
   ])
 );
 const sameOnly = pals
-  .filter((p) => ignoreCombi.get(p.id) && !uniqueKids.has(p.id))
+  .filter(
+    (p) => ignoreCombi.get(p.id) && !uniqueKids.has(p.id) && !p.breeding.never
+  )
   .map((p) => p.id);
 const breeding: BreedingRules = { pool, sameOnly, special, byGender };
 console.log(
@@ -394,7 +429,7 @@ for (const tab of [
     // the boss tab also lists the game's internal names for raid boss moves
     if (!name || skills.has(name) || name.startsWith('Unique_')) return;
     const figures = c.find('span[style*="73ffff"]');
-    const description = tidy(c.find('.card-body').text());
+    const description = unmark(tidy(c.find('.card-body').text()));
     skills.set(name, {
       id: slug(name),
       name,
@@ -418,6 +453,55 @@ for (const p of pals)
     if (!skills.has(s.name))
       problems.push(`${p.name}: unknown skill ${s.name}`);
 
+/** The game's own names for passive effects, in plain words */
+const EFFECTS: Record<string, string> = {
+  PalEggHatchingSpeed: 'Egg hatching speed',
+  'BreedSpeed InBaseCamp': 'Breeding speed at the base',
+  BreedSpeed: 'Breeding speed',
+  ExplosionResist: 'Explosion resistance',
+  AutoHPRegeneRate: 'Health regeneration',
+  'ResistAdditionalEffect Burn': 'Burn resistance',
+  'ResistAdditionalEffect Poison': 'Poison resistance',
+  LifeSteal: 'Life steal',
+  'RideJumpCount Increase': 'Extra jumps while ridden',
+  'Sanity Decrease': 'Sanity loss',
+  MoveSpeed: 'Movement speed',
+  'FullStomatch Decrease': 'Hunger',
+  'PalSP Increase': 'Stamina',
+  SwimSpeed: 'Swimming speed',
+  SelfDeathAddItemDrop: 'Items dropped when defeated',
+  'WorkSuitabilityAddRank MonsterFarm': 'Ranching level',
+  'ShopSellPrice Money Increase': 'Price when selling',
+  'ShopBuyPrice Money Increase': 'Price when buying',
+  ReloadSpeedUp: 'Reload speed',
+  'ActiveSkillCoolTime Decrease': 'Active skill cooldown',
+  'PlayerSP DecreaseRate': 'Stamina use',
+};
+const EFFECT_ELEMENTS: Record<string, string> = {
+  Normal: 'Neutral',
+  Leaf: 'Grass',
+  Earth: 'Ground',
+  Electricity: 'Electric',
+};
+/** Effects the site shows as a percentage though they are a plain number */
+const COUNTED = /^(RideJumpCount|WorkSuitabilityAddRank)/;
+
+/** "FullStomatch Decrease -15%" as "Hunger -15%" */
+function plainEffect(line: string) {
+  const m = line.match(/^(.+?) ([+-])([\d.]+)(%?)(.*)$/);
+  if (!m) return line;
+  const [, raw, sign, amount, percent, rest] = m;
+  const element = raw.match(/^Element(Boost|Resist) (\w+)$/);
+  const label = element
+    ? `${EFFECT_ELEMENTS[element[2]] ?? element[2]} ${element[1] === 'Boost' ? 'damage' : 'resistance'}`
+    : (EFFECTS[raw] ?? raw);
+  if (/[a-z][A-Z]/.test(label)) problems.push(`Unknown passive effect: ${raw}`);
+  // a bigger "cooldown decrease" is a shorter cooldown
+  const flip = raw === 'ActiveSkillCoolTime Decrease';
+  const shown = flip ? (sign === '+' ? '-' : '+') : sign;
+  return `${label} ${shown}${amount}${COUNTED.test(raw) ? '' : percent}${rest}`;
+}
+
 /** A passive's effects from the site's tooltip, as a readable line */
 function effects(tip: string) {
   return tip
@@ -425,13 +509,14 @@ function effects(tip: string) {
     .map((line) =>
       tidy(line.replace(/<[^>]+>/g, ' '))
         .replace(/_/g, ' ')
-        .replace(/\(ToSelf\)/, '')
+        .replace(/\(To(Self|BuildObject)\)/, '')
         .replace(/\(ToTrainer\)/, '(you)')
         .replace(/\(ToSelfAndTrainer\)/, '(it and you)')
         .replace(/\(ToBaseCampPal\)/, '(Pals at base)')
         .trim()
     )
     .filter((line) => line && !/^Weight\b/.test(line) && !/[+-]0%/.test(line))
+    .map(plainEffect)
     .join('. ');
 }
 

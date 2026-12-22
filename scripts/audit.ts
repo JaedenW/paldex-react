@@ -81,6 +81,9 @@ gap(
 section('Gaps in items and buildings');
 const known = new Set(items.map((i) => i.name));
 const made = new Set(recipes.map((r) => r.product));
+const fromPals = new Set(
+  pals.flatMap((p) => [...p.drops, ...p.alphaDrops].map((d) => d.item))
+);
 gap(
   'Items with no icon',
   items
@@ -95,7 +98,11 @@ gap(
   'Items with no way to get them',
   items
     .filter(
-      (i) => i.type !== 'Schematic' && !made.has(i.name) && !sources[i.name]
+      (i) =>
+        i.type !== 'Schematic' &&
+        !made.has(i.name) &&
+        !sources[i.name] &&
+        !fromPals.has(i.name)
     )
     .map((i) => i.name)
 );

@@ -5,7 +5,11 @@ export const MAX_WORK_LEVEL = 8;
 /** A row of diamonds plus the number, so levels above 4 aren't cut off */
 export default function WorkLevel({ level }: { level: number }) {
   return (
-    <span className="flex items-center gap-2" aria-label={`Level ${level}`}>
+    <span
+      role="img"
+      className="flex items-center gap-2"
+      aria-label={`Level ${level}`}
+    >
       <span className="flex gap-0.5" aria-hidden="true">
         {Array.from({ length: MAX_WORK_LEVEL }, (_, i) => (
           <span

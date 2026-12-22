@@ -27,7 +27,7 @@ export default function BuildingPage() {
   const building = buildingById.get(id ?? '');
   useDocumentTitle(building?.name);
   if (!building) return <NotFoundPage />;
-  return <BuildingDetail building={building} />;
+  return <BuildingDetail key={building.id} building={building} />;
 }
 
 function BuildingDetail({ building }: { building: Building }) {

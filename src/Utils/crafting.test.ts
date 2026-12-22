@@ -289,7 +289,7 @@ describe('flowLayout', () => {
     ]);
   });
 
-  it('lays out recipes that lead back to themselves without recursing forever', () => {
+  it('ends a recipe loop, with the item being made last', () => {
     // two items made from each other, as Pal Souls of neighbouring sizes are
     const loop = new Map([
       ['Big', [recipe('Big', [['Little', 2]], { station: 'Bench' })]],
@@ -299,11 +299,9 @@ describe('flowLayout', () => {
       recipesOf: (n) => loop.get(n) ?? [],
     });
     const layout = flowLayout(plan);
-    expect(
-      layout.columns
-        .flat()
-        .map((n) => n.id)
-        .sort()
-    ).toEqual(['Big', 'Little']);
+    expect(layout.columns.map((c) => c.map((n) => n.id))).toEqual([
+      ['Little'],
+      ['Big'],
+    ]);
   });
 });

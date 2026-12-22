@@ -19,7 +19,7 @@ export default function CraftBreakdown({ target }: { target: CraftTarget }) {
         actions={
           <Link
             to={`/crafting?${target.kind}=${target.id}`}
-            className="text-sm font-semibold text-pw-link hover:underline"
+            className="tap text-sm font-semibold text-pw-link hover:underline"
           >
             Change the quantity in the calculator
           </Link>

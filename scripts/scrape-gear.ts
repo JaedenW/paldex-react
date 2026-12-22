@@ -16,7 +16,6 @@ import {
   type Page,
 } from './paldb.ts';
 import {
-  cargo,
   imageUrls,
   readJson,
   root,
@@ -138,6 +137,19 @@ console.log(`${hrefs.size} pages to read`);
 const pals = await readJson<Pal[]>('src/data/pals.json');
 const palNames = new Set(pals.map((p) => p.name));
 const unused = await unusedNames();
+// The Pals' own pages say what they and their Alphas drop
+const palList = [...palNames];
+const isPal = (name: string, code: string) =>
+  palNames.has(name) ||
+  (/^boss_/i.test(code) &&
+    // not a tower boss, "Zoe & Grizzbolt"
+    palList.some((p) => name.endsWith(` ${p}`) && !name.endsWith(` & ${p}`)));
+const humanPage = await page('Humans');
+const humans = new Set(
+  humanPage?.('a.itemname[data-pal-id]')
+    .toArray()
+    .map((a) => tidy(humanPage(a).text()))
+);
 
 const items = new Map<string, Item>();
 const buildings = new Map<string, Building>();
@@ -204,6 +216,18 @@ function readRecipes(
   });
 }
 
+/** An item's text, then the effects the site lists below it: "… Aerial Dash +1." */
+function describe($: Page, popup: Parameters<Page>[0]) {
+  const body = $(popup).find('.card-body').first().clone();
+  const effects = body
+    .find('.item_skill_bar')
+    .toArray()
+    .map((x) => tidy($(x).text()));
+  body.find('.item_skill_bar').remove();
+  const text = cardText(body.text());
+  return effects.length ? tidy(`${text} ${effects.join(', ')}.`) : text;
+}
+
 /** Shops that take something other than Gold Coins */
 const OTHER_CURRENCY = /Bounty|Medal|Arena/;
 const SHOPS: [RegExp, string][] = [
@@ -228,7 +252,9 @@ function lootLabel(raw: string) {
   return label
     .replace(/^Treasure (\w+) Grade 0?(\d+)/i, '$1 chest (grade $2)')
     .replace(/^Junk (\w+?)(\d*)$/i, '$1 junk pile')
+    .replace(/^Expedition Training$/i, 'Forbidden Laboratory expedition')
     .replace(/^Expedition (.+)$/i, '$1 expedition')
+    .replace(/WorldTree/, 'World Tree')
     .replace(/^(\w+?)0?(\d*) Drop( \d+)?$/i, '$1 ground loot')
     .replace(/Grass\b/, 'Grassland')
     .replace(/Dessert/, 'Desert');
@@ -268,11 +294,12 @@ function readSources($: Page, name: string, cost: number | undefined) {
         const cells = $(tr).children('td');
         const label = lootLabel(tidy(cells.eq(0).text()));
         if (!label) return;
-        const ranch = label.match(/^(.+?) Ranch\d*$/);
+        const ranch = label.match(/^(.+?) Ranch(?:Gold|Rank|Caramel)?\s*\d*$/);
         if (ranch) {
           const row = {
             category: 'Ranch',
-            label: `Produced by ${ranch[1]}`,
+            // only the golden one lays them
+            label: `Produced by ${name === 'Golden Egg' ? 'golden ' : ''}${ranch[1]}`,
             ...range(cells.eq(2).text()),
           };
           found.set(`Ranch|${row.label}`, compact(row));
@@ -299,28 +326,51 @@ function readSources($: Page, name: string, cost: number | undefined) {
       });
   }
   if (found.size) source(name).found.push(...found.values());
-  const targets = new Set<string>();
+  const targets = new Map<
+    string,
+    NonNullable<ItemSources['dropped']>[number]
+  >();
   for (const h of headings($, 'Dropped By')) {
     $(h)
       .parent()
       .find('tbody tr')
       .each((_, tr) => {
         const cells = $(tr).children('td');
-        const target = tidy(cells.eq(0).text());
-        if (!target || palNames.has(target) || target.startsWith('Test'))
-          return;
-        if (targets.has(target)) return;
-        targets.add(target);
-        source(name).dropped.push(
-          compact({
-            target,
-            type: 'Human',
-            chance: percent(cells.eq(2).text()),
-            ...range(cells.eq(1).text()),
-          })
-        );
+        const link = cells.eq(0).find('a[data-pal-id]').first();
+        const target = tidy(link.text());
+        const code = link.attr('data-pal-id') ?? '';
+        // what follows the name: "Lv.80", "WorldTree", "(Raid)", "Lv.76 (Tower Hard)"
+        const when = tidy(cells.eq(0).clone().find('a').remove().end().text());
+        if (!target || target.startsWith('Test') || isPal(target, code)) return;
+        // some of the game's leftovers have only an internal name
+        if (/^BOSS_NAME|^[A-Z][a-z]+[A-Z]\S*$/.test(target)) return;
+        const type = /Raid|Tower/.test(when)
+          ? 'Boss'
+          : /^PREDATOR_/i.test(code)
+            ? 'Predator Pal'
+            : humans.has(target)
+              ? 'Human'
+              : 'Other enemy';
+        const variant =
+          when
+            .replace(/\((?:Tower )?(\w+)\)/, '$1')
+            .replace(/^(Lv)\.(\d+) (\w+)$/, '$3, $1. $2')
+            .replace(/^Lv\./, 'Lv. ')
+            .replace('WorldTree', 'World Tree') || undefined;
+        const row = compact({
+          target,
+          type,
+          variant,
+          chance: percent(cells.eq(2).text()),
+          ...range(cells.eq(1).text()),
+        });
+        const key = `${target}|${variant ?? ''}`;
+        const known = targets.get(key);
+        if (!known || (row.chance ?? 0) > (known.chance ?? 0))
+          targets.set(key, row);
       });
   }
+  if (targets.size) source(name).dropped.push(...targets.values());
 }
 
 for (const href of hrefs) {
@@ -350,7 +400,7 @@ for (const href of hrefs) {
         subtype: SUBTYPES.find(([re]) =>
           re.test(other.get('TypeB') ?? '')
         )?.[1],
-        description: cardText(first.find('.card-body').first().text()) || undefined,
+        description: describe($, popups[0]) || undefined,
         hp: num(other.get('Hp')) ?? undefined,
         capacity: num(facts.get('Slots')) ?? undefined,
       })
@@ -403,7 +453,7 @@ for (const href of hrefs) {
         type: s.get('Type') ?? rawType,
         buy: num(s.get('Gold Coin')) ?? undefined,
         weight: num(s.get('Weight')) ?? undefined,
-        description: tidy(popup.find('.card-body').first().text()),
+        description: describe($, popups[block]),
         icon: popup.find('.hover_icon_bg img').attr('src'),
         other: new Map(),
         gear: compact({
@@ -447,7 +497,7 @@ for (const href of hrefs) {
   for (const [name, all] of byName) {
     // a block still showing the game's "en Text" stand-in is an unfinished
     // variant, such as a second Pal Sphere with no quality
-    const finished = all.filter((g) => cardText(g.description));
+    const finished = all.filter((g) => g.description);
     const group = finished.length ? finished : all;
     const b = group[0];
     if (!b || items.has(name) || unused.has(name)) continue;
@@ -459,7 +509,8 @@ for (const href of hrefs) {
         headings($, 'Treasure Box').length +
         headings($, 'Dropped By').length >
       0;
-    if (!b.other.has('bLegalInGame') && !given) continue;
+    const egg = typeB === 'MaterialPalEgg'; // laid or given, never looted
+    if (!b.other.has('bLegalInGame') && !given && !egg) continue;
     const id = slug(name);
     const gear = group.map((g) =>
       compact({
@@ -490,7 +541,7 @@ for (const href of hrefs) {
         name,
         type,
         subtype: SUBTYPES.find(([re]) => re.test(typeB))?.[1],
-        description: cardText(b.description) || undefined,
+        description: b.description || undefined,
         rarity: b.quality,
         sell: b.gear.sell,
         weight: b.weight,
@@ -544,7 +595,23 @@ const techPage = await page('Technologies');
 if (!techPage) throw new Error('paldb.cc has no Technologies page');
 const techList: Tech[] = [];
 const techIds = new Set<string>();
-techPage('.hoverTech').each((_, el) => {
+const techCards = techPage('.hoverTech').toArray();
+// what each one unlocks is in the tooltip the site loads for it
+const unlockNames = await Promise.all(
+  techCards.map(async (el) => {
+    const query = techPage(el).attr('data-hover') ?? '';
+    const tip = query && (await page(`hover${query}`));
+    if (!tip) return [];
+    // the last block; the text before it can link ingredients and workbenches
+    return tip('.card-body')
+      .children('div')
+      .last()
+      .find('a.itemname')
+      .toArray()
+      .map((a) => tidy(tip(a).text()));
+  })
+);
+techCards.forEach((el, i) => {
   const t = techPage(el);
   const name = tidy(t.find('.hoverTechFooter').text());
   const level = num(
@@ -557,9 +624,10 @@ techPage('.hoverTech').each((_, el) => {
   let id = slug(name);
   for (let n = 2; techIds.has(id); n++) id = `${slug(name)}-${n}`;
   techIds.add(id);
-  const unlocks: NonNullable<Tech['unlocks']> = [];
-  if (items.has(name)) unlocks.push({ kind: 'item', name });
-  if (buildings.has(name)) unlocks.push({ kind: 'building', name });
+  const unlocks = (unlockNames[i] ?? []).flatMap((n) => {
+    const kind = items.has(n) ? 'item' : buildings.has(n) ? 'building' : null;
+    return kind ? [{ kind, name: n } as const] : [];
+  });
   techList.push(
     compact({
       id,
@@ -570,31 +638,11 @@ techPage('.hoverTech').each((_, el) => {
       unlocks,
     })
   );
-  const item = items.get(name);
-  if (item) item.tech = name;
-  const building = buildings.get(name);
-  if (building) building.tech = name;
-});
-// the wiki knows which structures and items each set of technology unlocks
-const techByName = new Map(techList.map((t) => [t.name, t]));
-const [wikiStructures, wikiItems] = await Promise.all([
-  cargo('Structure', ['itemName', 'techName']),
-  cargo('Item', ['itemName', 'techName']),
-]);
-for (const [rows, list, kind] of [
-  [wikiStructures, buildings, 'building'],
-  [wikiItems, items, 'item'],
-] as const) {
-  for (const r of rows) {
-    const thing = list.get(r.itemName ?? '');
-    const tech = techByName.get(r.techName ?? '');
-    if (!thing || !tech) continue;
-    thing.tech ??= tech.name;
-    const unlocks = (tech.unlocks ??= []);
-    if (!unlocks.some((u) => u.name === thing.name))
-      unlocks.push({ kind, name: thing.name });
+  for (const u of unlocks) {
+    const thing = (u.kind === 'item' ? items : buildings).get(u.name);
+    if (thing) thing.tech ??= name;
   }
-}
+});
 techList.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
 
 // ---- notes from the wiki on what can't be crafted, bought or looted
@@ -629,6 +677,20 @@ for (const item of itemList) {
     .map((m) => plain(m[1]))
     .filter(Boolean);
   if (other.length) source(item.name).other = other;
+}
+// ways to get something that neither site records, from the game's patch notes
+const RADIANT =
+  'A rare result of breeding Pals in the Ancient Hatchery. More powerful Pals may hatch from it.';
+const NOTES: Record<string, string> = {
+  'Astralym Egg':
+    'The reward for the side mission The End of the World, which starts once you’ve beaten the World Tree boss',
+  'Radiant Mutated Egg': RADIANT,
+  'Large Radiant Mutated Egg': RADIANT,
+  'Huge Radiant Mutated Egg': RADIANT,
+};
+for (const [name, note] of Object.entries(NOTES)) {
+  if (!items.has(name)) throw new Error(`No item to add a note to: ${name}`);
+  (source(name).other ??= []).push(note);
 }
 for (const entry of Object.values(sources)) {
   for (const k of ['shops', 'found', 'dropped'] as const)

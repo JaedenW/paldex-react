@@ -3,23 +3,22 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router';
 import { CloseIcon, MenuIcon, SearchIcon } from './Icons';
 import { SidebarBody } from './Sidebar';
+import { useDialog } from '../Hooks/useDialog';
 import { useSearch } from '../Utils/SearchContext';
 
 /** A slide-in copy of the side navigation, for phones and tablets */
 function Drawer({ onClose }: { onClose: () => void }) {
+  useDialog(onClose);
   const closeRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
     };
-  }, [onClose]);
+  }, []);
 
   return createPortal(
     <div
@@ -54,13 +53,13 @@ function Drawer({ onClose }: { onClose: () => void }) {
 
 /** The slim header on phones and tablets: menu button, logo and search */
 export default function TopBar() {
-  const { openSearch } = useSearch();
+  const { open: searching, openSearch } = useSearch();
   const { pathname } = useLocation();
   const [open, setOpen] = React.useState(false);
   const close = React.useCallback(() => setOpen(false), []);
 
-  // a link chosen in the drawer closes it, as does any other navigation
-  React.useEffect(() => setOpen(false), [pathname]);
+  // a link chosen in the drawer closes it, as does any other navigation or search
+  React.useEffect(() => setOpen(false), [pathname, searching]);
 
   return (
     <>

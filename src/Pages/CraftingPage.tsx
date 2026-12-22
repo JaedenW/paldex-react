@@ -26,6 +26,7 @@ import { useQueryPatch, useQueryState } from '../Hooks/useQueryState';
 import { useDocumentTitle } from '../Hooks/useDocumentTitle';
 import {
   recipeSummary,
+  recipeVariants,
   type CraftStep,
   type CraftTarget,
 } from '../Utils/crafting';
@@ -33,13 +34,15 @@ import { matchScore } from '../Utils/search';
 import { formatNumber } from '../Utils/text';
 import { cn } from '../Utils/cn';
 
-// Everything that has a recipe to expand
+// Everything the planner can expand; things only a Crusher makes are gathered
+const canPlan = (name: string, kind?: CraftTarget['kind']) =>
+  recipeVariants(recipesFor(name, kind)).length > 0;
 const targets: CraftTarget[] = [
   ...items
-    .filter((i) => recipesFor(i.name).length > 0 && i.type !== 'Schematic')
+    .filter((i) => i.type !== 'Schematic' && canPlan(i.name))
     .map((i) => ({ kind: 'item' as const, id: i.id, name: i.name })),
   ...buildings
-    .filter((b) => recipesFor(b.name, 'building').length > 0)
+    .filter((b) => canPlan(b.name, 'building'))
     .map((b) => ({ kind: 'building' as const, id: b.id, name: b.name })),
 ];
 
@@ -202,9 +205,23 @@ export default function CraftingPage() {
           Try Pal Sphere, Advanced Bow or Production Assembly Line.
         </EmptyState>
       ) : plan.steps.length === 0 ? (
-        <EmptyState title={`${target.name} has no recipe`}>
-          It can’t be crafted, so it has to be found or bought.
-        </EmptyState>
+        recipesFor(target.name, target.kind).length > 0 ? (
+          <EmptyState title={`${target.name} is a raw material`}>
+            Plans treat it as something you gather. A Crusher can also make it
+            from other resources: see{' '}
+            <Link
+              to={`/item/${target.id}`}
+              className="font-semibold text-pw-link hover:underline"
+            >
+              its page
+            </Link>
+            .
+          </EmptyState>
+        ) : (
+          <EmptyState title={`${target.name} has no recipe`}>
+            It can’t be crafted, so it has to be found or bought.
+          </EmptyState>
+        )
       ) : (
         <div className="space-y-4">
           <section className="flex items-center gap-4 rounded-2xl bg-pw-navy p-4 text-white">
@@ -240,7 +257,7 @@ export default function CraftingPage() {
                   ? `/item/${target.id}`
                   : `/building/${target.id}`
               }
-              className="text-sm font-semibold text-pw-sun hover:underline"
+              className="tap text-sm font-semibold text-pw-sun hover:underline"
             >
               Details
             </Link>

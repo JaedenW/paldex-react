@@ -1,15 +1,45 @@
 [
   {
+    "id": "babysitter",
+    "name": "Babysitter",
+    "rank": 6,
+    "description": "Egg hatching speed +30%. Breeding speed at the base +30%"
+  },
+  {
+    "id": "heavily-armored",
+    "name": "Heavily Armored",
+    "rank": 6,
+    "description": "Explosion resistance +100%"
+  },
+  {
+    "id": "idiosyncratic",
+    "name": "Idiosyncratic",
+    "rank": 6,
+    "description": "Health regeneration +50% (it and you). Burn resistance +100%. Poison resistance +100%. Defense +25%"
+  },
+  {
+    "id": "immortality",
+    "name": "Immortality",
+    "rank": 6,
+    "description": "Life steal +5%. Health regeneration +100%. Attack +15%"
+  },
+  {
+    "id": "sky-strider",
+    "name": "Sky Strider",
+    "rank": 6,
+    "description": "Extra jumps while ridden +2"
+  },
+  {
     "id": "demon-s-hand",
     "name": "Demon's Hand",
     "rank": 5,
-    "description": "Work Speed +90%. Sanity Decrease +15%"
+    "description": "Work Speed +90%. Sanity loss +15%"
   },
   {
     "id": "dimensional-leap",
     "name": "Dimensional Leap",
     "rank": 5,
-    "description": "MoveSpeed +50%. FullStomatch Decrease +15%"
+    "description": "Movement speed +50%. Hunger +15%"
   },
   {
     "id": "god-of-destruction",
@@ -21,7 +51,7 @@
     "id": "hermit-sage",
     "name": "Hermit Sage",
     "rank": 5,
-    "description": "Sanity Decrease -50%. Work Speed -20%"
+    "description": "Sanity loss -50%. Work Speed -20%"
   },
   {
     "id": "sanctified-meat-shield",
@@ -39,13 +69,7 @@
     "id": "world-tree-s-bounty",
     "name": "World Tree's Bounty",
     "rank": 5,
-    "description": "FullStomatch Decrease -50%. Max Health -20%"
-  },
-  {
-    "id": "babysitter",
-    "name": "Babysitter",
-    "rank": 4,
-    "description": "PalEggHatchingSpeed +30% (ToBuildObject). BreedSpeed InBaseCamp +30% (ToBuildObject)"
+    "description": "Hunger -50%. Max Health -20%"
   },
   {
     "id": "demon-god",
@@ -63,67 +87,49 @@
     "id": "eternal-engine",
     "name": "Eternal Engine",
     "rank": 4,
-    "description": "PalSP Increase +75%"
+    "description": "Stamina +75%"
   },
   {
     "id": "eternal-flame",
     "name": "Eternal Flame",
     "rank": 4,
-    "description": "ElementBoost Fire +30%. ElementBoost Electricity +30%"
+    "description": "Fire damage +30%. Electric damage +30%"
   },
   {
     "id": "heart-of-the-immovable-king",
     "name": "Heart of the Immovable King",
     "rank": 4,
-    "description": "Sanity Decrease -20%"
-  },
-  {
-    "id": "heavily-armored",
-    "name": "Heavily Armored",
-    "rank": 4,
-    "description": "ExplosionResist +100%"
-  },
-  {
-    "id": "idiosyncratic",
-    "name": "Idiosyncratic",
-    "rank": 4,
-    "description": "AutoHPRegeneRate +50% (it and you). ResistAdditionalEffect Burn +100%. ResistAdditionalEffect Poison +100%. Defense +25%"
-  },
-  {
-    "id": "immortality",
-    "name": "Immortality",
-    "rank": 4,
-    "description": "LifeSteal +5%. AutoHPRegeneRate +100%. Attack +15%"
+    "description": "Sanity loss -20%"
   },
   {
     "id": "invader",
     "name": "Invader",
     "rank": 4,
-    "description": "ElementBoost Dark +30%. ElementBoost Dragon +30%"
+    "description": "Dark damage +30%. Dragon damage +30%"
   },
   {
     "id": "king-of-the-waves",
     "name": "King of the Waves",
     "rank": 4,
-    "description": "SwimSpeed +50%"
+    "description": "Swimming speed +50%"
   },
   {
     "id": "lavish-hospitality",
     "name": "Lavish Hospitality",
     "rank": 4,
-    "description": "SelfDeathAddItemDrop +100%"
+    "description": "Items dropped when defeated +100%"
   },
   {
     "id": "legend",
     "name": "Legend",
     "rank": 4,
-    "description": "Attack +20%. Defense +20%. MoveSpeed +20%"
+    "description": "Attack +20%. Defense +20%. Movement speed +20%"
   },
   {
     "id": "lightfooted",
     "name": "Lightfooted",
     "rank": 4,
-    "description": "RideJumpCount Increase +1%"
+    "description": "Extra jumps while ridden +1"
   },
   {
     "id": "lucky",
@@ -135,19 +141,19 @@
     "id": "lunker",
     "name": "Lunker",
     "rank": 4,
-    "description": "ElementBoost Water +20%. ElementBoost Ice +20%. Defense +20%"
+    "description": "Water damage +20%. Ice damage +20%. Defense +20%"
   },
   {
     "id": "mastery-of-fasting",
     "name": "Mastery of Fasting",
     "rank": 4,
-    "description": "FullStomatch Decrease -20%"
+    "description": "Hunger -20%"
   },
   {
     "id": "ranch-master",
     "name": "Ranch Master",
     "rank": 4,
-    "description": "WorkSuitabilityAddRank MonsterFarm +2%"
+    "description": "Ranching level +2"
   },
   {
     "id": "remarkable-craftsmanship",
@@ -159,37 +165,31 @@
     "id": "savior",
     "name": "Savior",
     "rank": 4,
-    "description": "ElementBoost Normal +30%. ElementBoost Leaf +30%"
+    "description": "Neutral damage +30%. Grass damage +30%"
   },
   {
     "id": "siren-of-the-void",
     "name": "Siren of the Void",
     "rank": 4,
-    "description": "ElementBoost Dark +30%. ElementBoost Ice +30%"
-  },
-  {
-    "id": "sky-strider",
-    "name": "Sky Strider",
-    "rank": 4,
-    "description": "RideJumpCount Increase +2%"
+    "description": "Dark damage +30%. Ice damage +30%"
   },
   {
     "id": "swift",
     "name": "Swift",
     "rank": 4,
-    "description": "MoveSpeed +30%"
+    "description": "Movement speed +30%"
   },
   {
     "id": "vampiric",
     "name": "Vampiric",
     "rank": 4,
-    "description": "LifeSteal +5%"
+    "description": "Life steal +5%"
   },
   {
     "id": "ace-swimmer",
     "name": "Ace Swimmer",
     "rank": 3,
-    "description": "SwimSpeed +40%"
+    "description": "Swimming speed +40%"
   },
   {
     "id": "artisan",
@@ -207,31 +207,31 @@
     "id": "celestial-emperor",
     "name": "Celestial Emperor",
     "rank": 3,
-    "description": "ElementBoost Normal +30%"
+    "description": "Neutral damage +30%"
   },
   {
     "id": "diet-lover",
     "name": "Diet Lover",
     "rank": 3,
-    "description": "FullStomatch Decrease -15%"
+    "description": "Hunger -15%"
   },
   {
     "id": "divine-dragon",
     "name": "Divine Dragon",
     "rank": 3,
-    "description": "ElementBoost Dragon +30%"
+    "description": "Dragon damage +30%"
   },
   {
     "id": "earth-emperor",
     "name": "Earth Emperor",
     "rank": 3,
-    "description": "ElementBoost Earth +30%"
+    "description": "Ground damage +30%"
   },
   {
     "id": "farmhand",
     "name": "Farmhand",
     "rank": 3,
-    "description": "WorkSuitabilityAddRank MonsterFarm +1%"
+    "description": "Ranching level +1"
   },
   {
     "id": "ferocious",
@@ -243,25 +243,25 @@
     "id": "flame-emperor",
     "name": "Flame Emperor",
     "rank": 3,
-    "description": "ElementBoost Fire +30%"
+    "description": "Fire damage +30%"
   },
   {
     "id": "healing-coach",
     "name": "Healing Coach",
     "rank": 3,
-    "description": "AutoHPRegeneRate +5% (you)"
+    "description": "Health regeneration +5% (you)"
   },
   {
     "id": "ice-emperor",
     "name": "Ice Emperor",
     "rank": 3,
-    "description": "ElementBoost Ice +30%"
+    "description": "Ice damage +30%"
   },
   {
     "id": "infinite-stamina",
     "name": "Infinite Stamina",
     "rank": 3,
-    "description": "PalSP Increase +50%"
+    "description": "Stamina +50%"
   },
   {
     "id": "logging-foreman",
@@ -273,19 +273,19 @@
     "id": "lord-of-lightning",
     "name": "Lord of Lightning",
     "rank": 3,
-    "description": "ElementBoost Electricity +30%"
+    "description": "Electric damage +30%"
   },
   {
     "id": "lord-of-the-sea",
     "name": "Lord of the Sea",
     "rank": 3,
-    "description": "ElementBoost Water +30%"
+    "description": "Water damage +30%"
   },
   {
     "id": "lord-of-the-underworld",
     "name": "Lord of the Underworld",
     "rank": 3,
-    "description": "ElementBoost Dark +30%"
+    "description": "Dark damage +30%"
   },
   {
     "id": "mine-foreman",
@@ -303,43 +303,43 @@
     "id": "noble",
     "name": "Noble",
     "rank": 3,
-    "description": "ShopSellPrice Money Increase +5%. ShopBuyPrice Money Increase -5%"
+    "description": "Price when selling +5%. Price when buying -5%"
   },
   {
     "id": "philanthropist",
     "name": "Philanthropist",
     "rank": 3,
-    "description": "BreedSpeed +100%"
+    "description": "Breeding speed +100%"
   },
   {
     "id": "reload-master",
     "name": "Reload Master",
     "rank": 3,
-    "description": "ReloadSpeedUp +4% (you)"
+    "description": "Reload speed +4% (you)"
   },
   {
     "id": "runner",
     "name": "Runner",
     "rank": 3,
-    "description": "MoveSpeed +20%"
+    "description": "Movement speed +20%"
   },
   {
     "id": "serenity",
     "name": "Serenity",
     "rank": 3,
-    "description": "ActiveSkillCoolTime Decrease +30%. Attack +10%"
+    "description": "Active skill cooldown -30%. Attack +10%"
   },
   {
     "id": "service-minded",
     "name": "Service-Minded",
     "rank": 3,
-    "description": "SelfDeathAddItemDrop +50%"
+    "description": "Items dropped when defeated +50%"
   },
   {
     "id": "spirit-emperor",
     "name": "Spirit Emperor",
     "rank": 3,
-    "description": "ElementBoost Leaf +30%"
+    "description": "Grass damage +30%"
   },
   {
     "id": "stronghold-strategist",
@@ -357,13 +357,13 @@
     "id": "wellness-watcher",
     "name": "Wellness Watcher",
     "rank": 3,
-    "description": "PlayerSP DecreaseRate -5% (you)"
+    "description": "Stamina use -5% (you)"
   },
   {
     "id": "workaholic",
     "name": "Workaholic",
     "rank": 3,
-    "description": "Sanity Decrease -15%"
+    "description": "Sanity loss -15%"
   },
   {
     "id": "heavyweight",
@@ -381,7 +381,7 @@
     "id": "abnormal",
     "name": "Abnormal",
     "rank": 1,
-    "description": "ElementResist Normal +10%"
+    "description": "Neutral resistance +10%"
   },
   {
     "id": "aggressive",
@@ -393,13 +393,13 @@
     "id": "blood-of-the-dragon",
     "name": "Blood of the Dragon",
     "rank": 1,
-    "description": "ElementBoost Dragon +10%"
+    "description": "Dragon damage +10%"
   },
   {
     "id": "botanical-barrier",
     "name": "Botanical Barrier",
     "rank": 1,
-    "description": "ElementResist Leaf +10%"
+    "description": "Grass resistance +10%"
   },
   {
     "id": "brave",
@@ -411,19 +411,19 @@
     "id": "capacitor",
     "name": "Capacitor",
     "rank": 1,
-    "description": "ElementBoost Electricity +10%"
+    "description": "Electric damage +10%"
   },
   {
     "id": "cheery",
     "name": "Cheery",
     "rank": 1,
-    "description": "ElementResist Dark +10%"
+    "description": "Dark resistance +10%"
   },
   {
     "id": "coldblooded",
     "name": "Coldblooded",
     "rank": 1,
-    "description": "ElementBoost Ice +10%"
+    "description": "Ice damage +10%"
   },
   {
     "id": "conceited",
@@ -435,37 +435,37 @@
     "id": "dainty-eater",
     "name": "Dainty Eater",
     "rank": 1,
-    "description": "FullStomatch Decrease -10%"
+    "description": "Hunger -10%"
   },
   {
     "id": "dragonkiller",
     "name": "Dragonkiller",
     "rank": 1,
-    "description": "ElementResist Dragon +10%"
+    "description": "Dragon resistance +10%"
   },
   {
     "id": "earthquake-resistant",
     "name": "Earthquake Resistant",
     "rank": 1,
-    "description": "ElementResist Earth +10%"
+    "description": "Ground resistance +10%"
   },
   {
     "id": "fine-furs",
     "name": "Fine Furs",
     "rank": 1,
-    "description": "ShopSellPrice Money Increase +3%. ShopBuyPrice Money Increase -3%"
+    "description": "Price when selling +3%. Price when buying -3%"
   },
   {
     "id": "fit-as-a-fiddle",
     "name": "Fit as a Fiddle",
     "rank": 1,
-    "description": "PalSP Increase +25%"
+    "description": "Stamina +25%"
   },
   {
     "id": "fragrant-foliage",
     "name": "Fragrant Foliage",
     "rank": 1,
-    "description": "ElementBoost Leaf +10%"
+    "description": "Grass damage +10%"
   },
   {
     "id": "hard-skin",
@@ -477,7 +477,7 @@
     "id": "heated-body",
     "name": "Heated Body",
     "rank": 1,
-    "description": "ElementResist Ice +10%"
+    "description": "Ice resistance +10%"
   },
   {
     "id": "hooligan",
@@ -489,13 +489,13 @@
     "id": "hydromaniac",
     "name": "Hydromaniac",
     "rank": 1,
-    "description": "ElementBoost Water +10%"
+    "description": "Water damage +10%"
   },
   {
     "id": "impatient",
     "name": "Impatient",
     "rank": 1,
-    "description": "ActiveSkillCoolTime Decrease +15%"
+    "description": "Active skill cooldown -15%"
   },
   {
     "id": "insomnia",
@@ -507,7 +507,7 @@
     "id": "insulated-body",
     "name": "Insulated Body",
     "rank": 1,
-    "description": "ElementResist Electricity +10%"
+    "description": "Electric resistance +10%"
   },
   {
     "id": "masochist",
@@ -519,31 +519,31 @@
     "id": "nimble",
     "name": "Nimble",
     "rank": 1,
-    "description": "MoveSpeed +10%"
+    "description": "Movement speed +10%"
   },
   {
     "id": "otherworldly-cells",
     "name": "Otherworldly Cells",
     "rank": 1,
-    "description": "Attack +10%. ElementResist Fire +15%. ElementBoost Electricity +15%"
+    "description": "Attack +10%. Fire resistance +15%. Electric damage +15%"
   },
   {
     "id": "positive-thinker",
     "name": "Positive Thinker",
     "rank": 1,
-    "description": "Sanity Decrease -10%"
+    "description": "Sanity loss -10%"
   },
   {
     "id": "power-of-gaia",
     "name": "Power of Gaia",
     "rank": 1,
-    "description": "ElementBoost Earth +10%"
+    "description": "Ground damage +10%"
   },
   {
     "id": "pyromaniac",
     "name": "Pyromaniac",
     "rank": 1,
-    "description": "ElementBoost Fire +10%"
+    "description": "Fire damage +10%"
   },
   {
     "id": "sadist",
@@ -561,31 +561,31 @@
     "id": "sleek-stroke",
     "name": "Sleek Stroke",
     "rank": 1,
-    "description": "SwimSpeed +30%"
+    "description": "Swimming speed +30%"
   },
   {
     "id": "spirit-of-zen",
     "name": "Spirit of Zen",
     "rank": 1,
-    "description": "ElementBoost Normal +10%"
+    "description": "Neutral damage +10%"
   },
   {
     "id": "suntan-lover",
     "name": "Suntan Lover",
     "rank": 1,
-    "description": "ElementResist Fire +10%"
+    "description": "Fire resistance +10%"
   },
   {
     "id": "veil-of-darkness",
     "name": "Veil of Darkness",
     "rank": 1,
-    "description": "ElementBoost Dark +10%"
+    "description": "Dark damage +10%"
   },
   {
     "id": "waterproof",
     "name": "Waterproof",
     "rank": 1,
-    "description": "ElementResist Water +10%"
+    "description": "Water resistance +10%"
   },
   {
     "id": "work-slave",
@@ -615,13 +615,13 @@
     "id": "easygoing",
     "name": "Easygoing",
     "rank": -1,
-    "description": "ActiveSkillCoolTime Decrease -15%"
+    "description": "Active skill cooldown +15%"
   },
   {
     "id": "glutton",
     "name": "Glutton",
     "rank": -1,
-    "description": "FullStomatch Decrease +10%"
+    "description": "Hunger +10%"
   },
   {
     "id": "mercy-hit",
@@ -639,31 +639,31 @@
     "id": "shabby",
     "name": "Shabby",
     "rank": -1,
-    "description": "ShopSellPrice Money Increase -10%. ShopBuyPrice Money Increase +10%"
+    "description": "Price when selling -10%. Price when buying +10%"
   },
   {
     "id": "sickly",
     "name": "Sickly",
     "rank": -1,
-    "description": "PalSP Increase -25%"
+    "description": "Stamina -25%"
   },
   {
     "id": "unstable",
     "name": "Unstable",
     "rank": -1,
-    "description": "Sanity Decrease +10%"
+    "description": "Sanity loss +10%"
   },
   {
     "id": "bottomless-stomach",
     "name": "Bottomless Stomach",
     "rank": -2,
-    "description": "FullStomatch Decrease +15%"
+    "description": "Hunger +15%"
   },
   {
     "id": "destructive",
     "name": "Destructive",
     "rank": -2,
-    "description": "Sanity Decrease +15%"
+    "description": "Sanity loss +15%"
   },
   {
     "id": "brittle",

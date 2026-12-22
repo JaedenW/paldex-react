@@ -105,7 +105,8 @@ const regions = regionRows
     name: clean(r.item).replace(/^Lv\.[\d-]+\s*/, ''),
     x: r.ipos?.X ?? 0,
     y: r.ipos?.Y ?? 0,
-  }));
+  }))
+  .filter((r) => /\w/.test(r.name)); // some places are only named "-"
 const treeStatues = entries
   .filter((e) => e.type === 'Fast Travel' && e.pos)
   .flatMap((e) => {
@@ -146,7 +147,15 @@ for (const e of entries) {
   if (e.type === 'Fast Travel') add('statue', e, { name, level: undefined });
   else if (e.type === 'Tower') {
     const hasName = !!e.comment && !e.comment.includes('？');
-    add('tower', e, { name: hasName ? (e.comment ?? name) : name, boss: name });
+    const at = e.pos && place(e.pos).map;
+    add('tower', e, {
+      name: hasName ? (e.comment ?? name) : name,
+      boss: name,
+      note:
+        at === 'world'
+          ? 'Win, then finish the side missions that follow to recruit its boss'
+          : undefined,
+    });
   } else if (e.type === 'Alpha Pal')
     add('alpha', e, {
       name,

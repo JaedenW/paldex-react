@@ -19,6 +19,7 @@ import { dataSource, pals } from '../data';
 import { useQueryPatch, useQueryState } from '../Hooks/useQueryState';
 import { useDocumentTitle } from '../Hooks/useDocumentTitle';
 import { ELEMENTS } from '../Utils/elements';
+import { startsPalNumber } from '../Utils/search';
 import { WORK_TYPES } from '../Utils/work';
 import { compareNumbers, normalise } from '../Utils/text';
 import type { Element, Pal, WorkType } from '../types';
@@ -79,13 +80,11 @@ export default function PaldexPage() {
     );
 
   const filtered = React.useMemo(() => {
-    const q = normalise(query.trim()).replace(/^#/, '');
+    const q = normalise(query.trim());
     return pals
       .filter(
         (p) =>
-          !q ||
-          normalise(p.name).includes(q) ||
-          p.number.toLowerCase().startsWith(q)
+          !q || normalise(p.name).includes(q) || startsPalNumber(p.number, q)
       )
       .filter((p) => selected.every((e) => p.elements.includes(e)))
       .filter((p) => !work || (p.work[work as WorkType] ?? 0) > 0)
@@ -220,7 +219,7 @@ export default function PaldexPage() {
                 variants: undefined,
               })
             }
-            className="text-sm font-semibold text-pw-link hover:underline"
+            className="tap text-sm font-semibold text-pw-link hover:underline"
           >
             Clear filters
           </button>

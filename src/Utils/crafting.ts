@@ -211,21 +211,15 @@ export interface FlowLayout {
  * ordered within each stage to keep connecting lines from crossing much.
  */
 export function flowLayout(plan: CraftPlan): FlowLayout {
-  const stepBy = new Map(plan.steps.map((s) => [s.product, s]));
+  // Steps come ingredients first, so each one's ingredients already have their
+  // stage. In a recipe loop, the ingredient that leads back counts as raw.
   const tiers = new Map<string, number>();
-  const tierOf = (name: string): number => {
-    const known = tiers.get(name);
-    if (known !== undefined) return known;
-    // Mark it first, so a recipe that leads back to itself ends here instead of
-    // recursing forever
-    tiers.set(name, 0);
-    const step = stepBy.get(name);
-    const tier = step
-      ? 1 + Math.max(0, ...step.recipe.ingredients.map((i) => tierOf(i.name)))
-      : 0;
-    tiers.set(name, tier);
-    return tier;
-  };
+  for (const s of plan.steps)
+    tiers.set(
+      s.product,
+      1 +
+        Math.max(0, ...s.recipe.ingredients.map((i) => tiers.get(i.name) ?? 0))
+    );
 
   const nodes: FlowNode[] = [
     ...plan.raw.map((r): FlowNode => ({
@@ -238,7 +232,7 @@ export function flowLayout(plan: CraftPlan): FlowLayout {
       id: s.product,
       kind: 'craft',
       qty: s.needed,
-      tier: tierOf(s.product),
+      tier: tiers.get(s.product)!,
       step: s,
     })),
   ];

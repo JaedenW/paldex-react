@@ -1,5 +1,5 @@
 import React from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { ResultPanel, TraitsPanel } from '../Components/BreedingParts';
 import PalPicker from '../Components/PalPicker';
 import TraitPicker, { type TraitOption } from '../Components/TraitPicker';
@@ -108,6 +108,21 @@ export default function BreedingPage() {
 
 type Patch = ReturnType<typeof useQueryPatch>;
 
+function CannotBreed({ pal }: { pal: Pal }) {
+  return (
+    <EmptyState title={`${pal.name} can’t breed`}>
+      It has no gender, so it can’t be a parent or come from a pair.{' '}
+      <Link
+        to={`/pal/${pal.id}?tab=obtain`}
+        className="font-semibold text-pw-link hover:underline"
+      >
+        See how to get one
+      </Link>
+      .
+    </EmptyState>
+  );
+}
+
 function Calculator({
   params,
   patch,
@@ -119,12 +134,14 @@ function Calculator({
   const b = palById.get(params.get('b') ?? '');
 
   // A parent starts with the passives its species always has; picking some replaces that.
-  // Ids that don't exist (from an edited link) are dropped, and so is anything past
+  // Ids that don't exist or repeat (from an edited link) are dropped, and so is anything past
   // what a Pal can have.
   const validPassives = (ids: string[]) =>
-    ids.filter((id) => passiveById.has(id)).slice(0, MAX_PARENT_PASSIVES);
+    [...new Set(ids)]
+      .filter((id) => passiveById.has(id))
+      .slice(0, MAX_PARENT_PASSIVES);
   const validSkills = (ids: string[]) =>
-    ids
+    [...new Set(ids)]
       .filter((id) => inheritable.some((s) => s.id === id))
       .slice(0, MAX_PARENT_SKILLS);
   const passivesA = validPassives(
@@ -150,6 +167,7 @@ function Calculator({
     () => (a && b ? breeder.explain(a, b) : undefined),
     [a, b]
   );
+  const barren = [a, b].find((p) => p?.breeding.never);
 
   const swap = () =>
     patch({
@@ -244,7 +262,9 @@ function Calculator({
         </div>
       </Panel>
 
-      {result && a && b ? (
+      {barren ? (
+        <CannotBreed pal={barren} />
+      ) : result && a && b ? (
         <>
           <ResultPanel a={a} b={b} result={result} />
           <TraitsPanel
@@ -307,6 +327,8 @@ function FindParents({
         <EmptyState title="Choose the Pal you want to breed">
           You’ll get every pair of parents that produces it.
         </EmptyState>
+      ) : child.breeding.never ? (
+        <CannotBreed pal={child} />
       ) : (
         <Panel
           title={`${shown.length} pair${shown.length === 1 ? '' : 's'} make ${child.name}`}

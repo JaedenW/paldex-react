@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import { useSearch } from '../Utils/SearchContext';
 import { searchScored, topResults } from '../Utils/search';
+import { useDialog } from '../Hooks/useDialog';
 import { SearchIcon } from './Icons';
 import { cn } from '../Utils/cn';
 
@@ -13,6 +14,7 @@ export default function SearchPalette() {
 }
 
 function Palette({ onClose }: { onClose: () => void }) {
+  useDialog(onClose);
   const navigate = useNavigate();
   const [query, setQuery] = React.useState('');
   const [index, setIndex] = React.useState(0);
@@ -43,8 +45,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') onClose();
-    else if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown') {
       e.preventDefault();
       setIndex((i) => Math.min(i + 1, results.length - 1));
     } else if (e.key === 'ArrowUp') {

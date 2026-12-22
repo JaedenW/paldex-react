@@ -80,7 +80,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <ul className="mb-3">{item(HOME)}</ul>
         {GROUPS.map((g) => (
           <div key={g.id} className="mb-3">
-            <p className="flex items-center gap-2 px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-white/45 uppercase">
+            <p className="flex items-center gap-2 px-3 pb-1 text-[11px] font-semibold tracking-[0.16em] text-white/60 uppercase">
               <span
                 aria-hidden="true"
                 className="size-1.5 rotate-45 bg-pw-sun"
@@ -95,7 +95,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       <div className="border-t border-white/10 pt-3">
         <ThemeToggle />
       </div>
-      <p className="px-5 pb-3 text-xs text-white/45">
+      <p className="px-5 pb-3 text-xs text-white/60">
         Unofficial fan project. Data from paldb.cc and the Palworld wikis.
       </p>
     </>

@@ -49,6 +49,10 @@ export interface Drop {
   max: number | null;
   /** Only drops from Pals of at least this level */
   minLevel?: number;
+  /** Only drops from ones met at the World Tree */
+  worldTree?: boolean;
+  /** Only drops the first time it's beaten */
+  firstDefeat?: boolean;
 }
 
 export interface Pal {
@@ -77,6 +81,8 @@ export interface Pal {
     egg: string;
     priority: number | null;
     unique: boolean;
+    /** Has no gender, so it can neither breed nor be bred */
+    never?: boolean;
   };
   drops: Drop[];
   alphaDrops: Drop[];

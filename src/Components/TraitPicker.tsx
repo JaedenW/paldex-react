@@ -116,7 +116,7 @@ export default function TraitPicker({
                     type="button"
                     aria-label={`Remove ${o?.name ?? id}`}
                     onClick={() => onChange(selected.filter((x) => x !== id))}
-                    className="flex size-6 items-center justify-center rounded-full hover:bg-black/10"
+                    className="flex size-6 items-center justify-center rounded-full hover:bg-black/10 pointer-coarse:size-8"
                   >
                     ×
                   </button>

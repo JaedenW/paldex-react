@@ -37,7 +37,7 @@ function ShowOnMap({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="self-start text-sm font-semibold whitespace-nowrap text-pw-link hover:underline"
+      className="tap self-start text-sm font-semibold whitespace-nowrap text-pw-link hover:underline"
     >
       Show on map
     </button>
@@ -97,7 +97,8 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
     /\bcaged\b/i.test(prose) && 'Caged in camps',
     info.regions?.some((r) => r.includes('Wildlife Sanctuary')) &&
       'Wildlife Sanctuary',
-    'Breeding',
+    /\bmission\b/i.test(prose) && 'Mission',
+    !pal.breeding.never && 'Breeding',
   ].filter(Boolean) as string[];
 
   return (
@@ -115,9 +116,11 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
         </ul>
         <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {time && <Stat label="Active">{time}</Stat>}
-          <Stat label="Capture rate">
-            {formatNumber(pal.stats.captureRate, 2)}×
-          </Stat>
+          {!pal.breeding.never && (
+            <Stat label="Capture rate">
+              {formatNumber(pal.stats.captureRate, 2)}×
+            </Stat>
+          )}
           {info.spawns ? (
             <Stat label="Spawn points">{formatNumber(info.spawns)}</Stat>
           ) : null}
@@ -133,7 +136,9 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
                 : `${info.levels[0]}–${info.levels[1]}`}
             </Stat>
           )}
-          <Stat label="Parent pairs">{formatNumber(parents.length)}</Stat>
+          {parents.length > 0 && (
+            <Stat label="Parent pairs">{formatNumber(parents.length)}</Stat>
+          )}
         </dl>
         {prose && (
           <div className="mt-4 space-y-2 text-pw-ink">
@@ -156,7 +161,7 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
           actions={
             <Link
               to={mainMapLink(pal, info)}
-              className="text-sm font-semibold text-pw-link hover:underline"
+              className="tap text-sm font-semibold text-pw-link hover:underline"
             >
               Open on the world map
             </Link>
@@ -295,14 +300,16 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
       )}
 
       <Panel
-        title="Breeding and eggs"
+        title={pal.breeding.never ? 'Egg' : 'Breeding and eggs'}
         actions={
-          <Link
-            to={`/breeding?mode=find&c=${pal.id}`}
-            className="text-sm font-semibold text-pw-link hover:underline"
-          >
-            All {formatNumber(parents.length)} pairs
-          </Link>
+          pal.breeding.never ? undefined : (
+            <Link
+              to={`/breeding?mode=find&c=${pal.id}`}
+              className="tap text-sm font-semibold text-pw-link hover:underline"
+            >
+              All {formatNumber(parents.length)} pairs
+            </Link>
+          )
         }
       >
         <p>
@@ -319,13 +326,16 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
               , which prefers <b>{info.eggTemperature.toLowerCase()}</b>{' '}
               temperatures
             </>
-          )}{' '}
-          (breeding rank {pal.breeding.rank}). Eggs of this kind also turn up in
-          the wild; the egg’s page says where.
+          )}
+          {pal.breeding.never
+            ? '. It has no gender, so it can’t be bred.'
+            : ` (breeding rank ${pal.breeding.rank}). Eggs of this kind also turn up in the wild; the egg’s page says where.`}
         </p>
-        <div className="mt-4">
-          <ParentPairList pairs={parents} first={4} resetKey={pal.id} />
-        </div>
+        {!pal.breeding.never && (
+          <div className="mt-4">
+            <ParentPairList pairs={parents} first={4} resetKey={pal.id} />
+          </div>
+        )}
       </Panel>
 
       <Panel title="Buying one">

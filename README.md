@@ -102,19 +102,21 @@ points on the wiki yet; their tab shows the wiki's text and any boss locations. 
 ```bash
 npm run scrape:crawl                  # fill the page cache in one go (optional)
 npm run scrape                        # everything below, in order
-node --use-env-proxy scripts/scrape-pals.ts --no-images  # Pal data only, no pictures
+npm run scrape:pals                   # Pals, skills and breeding
 npm run scrape:worldmap               # map markers and pictures
 npm run scrape:gear                   # items, recipes, buildings, tech and icons
 npm run scrape:obtain                 # spawn points and where to find each Pal
 npm run audit                         # look for gaps and check against the wikis
 ```
 
+Any of the scrapers takes `-- --refresh` (download pages afresh, for after a game
+update) and `-- --no-images` (data only), e.g. `npm run scrape -- --refresh`.
+
 Pages from paldb.cc are cached in `.cache/paldb` (a few at a time, backing off if
-the site asks), so only the first run downloads them. Add `--refresh` after a game
-update. The scrapers exit with an error if far fewer rows come back than expected.
-The npm scripts format the JSON they write with Prettier, so a fresh scrape only
-shows what changed, and pass `--use-env-proxy` so Node's `fetch` honours
-`HTTPS_PROXY` where there is one (Node 22.21 or newer).
+the site asks), so only the first run downloads them. The scrapers exit with an error if far fewer rows come back than expected.
+They format the JSON they write with Prettier, so a fresh scrape only shows what
+changed. The npm scripts pass `--use-env-proxy` so Node's `fetch` honours
+`HTTPS_PROXY` where there is one, which needs Node 22.21+ or 24.5+.
 
 The data covers the game version paldb.cc shows, recorded in `src/data/meta.json`
 and shown in the footer. Items the game doesn't use, or the wiki flags as unused,
@@ -132,8 +134,9 @@ take the wiki's coordinates, and the map says so.
 Breeding uses the game's own rules: two of one species give that species, a fixed
 recipe wins, and otherwise the child is the eligible species whose breeding rank is
 closest to ⌊(rank A + rank B + 1) ÷ 2⌋, with ties going to the higher rank number.
-This reproduces all but two of the roughly
-13,700 pairs the wiki lists; those two are older recipes the game data no longer has. Trait odds use the
+This reproduces all but three of the
+15,563 pairs the wiki lists: older recipes the game data no longer has, and one from
+1.1 the wiki hasn't caught up with. Astralym has no gender and can't breed at all. Trait odds use the
 wiki's documented rolls.
 
 ## Development

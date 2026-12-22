@@ -81,7 +81,7 @@ export function TimeSwitch({
           onClick={() => onChange(id)}
           className={cn(
             'h-8 flex-1 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition',
-            value === id ? 'bg-pw-navy text-white' : 'hover:bg-pw-field'
+            value === id ? 'bg-pw-pick text-pw-on-pick' : 'hover:bg-pw-field'
           )}
         >
           {label}

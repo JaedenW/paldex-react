@@ -93,9 +93,12 @@ type Node = Parameters<Page>[0];
 
 export const tidy = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+/** The game writes quotation marks as |bars| */
+export const unmark = (s: string) => s.replace(/\|([^|]+)\|/g, '“$1”');
+
 /** Text a card shows, minus the game's "en Text" stand-in for a missing string */
 export const cardText = (s: string) => {
-  const t = tidy(s);
+  const t = unmark(tidy(s));
   return t === 'en Text' ? '' : t;
 };
 
@@ -125,15 +128,30 @@ export const headings = ($: Page, text: string) =>
     .toArray()
     .filter((h) => tidy($(h).text()) === text);
 
-/** The game version the site shows in its footer, such as "1.0.5" and its date */
+/**
+ * The newest game version the site covers, such as "1.1.0", and its date. The
+ * footer names one, but can stay on the last version for days after the site's
+ * data and patch notes have moved on, so the news cards are read as well.
+ */
 export async function gameVersion() {
-  const home = await text('en/');
-  // the footer's "Version v1.0.5 2026/09/15"; news cards higher up name older versions
-  const m = home?.match(
-    /Version\s*(?:<[^>]*>\s*)*v(\d+\.\d+\.\d+)\s*(?:<[^>]*>\s*)*(\d{4})\/(\d{2})\/(\d{2})/
-  );
-  if (!m) throw new Error('Could not read the game version from paldb.cc');
-  return { version: m[1] ?? '', date: `${m[2]}-${m[3]}-${m[4]}` };
+  const home = (await text('en/')) ?? '';
+  const found = [
+    // "Version v1.0.5 2026/09/15"
+    home.match(
+      /Version\s*(?:<[^>]*>\s*)*v(\d+\.\d+\.\d+)\s*(?:<[^>]*>\s*)*(\d{4})\/(\d{2})\/(\d{2})/
+    ),
+    // "Patch Notes v1.1.0", with the date at the foot of its card
+    ...home.matchAll(
+      /Patch Notes v(\d+\.\d+\.\d+)<(?:(?!Patch Notes)[\s\S])*?(\d{4})\/(\d{2})\/(\d{2})/g
+    ),
+  ]
+    .filter((m) => m !== null)
+    .map((m) => ({ version: m[1] ?? '', date: `${m[2]}-${m[3]}-${m[4]}` }));
+  const newest = found.sort((a, b) =>
+    b.version.localeCompare(a.version, 'en', { numeric: true })
+  )[0];
+  if (!newest) throw new Error('Could not read the game version from paldb.cc');
+  return newest;
 }
 
 // ---- positions

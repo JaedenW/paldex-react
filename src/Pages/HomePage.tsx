@@ -238,6 +238,7 @@ export default function HomePage() {
 
   return (
     <div className="relative h-[calc(100dvh-var(--header-h))] overflow-hidden lg:h-dvh">
+      <h1 className="sr-only">Palworld map</h1>
       <WorldMap
         ref={mapRef}
         map={map}
@@ -259,13 +260,14 @@ export default function HomePage() {
           </div>
           <button
             type="button"
+            aria-label="Layers"
             aria-expanded={panelOpen}
             aria-controls="map-layers"
             onClick={() => setPanelOpen((o) => !o)}
             className={cn(
               'flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-lift ring-1 transition',
               panelOpen
-                ? 'bg-pw-navy text-white ring-pw-navy'
+                ? 'bg-pw-pick text-pw-on-pick ring-pw-pick'
                 : 'bg-pw-paper text-pw-ink ring-pw-line hover:ring-pw-teal'
             )}
           >

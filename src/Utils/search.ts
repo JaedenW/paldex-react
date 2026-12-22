@@ -32,6 +32,15 @@ const numberKey = (s: string) =>
 export const isPalNumber = (number: string, query: string) =>
   /^#?\d/.test(query.trim()) && numberKey(number) === numberKey(query);
 
+/** Whether a Paldeck number starts with what has been typed: "5" finds 5, 5B and 50 to 59 */
+export const startsPalNumber = (number: string, query: string) => {
+  const q = query.trim().replace(/^#/, '').toLowerCase();
+  return (
+    /^\d/.test(q) &&
+    (number.toLowerCase().startsWith(q) || numberKey(number).startsWith(q))
+  );
+};
+
 export interface Scored {
   score: number;
   result: SearchResult;

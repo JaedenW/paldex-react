@@ -96,11 +96,11 @@ for (const pal of pals) {
   const tabs = obtainingTabs(text);
   const entry: Obtain = {};
 
-  // Prose from the habitat tabs, minus the wiki's unfilled placeholder comment
+  // Prose from the habitat and mission tabs, minus the wiki's unfilled placeholder comment
   const prose: string[] = [];
   for (const [heading, body] of tabs) {
     const alpha = heading.startsWith('Alpha');
-    if (!heading.startsWith('Habitat') && !alpha) continue;
+    if (!/^(Habitat|Mission)/.test(heading) && !alpha) continue;
     // a few pages have malformed tabs or unfilled placeholders; skip those lines
     const paras = stripMarkup(
       body.replace(/\{\{Entity Location Map[\s\S]*?\n\}\}/g, '')

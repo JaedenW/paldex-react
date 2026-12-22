@@ -104,7 +104,7 @@ function Inputs({
   const mine = edges.filter((e) => e.to === node.id);
   return (
     <div className="mt-2.5">
-      <p className="mb-1 text-[11px] font-semibold tracking-[0.12em] text-pw-muted uppercase">
+      <p className="mb-1 text-[11px] font-semibold tracking-[0.12em] text-current/75 uppercase">
         Needs
       </p>
       <ul
@@ -116,7 +116,7 @@ function Inputs({
           return (
             <li
               key={e.from}
-              className="flex items-center gap-1 rounded-full bg-pw-cream/80 py-0.5 pr-2 pl-0.5 text-xs font-medium text-pw-ink ring-1 ring-pw-line"
+              className="flex items-center gap-1 rounded-full bg-pw-cream py-0.5 pr-2 pl-0.5 text-xs font-medium text-pw-ink ring-1 ring-pw-line"
             >
               <NodeIcon name={e.from} className="size-5 shrink-0" />
               <span className="font-display text-sm font-bold text-pw-link">
@@ -129,6 +129,7 @@ function Inputs({
                 </span>
               ) : (
                 <span
+                  role="img"
                   aria-label="gathered"
                   title="gathered"
                   className="size-1.5 rounded-full bg-pw-teal"
@@ -448,7 +449,7 @@ export default function CraftFlow({
                             </div>
                             <Name
                               name={node.id}
-                              className="mt-1.5 line-clamp-2 block text-sm leading-tight font-semibold"
+                              className="mt-1.5 line-clamp-2 block text-sm leading-tight font-semibold pointer-coarse:pt-2"
                             />
                             {into && (
                               <p className="mt-0.5 line-clamp-2 text-[11px] leading-tight text-pw-muted">
@@ -464,7 +465,7 @@ export default function CraftFlow({
                           <span className="hidden min-w-0 flex-1 lg:block">
                             <Name
                               name={node.id}
-                              className="block truncate font-semibold"
+                              className="block truncate font-semibold pointer-coarse:py-1"
                             />
                             <span className="text-xs text-pw-muted">
                               gather or buy
@@ -492,7 +493,7 @@ export default function CraftFlow({
                               <Name
                                 name={node.id}
                                 asBuilding={target.kind === 'building'}
-                                className="block font-display text-xl leading-tight font-bold"
+                                className="block font-display text-xl leading-tight font-bold pointer-coarse:py-1"
                               />
                               <span className="text-xs text-white/70">
                                 {step && step.stations.length > 0 ? (
@@ -543,7 +544,7 @@ export default function CraftFlow({
                             <span className="min-w-0 flex-1">
                               <Name
                                 name={node.id}
-                                className="block truncate font-semibold"
+                                className="block truncate font-semibold pointer-coarse:py-1"
                               />
                               <span className="text-xs text-pw-muted">
                                 craft {step?.batches}×

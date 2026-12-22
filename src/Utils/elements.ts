@@ -15,11 +15,11 @@ export const ELEMENTS: Element[] = [
 export const elementColours: Record<Element, string> = {
   Neutral: '#8c8a82',
   Fire: '#e8602c',
-  Water: '#3b82d6',
+  Water: '#2f72c4',
   Grass: '#5fa12a',
   Electric: '#d9a406',
   Ice: '#3fb8cf',
-  Ground: '#a1702a',
+  Ground: '#946424',
   Dark: '#6b4f8a',
   Dragon: '#7c4ddb',
 };

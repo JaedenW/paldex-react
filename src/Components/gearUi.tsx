@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import ItemIcon from './ItemIcon';
 import { buildingByName, itemByName } from '../data/gear';
+import { textOn } from '../Utils/colour';
 import { rarityColours } from '../Utils/rarity';
 import { formatNumber } from '../Utils/text';
 import type { Rarity, Recipe } from '../types';
@@ -17,10 +18,13 @@ export function RarityBadge({
   return (
     <span
       className={cn(
-        'inline-flex h-6 items-center rounded-full px-2.5 text-xs font-semibold text-white',
+        'inline-flex h-6 items-center rounded-full px-2.5 text-xs font-semibold',
         className
       )}
-      style={{ backgroundColor: rarityColours[rarity] }}
+      style={{
+        backgroundColor: rarityColours[rarity],
+        color: textOn(rarityColours[rarity]),
+      }}
     >
       {rarity}
     </span>
@@ -56,7 +60,7 @@ export function ItemLink({
       )}
     </>
   );
-  const classes = cn('inline-flex items-center gap-2', className);
+  const classes = cn('tap inline-flex items-center gap-2', className);
   return item ? (
     <Link to={`/item/${item.id}`} className={cn(classes, 'hover:underline')}>
       {body}

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.21"
+    "node": "^22.21.0 || >=24.5.0"
   },
   "scripts": {
     "start": "vite",
@@ -15,13 +15,13 @@
     "lint": "oxlint src scripts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "scrape": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-pals.ts && node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-worldmap.ts && node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-gear.ts && node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-obtain.ts && npm run format:data",
+    "scrape": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape.ts",
     "scrape:crawl": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/paldb-crawl.ts",
-    "scrape:obtain": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-obtain.ts && npm run format:data",
-    "scrape:worldmap": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-worldmap.ts && npm run format:data",
-    "scrape:gear": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape-gear.ts && npm run format:data",
-    "audit": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/audit.ts",
-    "format:data": "prettier --write --log-level warn \"src/data/*.json\""
+    "scrape:pals": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape.ts pals",
+    "scrape:worldmap": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape.ts worldmap",
+    "scrape:gear": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape.ts gear",
+    "scrape:obtain": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/scrape.ts obtain",
+    "audit": "node --use-env-proxy --disable-warning=UNDICI-EHPA scripts/audit.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

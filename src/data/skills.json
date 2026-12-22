@@ -154,6 +154,17 @@
     "inheritable": false
   },
   {
+    "id": "azure-dracofist",
+    "name": "Azure Dracofist",
+    "description": "Attacks an enemy with a flurry of fists. The fluid blows delivered in succession can even shatter boulders.",
+    "element": "Water",
+    "cooldown": 5,
+    "power": 100,
+    "fruit": false,
+    "boss": true,
+    "inheritable": true
+  },
+  {
     "id": "azure-dracoflare",
     "name": "Azure Dracoflare",
     "description": "Shaolong's exclusive skill. Breathes Dragon-elemental flames in a sweeping motion, scorching the surrounding area.",
@@ -385,6 +396,17 @@
     "inheritable": false
   },
   {
+    "id": "cascade-shower",
+    "name": "Cascade Shower",
+    "description": "Astralym's exclusive skill. Fires multiple light bullets into the sky to rain down on enemies. Fires more light bullets when boosted by Partner Skill.",
+    "element": "",
+    "cooldown": 5,
+    "power": 500,
+    "fruit": false,
+    "boss": true,
+    "inheritable": false
+  },
+  {
     "id": "cat-press",
     "name": "Cat Press",
     "description": "Grintale's exclusive skill. Grins menacingly before leaping into the air and smashing foes with its body.",
@@ -508,7 +530,7 @@
   {
     "id": "creeping-bubbles",
     "name": "Creeping Bubbles",
-    "description": "Panthalus's exclusive skill. Generates a multitude of bubbles around the enemy to surround and attack them.",
+    "description": "Panthalus's exclusive skill. Generates a multitude of bubbles that surround the enemy. The bubbles converge toward the center and then explode.",
     "element": "Water",
     "cooldown": 12,
     "power": 200,
@@ -673,7 +695,7 @@
   {
     "id": "dark-root",
     "name": "Dark Root",
-    "description": "Dualith Nocts exclusive skill. Fires a Dark-elemental energy projectile from its arm. Upon impact, the blast transforms into persistent roots that track and pierce the enemy from below.",
+    "description": "Dualith Noct's exclusive skill. Fires a Dark-elemental energy projectile from its arm. Upon impact, the blast transforms into persistent roots that track and pierce the enemy from below.",
     "element": "Dark",
     "cooldown": 30,
     "power": 700,
@@ -737,6 +759,17 @@
     "inheritable": false
   },
   {
+    "id": "defender-s-spear",
+    "name": "Defender's Spear",
+    "description": "Attacks an enemy with a spear. A unique spear technique Lily honed to protect Pals.",
+    "element": "Grass",
+    "cooldown": 5,
+    "power": 100,
+    "fruit": false,
+    "boss": true,
+    "inheritable": true
+  },
+  {
     "id": "diamond-rain",
     "name": "Diamond Rain",
     "description": "Creates numerous lumps of ice that are consecutively dropped on a foe's head.",
@@ -750,13 +783,13 @@
   {
     "id": "divine-disaster",
     "name": "Divine Disaster",
-    "description": "Charges forward, generating orbs of light that automatically target enemies and unleash a barrage of lasers.",
+    "description": "Shadowbeak's exclusive skill. Charges forward, generating orbs of light that automatically target enemies and unleash a barrage of lasers.",
     "element": "Dark",
     "cooldown": 20,
     "power": 400,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "divine-disaster-ii",
@@ -794,7 +827,7 @@
   {
     "id": "double-fang",
     "name": "Double Fang",
-    "description": "Launches a rapid succession of bites at the enemy.",
+    "description": "Bites rapidly in succession to attack enemies.",
     "element": "Neutral",
     "cooldown": 2,
     "power": 40,
@@ -924,6 +957,17 @@
     "inheritable": false
   },
   {
+    "id": "earthgrazer",
+    "name": "Earthgrazer",
+    "description": "Astralym's exclusive skill. Fires multiple light bullets straight ahead that chase down enemies. Fires more light bullets when boosted by Partner Skill.",
+    "element": "",
+    "cooldown": 5,
+    "power": 400,
+    "fruit": false,
+    "boss": true,
+    "inheritable": false
+  },
+  {
     "id": "electric-ball",
     "name": "Electric Ball",
     "description": "Fires an electric ball that slowly pursues an enemy.",
@@ -959,7 +1003,7 @@
   {
     "id": "fierce-fang",
     "name": "Fierce Fang",
-    "description": "Swiftly leaps at an enemy and bites into them.",
+    "description": "Quickly lunges at the enemy and bites to deal damage.",
     "element": "Neutral",
     "cooldown": 2,
     "power": 50,
@@ -1047,7 +1091,7 @@
   {
     "id": "flame-breath",
     "name": "Flame Breath",
-    "description": "Vanwyrms exclusive skill. Advances while breathing fire from its mouth.",
+    "description": "Vanwyrm's exclusive skill. Advances while breathing fire from its mouth.",
     "element": "Fire",
     "cooldown": 12,
     "power": 200,
@@ -1518,6 +1562,17 @@
     "inheritable": false
   },
   {
+    "id": "hyper-blazar",
+    "name": "Hyper Blazar",
+    "description": "Astralym's exclusive skill. Leans forward and gathers power to then release as a high-output energy blast.",
+    "element": "",
+    "cooldown": 20,
+    "power": 700,
+    "fruit": false,
+    "boss": true,
+    "inheritable": false
+  },
+  {
     "id": "iaigiri",
     "name": "Iaigiri",
     "description": "Bushi's exclusive skill. Taking hold of the sword, it appears in front of an enemy in an instant and unleashes an ultra-fast sword draw attack.",
@@ -1582,6 +1637,17 @@
     "fruit": false,
     "boss": false,
     "inheritable": false
+  },
+  {
+    "id": "ice-shattering-hammer",
+    "name": "Ice-Shattering Hammer",
+    "description": "Attacks an enemy with a large hammer. Mercilessly crushes opponents with a mighty swing.",
+    "element": "Ice",
+    "cooldown": 5,
+    "power": 100,
+    "fruit": false,
+    "boss": true,
+    "inheritable": true
   },
   {
     "id": "iceberg",
@@ -2000,6 +2066,17 @@
     "fruit": false,
     "boss": false,
     "inheritable": false
+  },
+  {
+    "id": "moonflower-dance",
+    "name": "Moonflower Dance",
+    "description": "Attacks an enemy with a sword. The bladework is reminiscent of dance, like cherry blossoms twirling on the breeze.",
+    "element": "Dark",
+    "cooldown": 5,
+    "power": 100,
+    "fruit": false,
+    "boss": true,
+    "inheritable": true
   },
   {
     "id": "moonlight-beam",
@@ -2477,7 +2554,7 @@
   {
     "id": "rocket-arm",
     "name": "Rocket Arm",
-    "description": "Dualiths exclusive skill. Detaches its left arm to sweep enemies, then launches its right arm.",
+    "description": "Dualith's exclusive skill. Detaches its left arm to sweep enemies, then launches its right arm.",
     "element": "Ground",
     "cooldown": 30,
     "power": 600,
@@ -2510,7 +2587,7 @@
   {
     "id": "rolling-scratch",
     "name": "Rolling Scratch",
-    "description": "Sekhmets exclusive skill. Spins forward to quickly close the distance and scratch the enemy.",
+    "description": "Sekhmet's exclusive skill. Spins forward to quickly close the distance and scratch the enemy.",
     "element": "Ground",
     "cooldown": 20,
     "power": 400,
@@ -2532,7 +2609,7 @@
   {
     "id": "root-cannon",
     "name": "Root Cannon",
-    "description": "Dualiths exclusive skill. Fires a Grass-elemental energy projectile from its arm. Upon impact, the blast transforms into persistent roots that track and pierce the enemy from below.",
+    "description": "Dualith's exclusive skill. Fires a Grass-elemental energy projectile from its arm. Upon impact, the blast transforms into persistent roots that track and pierce the enemy from below.",
     "element": "Grass",
     "cooldown": 30,
     "power": 700,
@@ -2873,7 +2950,7 @@
   {
     "id": "somersault-scratch",
     "name": "Somersault Scratch",
-    "description": "Sekhmets exclusive skill. Scratches the enemy while performing a backward somersault to create distance.",
+    "description": "Sekhmet's exclusive skill. Scratches the enemy while performing a backward somersault to create distance.",
     "element": "Ground",
     "cooldown": 16,
     "power": 300,
@@ -2884,7 +2961,7 @@
   {
     "id": "soul-drain",
     "name": "Soul Drain",
-    "description": "Omasculs exclusive skill. Suddenly appears near the enemy, firmly restraining them with its arms, and absorbs the HP of the restrained enemy.",
+    "description": "Omascul's exclusive skill. Suddenly appears near the enemy, firmly restraining them with its arms, and absorbs Health of the restrained enemy.",
     "element": "Dark",
     "cooldown": 20,
     "power": 400,
@@ -3159,13 +3236,13 @@
   {
     "id": "thunder-tempest",
     "name": "Thunder Tempest",
-    "description": "Charges forward while manipulating the atmosphere and enveloping itself in thunderclouds.",
+    "description": "Fenglope Lux's exclusive skill. Charges forward while manipulating the atmosphere and enveloping itself in thunderclouds.",
     "element": "Electric",
     "cooldown": 16,
     "power": 300,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "thunder-uppercut",
@@ -3379,7 +3456,7 @@
   {
     "id": "wholehearted-stance",
     "name": "Wholehearted Stance",
-    "description": "Dogen's exclusive skill. Adopts an aiki stance. While in this stance, nulify any incoming attack, instantly close in on the enemy, and counter with a full-forced palm strike.",
+    "description": "Dogen's exclusive skill. Adopts an aiki stance. While in this stance, nullify any incoming attack, instantly close in on the enemy, and counter with a full-forced palm strike.",
     "element": "Neutral",
     "cooldown": 20,
     "power": 450,

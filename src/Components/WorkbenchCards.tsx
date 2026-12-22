@@ -85,7 +85,7 @@ export default function WorkbenchCards({ plan }: { plan: CraftPlan }) {
                 {main.id ? (
                   <Link
                     to={`/building/${main.id}`}
-                    className="block font-display text-xl leading-tight font-bold hover:underline"
+                    className="block font-display text-xl leading-tight font-bold hover:underline pointer-coarse:py-1"
                   >
                     {main.name}
                   </Link>
@@ -184,14 +184,14 @@ export default function WorkbenchCards({ plan }: { plan: CraftPlan }) {
                 {main.tech && (
                   <Link
                     to={`/technology?q=${encodeURIComponent(main.tech)}`}
-                    className="font-semibold text-pw-link hover:underline"
+                    className="tap font-semibold text-pw-link hover:underline"
                   >
                     Unlock: {main.tech}
                   </Link>
                 )}
                 <Link
                   to={`/crafting?building=${main.id}`}
-                  className="font-semibold text-pw-link hover:underline"
+                  className="tap font-semibold text-pw-link hover:underline"
                 >
                   How to build it
                 </Link>

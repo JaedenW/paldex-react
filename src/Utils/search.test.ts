@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPalNumber, matchScore, search } from './search';
+import { isPalNumber, matchScore, search, startsPalNumber } from './search';
 
 describe('matchScore', () => {
   it('ranks exact over prefix over word start over substring', () => {
@@ -31,6 +31,17 @@ describe('isPalNumber', () => {
 
   it('only matches searches that start with a digit', () => {
     expect(isPalNumber('005B', 'b')).toBe(false);
+  });
+});
+
+describe('startsPalNumber', () => {
+  it('matches the start of a number, with or without its zeros', () => {
+    for (const q of ['5', '5b', '#5', '005', '005B'])
+      expect(startsPalNumber('005B', q), q).toBe(true);
+    expect(startsPalNumber('050', '5')).toBe(true);
+    expect(startsPalNumber('050', '005')).toBe(false);
+    expect(startsPalNumber('005B', 'b')).toBe(false);
+    expect(startsPalNumber('005', '')).toBe(false);
   });
 });
 

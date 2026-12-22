@@ -466,7 +466,7 @@
       "x": 172,
       "y": -418,
       "level": 11,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": "Chillet",
       "pal": "chillet"
     },
@@ -477,7 +477,7 @@
       "x": -1285,
       "y": -1302,
       "level": 62,
-      "region": "-",
+      "region": "Deserted Ash Plateau",
       "name": "Cryolinx Terra",
       "pal": "cryolinx-terra"
     },
@@ -577,7 +577,7 @@
       "x": 164,
       "y": -84,
       "level": 39,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Elizabee",
       "pal": "elizabee"
     },
@@ -612,7 +612,7 @@
       "x": -1306,
       "y": -1320,
       "level": 66,
-      "region": "-",
+      "region": "Deserted Ash Plateau",
       "note": "Position from the wiki"
     },
     {
@@ -655,7 +655,7 @@
       "x": 242,
       "y": -332,
       "level": 15,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": "Foxcicle",
       "pal": "foxcicle",
       "note": "Found in a dungeon"
@@ -846,7 +846,7 @@
       "x": 129,
       "y": -50,
       "level": 35,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Lunaris",
       "pal": "lunaris",
       "note": "Found in a dungeon"
@@ -1275,7 +1275,7 @@
       "x": 285,
       "y": 10,
       "level": 35,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Verdash",
       "pal": "verdash",
       "note": "Found in a dungeon"
@@ -1404,7 +1404,7 @@
       "x": 162,
       "y": -2,
       "level": 28,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Blundering Klutz Fumble"
     },
     {
@@ -1414,7 +1414,7 @@
       "x": 162,
       "y": -2,
       "level": 28,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Blundering Klutz Fumble"
     },
     {
@@ -1805,7 +1805,7 @@
       "y": -1226,
       "level": 57,
       "region": "Hidden Passage to the Oculus Gate",
-      "name": "Serial Borrower  Pinch"
+      "name": "Serial Borrower Pinch"
     },
     {
       "id": "bounty/serial-borrower-pinch/-1173,-1226-2",
@@ -1815,7 +1815,7 @@
       "y": -1226,
       "level": 57,
       "region": "Hidden Passage to the Oculus Gate",
-      "name": "Serial Borrower  Pinch"
+      "name": "Serial Borrower Pinch"
     },
     {
       "id": "bounty/serial-cheater-siren/-266,-394",
@@ -2156,7 +2156,7 @@
       "map": "world",
       "x": -1211,
       "y": -1315,
-      "region": "-",
+      "region": "The Oculus Gate, Tower in Sight",
       "name": "Enemy Camp"
     },
     {
@@ -2237,7 +2237,7 @@
       "map": "world",
       "x": 235,
       "y": -17,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Forest1"
     },
     {
@@ -2546,7 +2546,7 @@
       "x": 146,
       "y": -400,
       "level": null,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": ""
     },
     {
@@ -2756,7 +2756,7 @@
       "x": 150,
       "y": -358,
       "level": null,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": ""
     },
     {
@@ -3366,7 +3366,7 @@
       "x": -1176,
       "y": -1426,
       "level": 56,
-      "region": "-",
+      "region": "The Oculus Gate, Tower in Sight",
       "name": "Feybreak Cavern"
     },
     {
@@ -3756,7 +3756,7 @@
       "x": 119,
       "y": 6,
       "level": 27,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Mountain Stream Grotto"
     },
     {
@@ -3856,7 +3856,7 @@
       "x": 36,
       "y": -3,
       "level": 27,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Mountain Stream Grotto"
     },
     {
@@ -3866,7 +3866,7 @@
       "x": 159,
       "y": -15,
       "level": 27,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Mountain Stream Grotto"
     },
     {
@@ -3876,7 +3876,7 @@
       "x": 208,
       "y": -12,
       "level": 27,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Mountain Stream Grotto"
     },
     {
@@ -4288,7 +4288,7 @@
       "map": "world",
       "x": 215,
       "y": -10,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Black Marketeer"
     },
     {
@@ -4342,7 +4342,7 @@
       "map": "world",
       "x": 143,
       "y": -362,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": "Black Marketeer"
     },
     {
@@ -4668,7 +4668,7 @@
       "pal": "maraith",
       "x": 166,
       "y": -50,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "note": "Appears at night only."
     },
     {
@@ -4720,7 +4720,7 @@
       "pal": "rayhound",
       "x": 246,
       "y": -105,
-      "region": "Verdant Sream"
+      "region": "Verdant Stream"
     },
     {
       "id": "predator/relaxaurus/-24,-348",
@@ -5188,7 +5188,7 @@
       "map": "world",
       "x": 181,
       "y": -390,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": "Fort Ruins"
     },
     {
@@ -5341,7 +5341,7 @@
       "map": "world",
       "x": 241,
       "y": -310,
-      "region": "Fortress Ruins",
+      "region": "Fort Ruins",
       "name": "Islandhopper Coast"
     },
     {
@@ -5666,7 +5666,7 @@
       "x": -722,
       "y": 174,
       "region": "Sakurajima - Southern Sandbar",
-      "name": "Sakurajima: West Coast"
+      "name": "Sakurajima - West Coast"
     },
     {
       "id": "statue/sand-dunes-entrance/282,160",
@@ -5719,7 +5719,7 @@
       "map": "world",
       "x": -1192,
       "y": -1254,
-      "region": "-",
+      "region": "Hidden Passage to the Oculus Gate",
       "name": "Scorched Hill"
     },
     {
@@ -5800,7 +5800,7 @@
       "map": "world",
       "x": 120,
       "y": -61,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Sealed Realm of the Mystic"
     },
     {
@@ -5809,7 +5809,7 @@
       "map": "world",
       "x": 286,
       "y": 18,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Sealed Realm of the Swift"
     },
     {
@@ -5845,7 +5845,7 @@
       "map": "world",
       "x": -1307,
       "y": -1410,
-      "region": "-",
+      "region": "Feybreak Shipwreck",
       "name": "Shady Mushroom Cliffs"
     },
     {
@@ -5890,7 +5890,7 @@
       "map": "world",
       "x": 95,
       "y": -3,
-      "region": "Verdant Sream",
+      "region": "Verdant Stream",
       "name": "Snowy Mountain Crossroads"
     },
     {
@@ -6046,7 +6046,8 @@
       "level": 68,
       "region": "Farcry Marsh",
       "name": "Azure Covenant Tower",
-      "boss": "High Keeper of the Azure Covenant Auri & Shaolong"
+      "boss": "High Keeper of the Azure Covenant Auri & Shaolong",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/brothers-of-the-eternal-pyre-tower/-588,-518",
@@ -6057,7 +6058,8 @@
       "level": 40,
       "region": "Mount Obsidian",
       "name": "Brothers of the Eternal Pyre Tower",
-      "boss": "Brothers of the Eternal Pyre Soul Leader Axel & Orserk"
+      "boss": "Brothers of the Eternal Pyre Soul Leader Axel & Orserk",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/feybreak-tower/-1294,-1669",
@@ -6068,7 +6070,8 @@
       "level": 60,
       "region": "Frozen Coral Hill",
       "name": "Feybreak Tower",
-      "boss": "Jarl of Feybreak  Bjorn & Bastigor"
+      "boss": "Jarl of Feybreak Bjorn & Bastigor",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/free-pal-alliance-tower/36,-311",
@@ -6079,7 +6082,8 @@
       "level": 20,
       "region": "Autumn Rocks",
       "name": "Free Pal Alliance Tower",
-      "boss": "Free Pal Alliance Founder Lily & Lyleen"
+      "boss": "Free Pal Alliance Founder Lily & Lyleen",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/moonflower-tower/-597,206",
@@ -6090,7 +6094,8 @@
       "level": 55,
       "region": "Dancing Sakura Shrine",
       "name": "Moonflower Tower",
-      "boss": "Leader of the Moonflowers Saya & Selyne"
+      "boss": "Leader of the Moonflowers Saya & Selyne",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/pal-genetic-research-unit-tower/-148,447",
@@ -6101,7 +6106,8 @@
       "level": 50,
       "region": "Astral Mountains",
       "name": "PAL Genetic Research Unit Tower",
-      "boss": "PAL Genetic Research Unit Commander Victor & Shadowbeak"
+      "boss": "PAL Genetic Research Unit Commander Victor & Shadowbeak",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/pidf-tower/556,335",
@@ -6112,7 +6118,8 @@
       "level": 30,
       "region": "Desiccated Dunes",
       "name": "PIDF Tower",
-      "boss": "PIDF Commander Marcus & Faleris"
+      "boss": "PIDF Commander Marcus & Faleris",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     },
     {
       "id": "tower/rayne-syndicate-tower/111,-431",
@@ -6123,7 +6130,8 @@
       "level": 10,
       "region": "Desolate Church",
       "name": "Rayne Syndicate Tower",
-      "boss": "Rayne Syndicate Boss Zoe & Grizzbolt"
+      "boss": "Rayne Syndicate Boss Zoe & Grizzbolt",
+      "note": "Win, then finish the side missions that follow to recruit its boss"
     }
   ]
 }

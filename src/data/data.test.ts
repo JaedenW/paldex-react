@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { items, recipes, sources, techs } from './gear';
-import { dataSource, obtain, pals } from './index';
+import { breeder, dataSource, obtain, pals, passiveSkills } from './index';
 import { MARKERS } from './worldmap';
 import unusedJson from './unused.json';
 import worldmap from './worldmap.json';
@@ -35,6 +35,46 @@ describe('scraped data', () => {
     ).toEqual([]);
   });
 
+  it('gives every drop a chance, or says it is a first-defeat reward', () => {
+    const drops = pals.flatMap((p) => [...p.drops, ...p.alphaDrops]);
+    expect(drops.filter((d) => d.chance === null && !d.firstDefeat)).toEqual(
+      []
+    );
+  });
+
+  it('keeps what only an Alpha drops off the ordinary Pal', () => {
+    const cattiva = pals.find((p) => p.id === 'cattiva');
+    const names = (list?: { item: string }[]) => list?.map((d) => d.item) ?? [];
+    expect(names(cattiva?.drops)).toContain('Red Berries');
+    expect(names(cattiva?.drops)).not.toContain('Ancient Civilization Parts');
+    expect(names(cattiva?.alphaDrops)).toContain('Ancient Civilization Parts');
+  });
+
+  it('knows Astralym has no element and can’t be bred, but has an egg', () => {
+    const astralym = pals.find((p) => p.id === 'astralym');
+    expect(astralym?.elements).toEqual([]);
+    expect(astralym?.breeding.never).toBe(true);
+    expect(items.some((i) => i.name === astralym?.breeding.egg)).toBe(true);
+    expect(breeder.parentsOf(astralym!)).toEqual([]);
+    const lamball = pals.find((p) => p.id === 'lamball')!;
+    expect(
+      breeder.parentsOf(lamball).some((r) => [r.a, r.b].includes(astralym!))
+    ).toBe(false);
+  });
+
+  it('has clean text: no quote marks left as bars, no unnamed places', () => {
+    const text = [
+      ...pals.map((p) => `${p.description} ${p.partnerSkill?.description}`),
+      ...items.map((i) => i.description ?? ''),
+    ];
+    expect(text.filter((t) => /\||,[A-Za-z]|[a-z]\.[A-Z]/.test(t))).toEqual([]);
+    expect(MARKERS.filter((m) => m.region === '-')).toEqual([]);
+  });
+
+  it('has at least one unlock for every technology', () => {
+    expect(techs.filter((t) => !t.unlocks?.length)).toEqual([]);
+  });
+
   it('only has Pals with a Paldeck number', () => {
     expect(pals.every((p) => p.number)).toBe(true);
   });
@@ -51,6 +91,16 @@ describe('scraped data', () => {
     expect(unique(items.map((i) => i.id))).toBe(true);
     expect(unique(techs.map((t) => t.id))).toBe(true);
     expect(unique(pals.map((p) => p.id))).toBe(true);
+  });
+});
+
+describe('passives', () => {
+  it('describes effects in words, not the game’s internal names', () => {
+    expect(
+      passiveSkills
+        .map((p) => p.description)
+        .filter((d) => /[a-z][A-Z]|Stomatch|\(To/.test(d))
+    ).toEqual([]);
   });
 });
 

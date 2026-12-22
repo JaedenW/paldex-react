@@ -154,7 +154,7 @@ function RankWorking({
               <PalImage pal={pal} className="size-8" />
               <Link
                 to={`/pal/${pal.id}`}
-                className="flex-1 font-semibold hover:underline"
+                className="flex-1 font-semibold hover:underline pointer-coarse:py-1"
               >
                 {pal.name}
               </Link>
@@ -251,7 +251,7 @@ export function TraitsPanel({
                         className={cn(
                           'flex items-center gap-2 rounded-full px-3 py-1.5 text-left text-sm ring-1 transition',
                           on
-                            ? 'bg-pw-navy text-white ring-pw-navy'
+                            ? 'bg-pw-pick text-pw-on-pick ring-pw-pick'
                             : 'bg-pw-field ring-pw-line hover:bg-pw-cream'
                         )}
                       >
@@ -259,7 +259,9 @@ export function TraitsPanel({
                         <span
                           className={cn(
                             'font-display text-base font-bold',
-                            on ? 'text-pw-sun' : 'text-pw-link'
+                            on
+                              ? 'text-pw-sun dark:text-pw-on-pick'
+                              : 'text-pw-link'
                           )}
                         >
                           {percent(odds.each)}
@@ -389,6 +391,10 @@ export function TraitsPanel({
                 {percent(MUTATION_ODDS.withExtravagantCake, 0)} with an
                 Extravagant Vegetable Cake) of mutating into a rarer Alpha with
                 four passives.
+              </li>
+              <li>
+                The Ancient Hatchery can, rarely, make a Radiant Mutated Egg
+                instead, which may hatch a stronger Pal still.
               </li>
             </ul>
           </section>
