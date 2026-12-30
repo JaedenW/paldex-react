@@ -8,6 +8,7 @@ import path from 'node:path';
 import { json, place } from './paldb.ts';
 import {
   api,
+  notFewer,
   readJson,
   root,
   sleep,
@@ -91,7 +92,10 @@ const obtain: Record<string, Obtain> = {};
 const habitats = new Map<string, string>();
 const problems: string[] = [];
 for (const pal of pals) {
-  const text = texts.get(pal.name) ?? '';
+  const text = (texts.get(pal.name) ?? '').replace(
+    /\{\{PAGENAME\}\}/g,
+    pal.name
+  );
   if (!text) problems.push(`no wiki page: ${pal.name}`);
   const tabs = obtainingTabs(text);
   const entry: Obtain = {};
@@ -106,7 +110,7 @@ for (const pal of pals) {
       body.replace(/\{\{Entity Location Map[\s\S]*?\n\}\}/g, '')
     )
       .split(/\n{2,}/)
-      .map((x) => x.trim())
+      .map((x) => x.replace(/ {2,}/g, ' ').trim())
       .filter((x) => x && !x.startsWith('|-|'))
       .filter((x) => !alpha || !/^There (?:is|are) no\b/.test(x));
     const label = heading.match(/\((.+)\)/)?.[1];
@@ -139,7 +143,9 @@ for (const pal of pals) {
 
   const dungeons = [...(tabs.get('Dungeons') ?? '').matchAll(/^\*\s*(.+)$/gm)]
     .map((m) => {
-      const [name = '', ...note] = stripMarkup(m[1]).split(/:\s*/);
+      const [name = '', ...note] = stripMarkup(m[1])
+        .replace(/ {2,}/g, ' ')
+        .split(/:\s*/);
       return { name, note: note.join(': ') || undefined };
     })
     .filter((d) => d.name !== 'DUNGEONNAME'); // unfilled template on new pages
@@ -195,8 +201,9 @@ for (const pal of pals) {
     treeDay: day.tree,
     treeNight: night.tree,
   };
-  const world = spawn.day.length + spawn.night.length;
-  const tree = spawn.treeDay.length + spawn.treeNight.length;
+  // most places are the same by day and by night
+  const world = unique([...day.world, ...night.world]).length;
+  const tree = unique([...day.tree, ...night.tree]).length;
   if (world) entry.spawns = world;
   if (tree) entry.treeSpawns = tree;
   if (levels.length) entry.levels = [Math.min(...levels), Math.max(...levels)];
@@ -209,8 +216,12 @@ const stat = (has: (e: Obtain) => unknown) =>
 console.log(
   `${stat((e) => e.spawns)} with Palpagos spawns, ${stat((e) => e.treeSpawns)} with World Tree spawns, ${stat((e) => e.bosses)} with bosses, ${stat((e) => e.dungeons)} with dungeons, ${stat((e) => e.raid)} raid bosses, ${stat((e) => e.prose)} with habitat text`
 );
-if (stat((e) => e.spawns) < 100)
-  throw new Error('Far fewer habitats than expected');
+await notFewer(
+  'Pals with spawns',
+  stat((e) => e.spawns),
+  'src/data/obtain.json',
+  (d: Record<string, Obtain>) => Object.values(d).filter((e) => e.spawns).length
+);
 for (const p of problems) console.log('  ', p);
 
 // Only what changed is written, and only stale files removed: recreating the

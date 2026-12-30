@@ -32,7 +32,6 @@ const rules: BreedingRules = {
     mother: true,
     father: true,
   },
-  sameOnly: ['solo'],
   special: [['a', 'far', 'sub']],
   byGender: [
     ['mother', 'father', 'noct'],
@@ -65,9 +64,10 @@ describe('breed', () => {
   });
 
   it('never lands on an ineligible Pal by rank', () => {
-    expect(breed(a, pal('c', 2)).id).not.toBe('legend');
-    expect(breed(a, pal('c', 2)).id).not.toBe('sub'); // subspecies and own-species Pals are left out too
-    expect(breed(a, pal('c', 2)).id).not.toBe('solo');
+    // each of these averages is nearest to a Pal that is left out of the pool
+    expect(breed(pal('c', 2), pal('d', 2)).id).toBe('a'); // not the legend
+    expect(breed(pal('c', 155), pal('d', 155)).id).toBe('mid'); // own species only
+    expect(breed(pal('c', 160), pal('d', 160)).id).toBe('mid'); // a subspecies
   });
 
   it('breaks rank ties with the higher priority', () => {
@@ -75,7 +75,6 @@ describe('breed', () => {
       y = pal('y', 150, 9);
     const { breed: tie } = createBreeder([a, b, x, y], {
       pool: { a: true, b: true, x: true, y: true },
-      sameOnly: [],
       special: [],
       byGender: [],
     });

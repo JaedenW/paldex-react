@@ -16,7 +16,7 @@ export function matchScore(name: string, query: string): number {
   if (!q) return 0;
   if (n === q) return 4;
   if (n.startsWith(q)) return 3;
-  if (n.split(/[\s-]+/).some((w) => w.startsWith(q))) return 2;
+  if (n.split(/[^\p{L}\p{N}']+/u).some((w) => w.startsWith(q))) return 2;
   return n.includes(q) ? 1 : 0;
 }
 

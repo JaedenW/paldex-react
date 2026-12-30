@@ -162,7 +162,7 @@
     "power": 100,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "azure-dracoflare",
@@ -228,7 +228,7 @@
     "power": 300,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "black-quilled-ballet",
@@ -399,7 +399,6 @@
     "id": "cascade-shower",
     "name": "Cascade Shower",
     "description": "Astralym's exclusive skill. Fires multiple light bullets into the sky to rain down on enemies. Fires more light bullets when boosted by Partner Skill.",
-    "element": "",
     "cooldown": 5,
     "power": 500,
     "fruit": false,
@@ -767,7 +766,7 @@
     "power": 100,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "diamond-rain",
@@ -833,7 +832,7 @@
     "power": 40,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "double-fang-dark",
@@ -844,7 +843,7 @@
     "power": 40,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "double-fang-electric",
@@ -855,7 +854,7 @@
     "power": 40,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "double-fang-fire",
@@ -866,7 +865,7 @@
     "power": 40,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "double-fang-ground",
@@ -877,7 +876,7 @@
     "power": 40,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "double-fang-ice",
@@ -888,7 +887,7 @@
     "power": 40,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "dragon-breath",
@@ -960,7 +959,6 @@
     "id": "earthgrazer",
     "name": "Earthgrazer",
     "description": "Astralym's exclusive skill. Fires multiple light bullets straight ahead that chase down enemies. Fires more light bullets when boosted by Partner Skill.",
-    "element": "",
     "cooldown": 5,
     "power": 400,
     "fruit": false,
@@ -1009,7 +1007,7 @@
     "power": 50,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "fierce-fang-dark",
@@ -1020,7 +1018,7 @@
     "power": 50,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "fierce-fang-electric",
@@ -1031,7 +1029,7 @@
     "power": 50,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "fierce-fang-fire",
@@ -1042,7 +1040,7 @@
     "power": 50,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "fierce-fang-ground",
@@ -1053,7 +1051,7 @@
     "power": 50,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "fierce-fang-ice",
@@ -1064,7 +1062,7 @@
     "power": 50,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "fire-ball",
@@ -1565,7 +1563,6 @@
     "id": "hyper-blazar",
     "name": "Hyper Blazar",
     "description": "Astralym's exclusive skill. Leans forward and gathers power to then release as a high-output energy blast.",
-    "element": "",
     "cooldown": 20,
     "power": 700,
     "fruit": false,
@@ -1647,7 +1644,7 @@
     "power": 100,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "iceberg",
@@ -2076,7 +2073,7 @@
     "power": 100,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "moonlight-beam",
@@ -2384,7 +2381,7 @@
     "power": 600,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "predator-mark",
@@ -2395,7 +2392,7 @@
     "power": 400,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "predator-surge",
@@ -2406,7 +2403,7 @@
     "power": 200,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "psycho-gravity",
@@ -2417,7 +2414,7 @@
     "power": 700,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "punch-flurry",
@@ -3110,7 +3107,7 @@
     "power": 400,
     "fruit": false,
     "boss": false,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "stone-blast",
@@ -3407,7 +3404,7 @@
     "power": 50,
     "fruit": false,
     "boss": true,
-    "inheritable": true
+    "inheritable": false
   },
   {
     "id": "volcanic-burst",

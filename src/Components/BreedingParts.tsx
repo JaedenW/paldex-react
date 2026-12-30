@@ -17,6 +17,7 @@ import {
   wantedOdds,
 } from '../Utils/inheritance';
 import type { ActiveSkill, Pal, PassiveSkill } from '../types';
+import { withArticle } from '../Utils/text';
 import { cn } from '../Utils/cn';
 
 /** The hatched Pal, with its egg, gender split and elements */
@@ -89,8 +90,9 @@ export function ResultPanel({
           </p>
           {result.method === 'same' && (
             <p className="mt-3 text-pw-muted">
-              Two {a.name} always have a {a.name}. Every Pal can be bred from
-              two of its own species, and a few can only be bred that way.
+              Two {a.name} always have {withArticle(a.name)}. Every Pal can be
+              bred from two of its own species, and a few can only be bred that
+              way.
             </p>
           )}
           {result.method === 'listed' && (
@@ -282,7 +284,9 @@ export function TraitsPanel({
                     <dl className="grid grid-cols-2 gap-3">
                       <div>
                         <dt className="text-xs font-semibold tracking-[0.12em] text-pw-muted uppercase">
-                          Inherits all {wantedCount} you picked
+                          {wantedCount === 1
+                            ? 'Inherits the one you picked'
+                            : `Inherits all ${wantedCount} you picked`}
                         </dt>
                         <dd className="font-display text-2xl font-bold">
                           {percent(goal.inherits)}

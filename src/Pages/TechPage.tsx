@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router';
 import TechCard, { techCategoryKeys } from '../Components/TechCard';
 import {
   Chip,
@@ -42,7 +43,7 @@ function useActiveLevel(groups: { level: number }[]) {
   const jumped = React.useRef<number>(undefined);
   React.useEffect(() => {
     if (groups.length === 0) return;
-    const READING_LINE = 140; // px from the top of the screen
+    const READING_LINE = 180; // px from the top of the screen, past the headings' scroll margin
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -86,12 +87,15 @@ function useActiveLevel(groups: { level: number }[]) {
 /** Levels drawn at first, and added each time the reader nears the end */
 const LEVELS_PER_PAGE = 6;
 
+const CATEGORY_KEYS = [...new Set(techs.flatMap(techCategoryKeys))];
+
 export default function TechPage() {
   useDocumentTitle('Technology');
   const hash = useHashTarget();
+  const { key } = useLocation();
   const [query, setQuery] = useQueryState('q');
-  const [kind, setKind] = useQueryState('kind');
-  const [unlocks, setUnlocks] = useQueryState('unlocks');
+  const [kind, setKind] = useQueryState('kind', '', ['normal', 'ancient']);
+  const [unlocks, setUnlocks] = useQueryState('unlocks', '', CATEGORY_KEYS);
   const [levelParam, setLevel] = useQueryState('level');
   const patch = useQueryPatch();
 
@@ -174,7 +178,7 @@ export default function TechPage() {
     setJump({ id, block: 'center' });
     // only when the link changes, not as more levels are drawn
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hash]);
+  }, [hash, key]);
 
   const counts = {
     all: techs.length,
@@ -303,6 +307,7 @@ export default function TechPage() {
               value={levelParam}
               placeholder="All"
               onChange={(e) => setLevel(e.target.value)}
+              onBlur={() => levelParam && setLevelClamped(level)}
               className="h-10 w-20 rounded-full border bg-pw-field text-center text-base outline-none focus:border-pw-teal"
             />
             <button
@@ -367,7 +372,7 @@ export default function TechPage() {
                     key={g.level}
                     id={`level-${g.level}`}
                     data-level={g.level}
-                    className="scroll-mt-20"
+                    className="scroll-mt-20 md:scroll-mt-44 lg:scroll-mt-32"
                   >
                     <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <h2 className="flex h-9 items-center gap-2 rounded-full bg-pw-navy px-4 text-xl text-white">

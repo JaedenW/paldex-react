@@ -40,6 +40,7 @@ export function searchMap(query: string): MapResult[] {
     marker,
     score: Math.max(
       matchScore(marker.name, q),
+      matchScore(markerTitle(marker), q), // "Alpha Aegidron"
       matchScore(marker.region ?? '', q) * 0.5,
       matchScore(marker.boss ?? '', q) * 0.7
     ),

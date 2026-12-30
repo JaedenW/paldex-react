@@ -62,7 +62,7 @@ export default function CraftingPage() {
   const patch = useQueryPatch();
   const [qtyParam, setQty] = useQueryState('qty');
   const [expandParam, setExpand] = useQueryState('expand', '1');
-  const [view, setView] = useQueryState('view', 'flow');
+  const [view, setView] = useQueryState('view', 'flow', ['flow', 'list']);
 
   const target = React.useMemo((): CraftTarget | undefined => {
     const building = buildingById.get(buildingParam);
@@ -236,13 +236,13 @@ export default function CraftingPage() {
                 Making
               </p>
               <p className="font-display text-3xl font-bold">
-                {qty} × {target.name}
+                {formatNumber(qty)} × {target.name}
               </p>
               {tech && (
                 <p className="text-sm text-white/70">
                   Unlocked by{' '}
                   <Link
-                    to={`/technology?q=${encodeURIComponent(tech.name)}`}
+                    to={`/technology#${tech.id}`}
                     className="font-semibold text-pw-sun hover:underline"
                   >
                     {tech.name}
@@ -276,18 +276,24 @@ export default function CraftingPage() {
             </Chip>
             <span className="text-sm text-pw-muted">
               {view === 'flow'
-                ? 'Raw materials, through each component, to the finished item. Hover or tap a box to trace it.'
-                : 'Raw materials, then each step in order.'}
+                ? `${expand ? 'Raw materials, through each component, to' : 'The ingredients, then'} the finished item. Hover or tap a box to trace it.`
+                : `${expand ? 'Raw materials' : 'Ingredients'}, then each step in order.`}
             </span>
           </div>
 
           {view === 'flow' ? (
-            <Panel title="From raw materials to the finished item">
+            <Panel
+              title={
+                expand
+                  ? 'From raw materials to the finished item'
+                  : 'From ingredients to the finished item'
+              }
+            >
               <CraftFlow plan={plan} target={target} onChoose={chooseRecipe} />
             </Panel>
           ) : (
             <>
-              <Panel title="Raw materials">
+              <Panel title={expand ? 'Raw materials' : 'Ingredients'}>
                 <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
                   {plan.raw.map((r) => (
                     <li

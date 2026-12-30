@@ -118,7 +118,9 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
           {time && <Stat label="Active">{time}</Stat>}
           {!pal.breeding.never && (
             <Stat label="Capture rate">
-              {formatNumber(pal.stats.captureRate, 2)}×
+              {pal.stats.captureRate == null
+                ? '–'
+                : `${formatNumber(pal.stats.captureRate, 2)}×`}
             </Stat>
           )}
           {info.spawns ? (
@@ -307,7 +309,9 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
               to={`/breeding?mode=find&c=${pal.id}`}
               className="tap text-sm font-semibold text-pw-link hover:underline"
             >
-              All {formatNumber(parents.length)} pairs
+              {parents.length === 1
+                ? 'Open in the calculator'
+                : `All ${formatNumber(parents.length)} pairs`}
             </Link>
           )
         }
@@ -353,7 +357,8 @@ export default function ObtainTab({ pal }: { pal: Pal }) {
         !info.raid && (
           <p className="text-sm text-pw-muted">
             There are no recorded wild spawns for {pal.name}, so there’s no map.
-            The text above is all that’s known about where to find it.
+            {prose &&
+              'The text above is all that’s known about where to find it.'}
           </p>
         )}
     </>

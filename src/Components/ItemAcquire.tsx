@@ -73,6 +73,17 @@ function Group({
 
 const card = 'flex items-center justify-between gap-3 well px-3 py-2';
 
+/** Tags for kinds of place whose name alone doesn't say enough */
+const FOUND_TAGS: Record<string, string> = {
+  Chest: 'Found in chests',
+  Ranch: 'Produced at a ranch',
+  Reward: 'Given as a reward',
+  People: 'From people',
+  Mission: 'Mission reward',
+  'Enemy camp': 'In enemy camps',
+  Dungeon: 'In dungeons',
+};
+
 /**
  * Every way to get an item in one place: crafting, gathering and the other
  * notes, Pal and enemy drops, merchants, and chests. A row of tags
@@ -93,7 +104,9 @@ export default function ItemAcquire({ item }: { item: Item }) {
     palGroups.length > 0 && `Dropped by Pals (${palGroups.length})`,
     where?.dropped && `Enemy drop (${where.dropped.length})`,
     where?.shops && `Sold by merchants (${where.shops.length})`,
-    where?.found && 'Found in chests',
+    ...new Set(
+      (where?.found ?? []).map((f) => FOUND_TAGS[f.category] ?? f.category)
+    ),
   ].filter(Boolean) as string[];
 
   const nothing = tags.length === 0;
@@ -125,7 +138,7 @@ export default function ItemAcquire({ item }: { item: Item }) {
               <p className="mb-2 text-sm text-pw-muted">
                 Needs the{' '}
                 <Link
-                  to={`/technology?q=${encodeURIComponent(tech.name)}`}
+                  to={`/technology#${tech.id}`}
                   className="font-semibold text-pw-link hover:underline"
                 >
                   {tech.name}
@@ -197,7 +210,7 @@ export default function ItemAcquire({ item }: { item: Item }) {
           <p className="text-sm text-pw-muted">
             It’s unlocked by the{' '}
             <Link
-              to={`/technology?q=${encodeURIComponent(tech.name)}`}
+              to={`/technology#${tech.id}`}
               className="font-semibold text-pw-link hover:underline"
             >
               {tech.name}

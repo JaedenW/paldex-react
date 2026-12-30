@@ -54,6 +54,13 @@ if (typeof window !== 'undefined') {
   apply();
   // while following the device, switch when the device does
   query?.addEventListener('change', () => pref === 'system' && apply());
+  // and when another tab changes the choice (no key means all storage was cleared)
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY && e.key !== null) return;
+    pref = readPref();
+    apply();
+    listeners.forEach((l) => l());
+  });
 }
 
 export function useThemePref(): ThemePref {

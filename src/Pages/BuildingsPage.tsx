@@ -26,7 +26,7 @@ const types = [
 export default function BuildingsPage() {
   useDocumentTitle('Buildings');
   const [query, setQuery] = useQueryState('q');
-  const [type, setType] = useQueryState('type');
+  const [type, setType] = useQueryState('type', '', types);
 
   const list = React.useMemo(() => {
     const q = normalise(query.trim());

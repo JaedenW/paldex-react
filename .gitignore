@@ -15,6 +15,9 @@
 .DS_Store
 # copies a file sync leaves when a script rewrites a folder
 * [0-9].*
+/.wrangler
+.env
+.dev.vars
 .env.local
 .env.development.local
 .env.test.local

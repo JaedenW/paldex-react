@@ -28,10 +28,12 @@ const NotFoundPage = React.lazy(() => import('./Pages/NotFoundPage'));
 function App() {
   const { pathname, hash } = useLocation();
 
-  // each route starts at the top of the page, unless a #link points further down it
+  // each route starts at the top of the page, unless a #link points further down
+  // it. Only a new page counts: a filter can drop the # and should stay put.
   React.useEffect(() => {
     if (!hash) window.scrollTo({ top: 0 });
-  }, [pathname, hash]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   return (
     <>

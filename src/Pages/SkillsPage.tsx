@@ -29,11 +29,13 @@ const SORTS = {
     (a.cooldown ?? 0) - (b.cooldown ?? 0),
 };
 
+const SORT_KEYS = Object.keys(SORTS);
+
 export default function SkillsPage() {
   useDocumentTitle('Active skills');
   const [query, setQuery] = useQueryState('q');
-  const [element, setElement] = useQueryState('el');
-  const [sort, setSort] = useQueryState('sort', 'name');
+  const [element, setElement] = useQueryState('el', '', ELEMENTS);
+  const [sort, setSort] = useQueryState('sort', 'name', SORT_KEYS);
   const [fruit, setFruit] = useQueryState('fruit');
 
   const list = React.useMemo(() => {
@@ -42,7 +44,7 @@ export default function SkillsPage() {
       .filter((s) => !q || normalise(s.name).includes(q))
       .filter((s) => !element || s.element === element)
       .filter((s) => !fruit || s.fruit)
-      .sort(SORTS[sort as keyof typeof SORTS] ?? SORTS.name);
+      .sort(SORTS[sort as keyof typeof SORTS]);
   }, [query, element, sort, fruit]);
   const { limit, hasMore, sentinelRef, showAll } = useInfiniteScroll(
     list.length,
@@ -110,11 +112,13 @@ export default function SkillsPage() {
                   to={`/skill/${s.id}`}
                   className="relative flex h-full card-link flex-col gap-2 overflow-hidden card p-4 pt-5"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1"
-                    style={{ backgroundColor: elementColours[s.element] }}
-                  />
+                  {s.element && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-1"
+                      style={{ backgroundColor: elementColours[s.element] }}
+                    />
+                  )}
                   <span className="flex items-start justify-between gap-2">
                     <span className="font-display text-xl leading-tight font-bold">
                       {s.name}

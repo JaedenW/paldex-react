@@ -3,14 +3,17 @@ import { useSearchParams } from 'react-router';
 
 /**
  * Keeps a string value in the URL (?key=value) so filters survive reloads and
- * can be shared. A value equal to the fallback is left out of the URL.
+ * can be shared. A value equal to the fallback is left out of the URL. With
+ * `allowed`, a value that isn't one of them (say from an old link) is ignored.
  */
 export function useQueryState(
   key: string,
-  fallback = ''
+  fallback = '',
+  allowed?: readonly string[]
 ): [string, (v: string) => void] {
   const [params, setParams] = useSearchParams();
-  const value = params.get(key) ?? fallback;
+  const given = params.get(key) ?? fallback;
+  const value = !allowed || allowed.includes(given) ? given : fallback;
   const set = React.useCallback(
     (v: string) =>
       setParams(

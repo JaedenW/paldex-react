@@ -289,23 +289,6 @@
     "panthalus": false,
     "astralym": false
   },
-  "sameOnly": [
-    "blazamut-ryu",
-    "mimog",
-    "xenovader",
-    "xenogard",
-    "silvance",
-    "dandilord",
-    "bellanoir-libero",
-    "xenolord",
-    "hartalis",
-    "paladius",
-    "necromus",
-    "frostallion",
-    "neptilius",
-    "jetragon",
-    "panthalus"
-  ],
   "special": [
     ["fuack", "flambelle", "fuack-ignis"],
     ["celaray", "univolt", "celaray-lux"],

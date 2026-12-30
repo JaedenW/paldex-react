@@ -1,4 +1,9 @@
 import React from 'react';
+import { useLocation } from 'react-router';
+
+// How much of a list each place in the history had shown, so that going Back
+// finds the page as long as it was and the browser can restore the scroll
+const shownAt = new Map<string, { resetKey: string; limit: number }>();
 
 /**
  * Reveals a long list a page at a time as the reader scrolls. Put
@@ -11,10 +16,21 @@ export function useInfiniteScroll(
   pageSize: number,
   resetKey = ''
 ) {
-  const [limit, setLimit] = React.useState(pageSize);
+  const { key } = useLocation();
+  const [limit, setLimit] = React.useState(() => {
+    const before = shownAt.get(key);
+    return before?.resetKey === resetKey ? before.limit : pageSize;
+  });
   const [node, setNode] = React.useState<HTMLElement | null>(null);
 
-  React.useEffect(() => setLimit(pageSize), [resetKey, pageSize]);
+  const [prevKey, setPrevKey] = React.useState(resetKey);
+  if (prevKey !== resetKey) {
+    setPrevKey(resetKey);
+    setLimit(pageSize);
+  }
+  React.useEffect(() => {
+    shownAt.set(key, { resetKey, limit });
+  }, [key, resetKey, limit]);
 
   const hasMore = limit < total;
   React.useEffect(() => {

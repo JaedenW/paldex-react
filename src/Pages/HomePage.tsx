@@ -51,7 +51,7 @@ const pointsOn = (s: Spawns, map: MapId) => {
  * exactly what you are looking at.
  */
 export default function HomePage() {
-  useDocumentTitle();
+  useDocumentTitle('World map');
   const [params] = useSearchParams();
   const patch = useQueryPatch();
   const mapRef = React.useRef<WorldMapHandle>(null);
@@ -63,8 +63,7 @@ export default function HomePage() {
   const palParam = params.get('pal') ?? '';
   const palIds = React.useMemo(
     () =>
-      palParam
-        .split(',')
+      [...new Set(palParam.split(','))]
         .filter((id) => palById.has(id))
         .slice(0, MAX_SPAWN_PALS),
     [palParam]
@@ -104,6 +103,7 @@ export default function HomePage() {
       : [];
   });
   const loading = palIds.some((id) => !(id in spawnData));
+  const failed = palIds.filter((id) => spawnData[id] === null);
 
   const markers = React.useMemo(() => {
     const list = ALL.filter((m) => m.map === mapId && layers.has(m.layer));
@@ -111,9 +111,12 @@ export default function HomePage() {
     return selected && !list.includes(selected) ? [...list, selected] : list;
   }, [mapId, layers, selected]);
 
+  const noticeTimer = React.useRef<number | undefined>(undefined);
+  React.useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
   const say = (text: string) => {
     setNotice(text);
-    window.setTimeout(() => setNotice((n) => (n === text ? '' : n)), 4500);
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(''), 4500);
   };
 
   // fly to a place chosen in search or a shared link, once the right map is showing
@@ -140,6 +143,7 @@ export default function HomePage() {
   React.useEffect(() => {
     const id = pendingFit.current;
     const s = id ? spawnData[id] : undefined;
+    if (s === null) pendingFit.current = undefined; // it couldn't be loaded
     if (id && s) {
       pendingFit.current = undefined;
       mapRef.current?.fit(pointsOn(s, mapId));
@@ -204,8 +208,10 @@ export default function HomePage() {
     }
   };
 
-  const removePal = (id: string) =>
+  const removePal = (id: string) => {
+    if (pendingFit.current === id) pendingFit.current = undefined;
     patch({ pal: palIds.filter((p) => p !== id).join(',') || undefined });
+  };
 
   function pickPlace(marker: MapMarker) {
     // already selected, so nothing will change for the effect to notice
@@ -249,7 +255,10 @@ export default function HomePage() {
         initialView={initialView}
         insets={insets}
         onSelect={onSelect}
-        onViewChange={(v) => patch({ at: formatAt(v) })}
+        onViewChange={(v) => {
+          // a link may have been followed since the map moved
+          if (window.location.pathname === '/') patch({ at: formatAt(v) });
+        }}
       />
 
       {/* search, map switch and layers */}
@@ -339,12 +348,15 @@ export default function HomePage() {
                 Loading spawn points…
               </p>
             )}
-            {!loading &&
-              spawnSets.every((x) => !x.day.length && !x.night.length) && (
-                <p className="mt-1.5 text-xs text-pw-muted">
-                  No spawn points on this map; try the other one.
-                </p>
-              )}
+            {failed.length > 0 && (
+              <p className="mt-1.5 text-xs text-red-700 dark:text-red-300">
+                Couldn’t load the spawn points of{' '}
+                {failed.map((id) => palById.get(id)?.name).join(', ')}.
+              </p>
+            )}
+            {!loading && spawnSets.length > 0 && (
+              <NoSpawns sets={spawnSets} time={tod} />
+            )}
           </section>
         )}
 
@@ -429,11 +441,12 @@ export default function HomePage() {
       {selected && (
         <div className="pointer-events-none absolute inset-x-2 bottom-8 z-20 lg:inset-x-auto lg:right-3 lg:w-96">
           <MarkerCard
+            key={selected.id}
             marker={selected}
             canShowSpawns={
               !!selectedPal &&
-              (obtain[selectedPal.id]?.spawns ??
-                obtain[selectedPal.id]?.treeSpawns ??
+              ((obtain[selectedPal.id]?.spawns ||
+                obtain[selectedPal.id]?.treeSpawns) ??
                 0) > 0 &&
               !palIds.includes(selectedPal.id)
             }
@@ -455,5 +468,20 @@ export default function HomePage() {
         · {selected ? markerTitle(selected) : 'unofficial fan project'}
       </p>
     </div>
+  );
+}
+
+/** Says why the map shows no spawn points for the Pals chosen, if it doesn't */
+function NoSpawns({ sets, time }: { sets: SpawnSet[]; time: TimeOfDay }) {
+  const day = sets.some((x) => x.day.length);
+  const night = sets.some((x) => x.night.length);
+  if (time === 'both' ? day || night : time === 'day' ? day : night)
+    return null;
+  return (
+    <p className="mt-1.5 text-xs text-pw-muted">
+      {day || night
+        ? `No spawn points on this map by ${time}.`
+        : 'No spawn points on this map; try the other one.'}
+    </p>
   );
 }

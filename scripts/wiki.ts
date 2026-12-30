@@ -13,6 +13,19 @@ export const root = path.resolve(
 export const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/** A request that is tried again when the connection drops or the server is busy */
+export async function tryFetch(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (attempt >= 4 || (res.status !== 429 && res.status < 500)) return res;
+    } catch (e) {
+      if (attempt >= 4) throw e;
+    }
+    await sleep(1000 * attempt);
+  }
+}
+
 /** One Cargo row: every field comes back as a string, empty when unset */
 export type Row = Record<string, string>;
 
@@ -37,7 +50,7 @@ export async function api<T = QueryResponse>(
 ): Promise<T> {
   const url = `${API}?${new URLSearchParams({ format: 'json', ...params })}`;
   for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
+    const res = await tryFetch(url);
     if (res.ok) {
       const json = (await res.json()) as T & { error?: unknown };
       if (!json.error) return json;
@@ -99,7 +112,8 @@ export const decodeEntities = (s = ''): string =>
 /** Wikitext to plain text: links, icons and bold resolved, templates, comments and tags dropped */
 export function stripMarkup(s = ''): string {
   return s
-    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, '') // some are never closed
+    .replace(/<(?=[A-Z])/g, '') // a stray one before a sentence
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(
       /\{\{\s*(?:i|icon)\s*\|([^}]*)\}\}/gi,
@@ -145,6 +159,26 @@ export async function readJson<T>(relativePath: string): Promise<T> {
   return JSON.parse(await readFile(path.join(root, relativePath), 'utf8')) as T;
 }
 
+/**
+ * Stops a scraper that found far less than the file it is about to replace
+ * holds, which means the site has changed rather than the game.
+ */
+export async function notFewer(
+  what: string,
+  count: number,
+  file: string,
+  countOf: (data: never) => number = (data: unknown[]) => data.length
+) {
+  const before = await readJson(file).then(
+    (data) => countOf(data as never),
+    () => 0 // nothing to compare with yet
+  );
+  if (count < before * 0.85)
+    throw new Error(
+      `Only ${count} ${what}, but ${file} has ${before}; the site may have changed. Delete the file if this is right.`
+    );
+}
+
 const WIKIS = [
   'https://palworld.wiki.gg/api.php',
   'https://palworld.fandom.com/api.php',
@@ -166,9 +200,7 @@ export async function imageUrls(files: string[]) {
           .map((f) => `File:${f}`)
           .join('|'),
       });
-      const res = await fetch(`${base}?${params}`, {
-        headers: { 'User-Agent': UA },
-      });
+      const res = await tryFetch(`${base}?${params}`);
       if (!res.ok) continue;
       const json = (await res.json()) as QueryResponse;
       for (const page of Object.values(json.query.pages)) {
@@ -196,9 +228,7 @@ export async function fandomArtNames(names: string[]) {
       rvslots: 'main',
       titles: names.slice(i, i + 40).join('|'),
     });
-    const res = await fetch(`${WIKIS[1]}?${params}`, {
-      headers: { 'User-Agent': UA },
-    });
+    const res = await tryFetch(`${WIKIS[1]}?${params}`);
     if (!res.ok) continue;
     const json = (await res.json()) as {
       query: {

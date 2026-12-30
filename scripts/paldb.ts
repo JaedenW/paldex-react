@@ -3,7 +3,7 @@
 // and back off if the site asks, and everything is cached in .cache/paldb, so only
 // the first run of a scraper costs the site anything. Pass --refresh to fetch
 // afresh after a game update.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
@@ -62,19 +62,60 @@ const cachePath = (key: string) => {
 // with --refresh, each page is still fetched only once per run
 const fetchedThisRun = new Set<string>();
 
-/** A file from the site as text, or undefined if it isn't there */
-export async function text(url: string): Promise<string | undefined> {
+/** Whether a response is all there: a page to its end, or data that parses */
+function complete(url: string, body: string) {
+  if (url.endsWith('.json')) {
+    try {
+      JSON.parse(body);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return /^\s*<!doctype html/i.test(body)
+    ? /<\/html>\s*$/i.test(body)
+    : body.trim() !== '';
+}
+
+/**
+ * A file from the site as text, or undefined if it isn't there. `fresh` asks the
+ * site even without --refresh.
+ */
+export async function text(
+  url: string,
+  fresh = refresh
+): Promise<string | undefined> {
   const file = cachePath(url);
-  if (!refresh || fetchedThisRun.has(url)) {
+  if (!fresh || fetchedThisRun.has(url)) {
     const cached = await readFile(file, 'utf8').catch(() => undefined);
     if (cached !== undefined) return cached === MISSING ? undefined : cached;
   }
+  let body = MISSING;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const res = await politeFetch(`${BASE}/${url}`);
+    if (res.status !== 404) {
+      body = await res.text();
+      if (complete(url, body)) break;
+      if (attempt === 2) throw new Error(`Only part of ${url} came back`);
+    } else {
+      // believed at once, unless we have had the page before
+      const before = await readFile(file, 'utf8').catch(() => MISSING);
+      if (before === MISSING) break;
+      if (attempt === 2) console.log(`  gone from paldb.cc: ${url}`);
+    }
+    await sleep(2000);
+    body = MISSING;
+  }
   fetchedThisRun.add(url);
-  const res = await politeFetch(`${BASE}/${url}`);
-  const body = res.status === 404 ? MISSING : await res.text();
   await mkdir(cacheDir, { recursive: true });
   await writeFile(file, body);
-  return res.status === 404 ? undefined : body;
+  return body === MISSING ? undefined : body;
+}
+
+/** The day our copy of a page was fetched, as 2026-12-30 */
+export async function fetchedOn(name: string) {
+  const { mtime } = await stat(cachePath(`en/${name}`));
+  return mtime.toISOString().slice(0, 10);
 }
 
 /** An English page, ready to query; undefined if it doesn't exist */
@@ -133,8 +174,8 @@ export const headings = ($: Page, text: string) =>
  * footer names one, but can stay on the last version for days after the site's
  * data and patch notes have moved on, so the news cards are read as well.
  */
-export async function gameVersion() {
-  const home = (await text('en/')) ?? '';
+export async function gameVersion(fresh = refresh) {
+  const home = (await text('en/', fresh)) ?? '';
   const found = [
     // "Version v1.0.5 2026/09/15"
     home.match(

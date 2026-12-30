@@ -1,9 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { items, recipes, sources, techs } from './gear';
-import { breeder, dataSource, obtain, pals, passiveSkills } from './index';
+import {
+  buildings,
+  itemByName,
+  items,
+  recipes,
+  recipesFor,
+  sources,
+  techs,
+} from './gear';
+import {
+  activeSkills,
+  breeder,
+  dataSource,
+  obtain,
+  pals,
+  passiveSkills,
+} from './index';
 import { MARKERS } from './worldmap';
 import unusedJson from './unused.json';
 import worldmap from './worldmap.json';
+import { planCrafting } from '../Utils/crafting';
 import type { MapMarker } from '../Utils/worldmap';
 
 // These guard the scraped data: what the wiki marks as unused, or that has no
@@ -21,7 +37,9 @@ describe('scraped data', () => {
     expect(
       recipes.filter(
         (r) =>
-          unused.has(r.product) || r.ingredients.some((i) => unused.has(i.name))
+          unused.has(r.product) ||
+          unused.has(r.schematic ?? '') ||
+          r.ingredients.some((i) => unused.has(i.name))
       )
     ).toEqual([]);
     expect(
@@ -86,15 +104,62 @@ describe('scraped data', () => {
     }
   });
 
-  it('has unique ids for items, techs and Pals', () => {
+  it('has only ingredients, and schematics for upgrades, that are items', () => {
+    const missing = recipes.filter(
+      (r) =>
+        r.ingredients.some((i) => !itemByName.has(i.name)) ||
+        (r.quality && r.schematic && !itemByName.has(r.schematic)) ||
+        r.schematic?.includes('_')
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it('has no recipe loops, which a crafting plan could not finish', () => {
+    const loops: string[] = [];
+    for (const target of [...items, ...buildings]) {
+      const kind = 'type' in target && buildings.includes(target as never);
+      const plan = planCrafting(target.name, 1, {
+        recipesOf: (n) =>
+          recipesFor(n, kind && n === target.name ? 'building' : 'item'),
+      });
+      const made = new Set(plan.steps.map((s) => s.product));
+      if (plan.raw.some((r) => made.has(r.name))) loops.push(target.name);
+    }
+    expect(loops).toEqual([]);
+  });
+
+  it('names places in words, not the game’s internal names', () => {
+    const places = Object.values(sources).flatMap((s) =>
+      (s.found ?? []).map((f) => f.label)
+    );
+    expect(places.length).toBeGreaterThan(5000);
+    expect(places.filter((p) => /_|[a-z][A-Z]|[A-Za-z]\d+$/.test(p))).toEqual(
+      []
+    );
+    expect(MARKERS.filter((m) => !/^[^_]*\w[^_]*$/.test(m.name))).toEqual([]);
+  });
+
+  it('shares no name between an item and a building', () => {
+    expect(buildings.filter((b) => itemByName.has(b.name))).toEqual([]);
+  });
+
+  it('has unique ids and names', () => {
     const unique = (ids: string[]) => new Set(ids).size === ids.length;
-    expect(unique(items.map((i) => i.id))).toBe(true);
+    for (const list of [items, buildings, pals, activeSkills, passiveSkills]) {
+      expect(unique(list.map((x) => x.id))).toBe(true);
+      expect(unique(list.map((x) => x.name))).toBe(true);
+    }
     expect(unique(techs.map((t) => t.id))).toBe(true);
-    expect(unique(pals.map((p) => p.id))).toBe(true);
+    for (const t of techs)
+      expect(unique((t.unlocks ?? []).map((u) => u.name)), t.name).toBe(true);
   });
 });
 
 describe('passives', () => {
+  it('all say what they do', () => {
+    expect(passiveSkills.filter((p) => !p.description)).toEqual([]);
+  });
+
   it('describes effects in words, not the game’s internal names', () => {
     expect(
       passiveSkills
@@ -117,6 +182,13 @@ describe('world map data', () => {
     );
     expect(markers.filter((m) => m.map === 'tree').length).toBeGreaterThan(10);
     expect(new Set(markers.map((m) => m.id)).size).toBe(markers.length);
+  });
+
+  it('lists each bounty target once', () => {
+    const at = markers
+      .filter((m) => m.layer === 'bounty')
+      .map((m) => `${m.name}|${m.x},${m.y}`);
+    expect(new Set(at).size).toBe(at.length);
   });
 
   it('puts every marker on its own map', () => {

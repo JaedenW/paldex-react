@@ -288,7 +288,9 @@ export function nearestMarker<T extends { x: number; y: number }>(
 
 /** "x,y,span" in the address, so a view can be shared */
 export function formatAt(view: View) {
-  return `${Math.round(view.cx)},${Math.round(view.cy)},${Math.round(view.span)}`;
+  // the World Tree is small enough for a whole unit to matter
+  const short = (n: number) => String(Math.round(n * 10) / 10);
+  return [view.cx, view.cy, view.span].map(short).join();
 }
 
 export function parseAt(value: string | null | undefined): View | undefined {
@@ -300,13 +302,13 @@ export function parseAt(value: string | null | undefined): View | undefined {
   return span > 0 ? { cx: Number(m[1]), cy: Number(m[2]), span } : undefined;
 }
 
-/** Layers named in the address (`layers=alpha,tower`); an unknown name is ignored, and none means the defaults */
+/** Layers named in the address (`layers=alpha,tower`); an unknown name is ignored, and no name we know means the defaults */
 export function parseLayers(value: string | null | undefined): Set<LayerId> {
-  if (value === null || value === undefined) return new Set(DEFAULT_LAYERS);
-  const ids = value
+  if (value === '-') return new Set();
+  const ids = (value ?? '')
     .split(',')
     .filter((id): id is LayerId => layerById.has(id as LayerId));
-  return new Set(ids);
+  return new Set(ids.length ? ids : DEFAULT_LAYERS);
 }
 
 export function formatLayers(layers: Set<LayerId>): string | undefined {

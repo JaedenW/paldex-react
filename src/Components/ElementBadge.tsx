@@ -10,12 +10,14 @@ export default function ElementBadge({
   size = 'md',
   className,
 }: {
-  element: Element;
+  /** Nothing is shown for an attack that has none */
+  element?: Element;
   /** Renders a link to the element page; turn off inside another link. */
   linked?: boolean;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
+  if (!element) return null;
   const classes = cn(
     'inline-flex items-center rounded-full font-semibold ring-1 ring-black/10 ring-inset',
     size === 'sm' && 'h-6 px-2.5 text-xs',

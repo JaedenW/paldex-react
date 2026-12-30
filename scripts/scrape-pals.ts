@@ -4,13 +4,13 @@
 // into src/data, with icons and art in public/pals (--no-images skips those).
 // Run with `npm run scrape:pals`. The wiki on wiki.gg adds the one thing paldb has no
 // place for: the category of each partner skill.
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import sharp from 'sharp';
 import {
   cardFacts,
   cardText,
   cdn,
+  fetchedOn,
   gameVersion,
   headings,
   num,
@@ -20,14 +20,15 @@ import {
   unmark,
   type Page,
 } from './paldb.ts';
+import { prune, save, skipImages, wanted } from './images.ts';
 import {
   cargo,
   fandomArtNames,
   imageUrls,
+  notFewer,
   root,
   sleep,
   slug,
-  UA,
 } from './wiki.ts';
 import type {
   ActiveSkill,
@@ -42,7 +43,6 @@ import type {
 
 const dataDir = path.join(root, 'src/data');
 const imgDir = path.join(root, 'public/pals');
-const skipImages = process.argv.includes('--no-images');
 
 const SIZES: Record<string, string> = {
   XS: 'Extra Small',
@@ -110,7 +110,10 @@ function drops($: Page, alpha: boolean): Drop[] {
       .find('tbody tr')
       .each((_, tr) => {
         const cells = $(tr).children('td');
-        const item = tidy(cells.eq(0).find('a').first().text());
+        // a raid boss's egg follows a link to the Pal itself
+        const links = cells.eq(0).find('a');
+        const thing = links.not('[data-pal-id]').first();
+        const item = tidy((thing.length ? thing : links.first()).text());
         if (!item) return;
         const [min, max] = tidy(cells.eq(1).text()).split(/[–-]/);
         const level = num(tidy(cells.eq(2).text()));
@@ -183,7 +186,7 @@ list('.col[data-filters]').each((_, col) => {
   });
 });
 console.log(`${listed.length} Pals listed`);
-if (listed.length < 250) throw new Error('Far fewer Pals than expected');
+await notFewer('Pals', listed.length, 'src/data/pals.json');
 
 // the wiki sorts partner skills into categories
 const wikiPartner = await cargo('PalPartnerSkill', ['palName', 'type']);
@@ -196,10 +199,7 @@ const problems: string[] = [];
 
 for (const entry of listed) {
   const $ = await page(entry.href);
-  if (!$) {
-    problems.push(`no page: ${entry.name}`);
-    continue;
-  }
+  if (!$) throw new Error(`paldb.cc has no page for ${entry.name}`);
   const s = facts($, 'Stats');
   const o = facts($, 'Others');
   // the skill cards further down the page use the same element banner
@@ -370,7 +370,6 @@ for (const entry of listed) {
     alphaDrops: drops(boss$ ?? $, !boss$),
   });
 }
-if (pals.length < 250) throw new Error('Far fewer Pals than expected');
 
 // ---- breeding rules
 const idOf = new Map(pals.map((p) => [p.name, p.id]));
@@ -403,12 +402,10 @@ const pool = Object.fromEntries(
       !(uniqueKids.has(p.id) && /[A-Z]$/.test(p.number)),
   ])
 );
-const sameOnly = pals
-  .filter(
-    (p) => ignoreCombi.get(p.id) && !uniqueKids.has(p.id) && !p.breeding.never
-  )
-  .map((p) => p.id);
-const breeding: BreedingRules = { pool, sameOnly, special, byGender };
+const sameOnly = pals.filter(
+  (p) => ignoreCombi.get(p.id) && !uniqueKids.has(p.id) && !p.breeding.never
+);
+const breeding: BreedingRules = { pool, special, byGender };
 console.log(
   `${Object.values(pool).filter(Boolean).length} Pals in the breeding pool, ${sameOnly.length} same-species only, ${special.length} fixed pairs, ${byGender.length} depending on gender`
 );
@@ -434,17 +431,19 @@ for (const tab of [
       id: slug(name),
       name,
       description,
-      element: tidy(
-        c.find('div[style*="T_prt_palstatus_element"] span').text()
-      ) as Element,
+      element:
+        (tidy(
+          c.find('div[style*="T_prt_palstatus_element"] span').text()
+        ) as Element) || undefined,
       cooldown: num(figures.eq(0).text()),
       power: num(figures.eq(1).text()),
       fruit: c.find('a[href^="Skill_Fruit"]').length > 0,
       boss: tab === 'BossActiveSkills',
-      inheritable: !description.includes('exclusive skill'),
+      inheritable: c.find('[data-bs-title="Will not inherit"]').length === 0,
     });
   });
 }
+await notFewer('skills', skills.size, 'src/data/skills.json');
 const skillList = [...skills.values()].sort((a, b) =>
   a.name.localeCompare(b.name)
 );
@@ -495,17 +494,18 @@ function plainEffect(line: string) {
   const label = element
     ? `${EFFECT_ELEMENTS[element[2]] ?? element[2]} ${element[1] === 'Boost' ? 'damage' : 'resistance'}`
     : (EFFECTS[raw] ?? raw);
-  if (/[a-z][A-Z]/.test(label)) problems.push(`Unknown passive effect: ${raw}`);
+  if (/[a-z][A-Z]/.test(label) && amount !== '0')
+    problems.push(`Unknown passive effect: ${raw}`);
   // a bigger "cooldown decrease" is a shorter cooldown
   const flip = raw === 'ActiveSkillCoolTime Decrease';
   const shown = flip ? (sign === '+' ? '-' : '+') : sign;
   return `${label} ${shown}${amount}${COUNTED.test(raw) ? '' : percent}${rest}`;
 }
 
-/** A passive's effects from the site's tooltip, as a readable line */
-function effects(tip: string) {
-  return tip
-    .split('</div>')
+/** A passive's effects, one to a line of the site's markup, as a readable text */
+function effects(html: string) {
+  return html
+    .split(/<\/div>|<br\s*\/?>/)
     .map((line) =>
       tidy(line.replace(/<[^>]+>/g, ' '))
         .replace(/_/g, ' ')
@@ -515,7 +515,13 @@ function effects(tip: string) {
         .replace(/\(ToBaseCampPal\)/, '(Pals at base)')
         .trim()
     )
-    .filter((line) => line && !/^Weight\b/.test(line) && !/[+-]0%/.test(line))
+    .map((line) =>
+      line
+        .replace(/(\d) ?%/, '$1%')
+        .replace(/\.0%/, '%')
+        .replace(/\.$/, '')
+    )
+    .filter((line) => line && !/^Weight\b/.test(line))
     .map(plainEffect)
     .join('. ');
 }
@@ -531,15 +537,18 @@ passivePage('#PalPassiveSkills [class*="passive_banner_rank"]').each((_, b) => {
   const rank = (label.attr('class') ?? '').match(/passive-rank(-?)(\d+)/);
   const tip = banner.find('img.passive_img_rank').attr('data-bs-title') ?? '';
   if (!name) return;
+  // The tooltip has the figures, but shows an effect without one as "+0%" and
+  // leaves some passives out. The card's own text has all of it.
+  const inTip = effects(tip);
+  const inCard = effects(banner.next().children('div').first().html() ?? '');
   passiveList.push({
     id: slug(name),
     name,
     rank: rank ? Number(rank[2]) * (rank[1] ? -1 : 1) : null,
-    description: effects(tip),
+    description: inTip && !/[+-]0%/.test(inTip) ? inTip : inCard,
   });
 });
-if (passiveList.length < 80)
-  throw new Error('Far fewer passives than expected');
+await notFewer('passives', passiveList.length, 'src/data/passives.json');
 
 for (const p of problems.slice(0, 30)) console.log('  ', p);
 if (problems.length > 30) console.log(`   …and ${problems.length - 30} more`);
@@ -555,7 +564,7 @@ await Promise.all([
   write('breeding.json', breeding),
   write('meta.json', {
     source: palSource,
-    scrapedAt: new Date().toISOString().slice(0, 10),
+    scrapedAt: await fetchedOn('Pals'),
     gameVersion: game.version,
     gameVersionDate: game.date,
   }),
@@ -564,36 +573,21 @@ await Promise.all([
 // ---- pictures: paldb has icons; full art comes from the wikis, wiki.gg first
 if (!skipImages) {
   await mkdir(imgDir, { recursive: true });
-  const exists = (f: string) =>
-    access(f).then(
-      () => true,
-      () => false
-    );
-  const save = async (url: string, file: string, size: number, png = false) => {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
-    if (!res.ok) return false;
-    const img = sharp(Buffer.from(await res.arrayBuffer())).resize(size, size, {
-      fit: 'inside',
-    });
-    await (png ? img.png() : img.webp({ quality: 82 })).toFile(file);
-    return true;
-  };
-
   let icons = 0;
   for (const p of pals) {
     const file = path.join(imgDir, `${p.id}.png`);
-    if (await exists(file)) continue;
+    if (!(await wanted(file))) continue;
     const url = cdn(
       `image/Pal/Texture/PalIcon/Normal/T_${p.code}_icon_normal.webp`
     );
-    if (await save(url, file, 256, true)) icons++;
+    if (await save(url, file, 256)) icons++;
     await sleep(300);
   }
   console.log(`Saved ${icons} new icons`);
 
   const needArt: Pal[] = [];
   for (const p of pals)
-    if (!(await exists(path.join(imgDir, `${p.id}-art.webp`)))) needArt.push(p);
+    if (await wanted(path.join(imgDir, `${p.id}-art.webp`))) needArt.push(p);
   console.log(`Finding art for ${needArt.length} Pals…`);
   const urls = await imageUrls(needArt.map((p) => `${p.name}.png`));
   const unnamed = needArt.filter((p) => !urls.has(`${p.name}.png`));
@@ -608,5 +602,9 @@ if (!skipImages) {
     await sleep(150);
   }
   console.log(`Saved art for ${art} Pals; ${needArt.length - art} have none`);
+  await prune(
+    'pals',
+    new Set(pals.flatMap((p) => [`${p.id}.png`, `${p.id}-art.webp`]))
+  );
 }
 console.log('Done.');

@@ -19,10 +19,11 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
       const el = e.target as HTMLElement | null;
       const typing = el?.matches('input, textarea, select, [contenteditable]');
       if (
-        (e.key === 'k' && (e.metaKey || e.ctrlKey)) ||
+        (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) ||
         (e.key === '/' && !typing)
       ) {
         e.preventDefault();
+        if (e.repeat) return; // held down
         setOpen((o) => !o);
       }
     };

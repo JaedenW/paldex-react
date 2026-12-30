@@ -25,7 +25,8 @@ what two parents will breed. Built with React, TypeScript, Vite and Tailwind CSS
 - An interactive map of the Palpagos Islands and the World Tree: drag to pan,
   scroll or pinch to zoom, tap a marker for its details
 - Layers: fast travel statues, towers (with boss and level), Alpha bosses,
-  predator Pals, bounty targets, oil rigs and wandering merchants
+  predator Pals, bounty targets, dungeons, enemy camps, oil rigs and wandering
+  merchants
 - Search for a Pal to show where it spawns, day and night, for up to four Pals
   at once, or search for any place and fly to it
 - Everything about the view is in the address (map, layers, Pals, selection and
@@ -90,32 +91,42 @@ tabs, breeding pairs and crafting plans all live in the URL, like a wiki.
 Game data is scraped from [paldb.cc](https://paldb.cc), which reads the game's own
 files; images and written notes come from the fan-made Palworld wikis on
 [wiki.gg](https://palworld.wiki.gg) and [Fandom](https://palworld.fandom.com)
-through its Cargo tables (structured data, so no HTML parsing) and committed
-under `src/data`, so the app makes no runtime API calls. Pal icons and art are
+through their APIs. It is all committed under `src/data`, so the app makes no
+runtime API calls. Pal icons and art are
 saved to `public/pals`; item and building icons are shrunk to 96px WebP in
-`public/items` and `public/buildings` (schematics share a placeholder). Spawn points come from the wiki's interactive habitat
-map data (one small file per Pal in `public/habitats`, loaded when you open a
-Pal's "How to get" tab) and the world map image is saved to `public/map`.
-Coordinates are the in-game map's X, Y. About a third of Pals have no spawn
-points on the wiki yet; their tab shows the wiki's text and any boss locations. To refresh everything after a game update:
+`public/items` and `public/buildings` (schematics share a placeholder). Spawn
+points come from paldb.cc too (one small file per Pal in `public/habitats`,
+loaded when you open a Pal's "How to get" tab), and the world map image is saved
+to `public/map`. Coordinates are the in-game map's X, Y. The few Pals with no
+wild spawn points show the wiki's text and any boss locations instead.
+
+To refresh everything after a game update:
 
 ```bash
-npm run scrape:crawl                  # fill the page cache in one go (optional)
-npm run scrape                        # everything below, in order
+npm run scrape -- --refresh           # download every page afresh and rebuild
+npm run audit                         # look for gaps and check against the wikis
+```
+
+Without `--refresh` the scrapers reuse the pages already downloaded, which is
+quick and right after changing a scraper, but brings in nothing new. The parts
+can also be run alone, in this order:
+
+```bash
 npm run scrape:pals                   # Pals, skills and breeding
 npm run scrape:worldmap               # map markers and pictures
 npm run scrape:gear                   # items, recipes, buildings, tech and icons
 npm run scrape:obtain                 # spawn points and where to find each Pal
-npm run audit                         # look for gaps and check against the wikis
 ```
 
-Any of the scrapers takes `-- --refresh` (download pages afresh, for after a game
-update) and `-- --no-images` (data only), e.g. `npm run scrape -- --refresh`.
+Each also takes `-- --refresh`, `-- --refresh-images` (download pictures again,
+even ones already saved) and `-- --no-images` (data only).
 
 Pages from paldb.cc are cached in `.cache/paldb` (a few at a time, backing off if
-the site asks), so only the first run downloads them. The scrapers exit with an error if far fewer rows come back than expected.
-They format the JSON they write with Prettier, so a fresh scrape only shows what
-changed. The npm scripts pass `--use-env-proxy` so Node's `fetch` honours
+the site asks), so only the first run downloads them; the date in the footer is
+when they were downloaded. The scrapers exit with an error if far fewer rows come
+back than last time. They format most of the JSON they write with Prettier, so a
+fresh scrape only shows what changed; the large files in `src/data/gear` stay on
+one line. The npm scripts pass `--use-env-proxy` so Node's `fetch` honours
 `HTTPS_PROXY` where there is one, which needs Node 22.21+ or 24.5+.
 
 The data covers the game version paldb.cc shows, recorded in `src/data/meta.json`
@@ -154,7 +165,8 @@ npm run build      # type-check, then build to build/
 
 ```
 scripts/      the scrapers (scrape-pals.ts, scrape-worldmap.ts, scrape-gear.ts,
-              scrape-obtain.ts), paldb.ts and wiki.ts, which fetch for them, and audit.ts
+              scrape-obtain.ts), paldb.ts and wiki.ts, which fetch for them,
+              images.ts and audit.ts
 src/
   data/       scraped JSON (pals, skills, passives, breeding); gear/ holds items,
               buildings, recipes, tech and sources, loaded only by those pages
@@ -179,7 +191,8 @@ Colours live in `src/index.css` as `pw-*` design tokens.
   respectively. What comes from them stays under those licences. The date of the
   last scrape is in `src/data/meta.json`.
 - **Palworld** and its characters, artwork and names belong to Pocketpair, Inc.
-  The Pal icons and art in `public/pals` are theirs, taken from paldb.cc and the wikis.
+  The pictures in `public/pals`, `public/items` and `public/buildings` are theirs,
+  taken from paldb.cc and the wikis.
 - This is an unofficial fan project, not affiliated with or endorsed by
   Pocketpair, paldb.cc, wiki.gg or Fandom. If you are a rights holder and want something removed,
   open an issue.

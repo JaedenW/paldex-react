@@ -112,7 +112,7 @@ export function Toolbar({
         'z-20 -mx-4 mb-4 border-b bg-pw-cream/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8',
         stickyOnPhones
           ? 'sticky top-(--header-h) lg:top-0'
-          : 'md:sticky md:top-(--header-h) lg:top-0',
+          : 'relative md:sticky md:top-(--header-h) lg:top-0',
         className
       )}
     >

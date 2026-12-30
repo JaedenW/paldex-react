@@ -10,7 +10,7 @@ import NotFoundPage from './NotFoundPage';
 export default function SkillPage() {
   const { id } = useParams();
   const skill = skillById.get(id ?? '');
-  useDocumentTitle(skill?.name);
+  useDocumentTitle(skill?.name ?? 'Not found');
   if (!skill) return <NotFoundPage />;
 
   const learners = pals
@@ -46,7 +46,9 @@ export default function SkillPage() {
           ))}
         </dl>
       </Panel>
-      <Panel title={`Learned by ${learners.length} Pals`}>
+      <Panel
+        title={`Learned by ${learners.length} Pal${learners.length === 1 ? '' : 's'}`}
+      >
         {learners.length === 0 ? (
           <p className="text-pw-muted">
             No Pal learns this by levelling.{' '}
@@ -59,6 +61,7 @@ export default function SkillPage() {
           </p>
         ) : (
           <LongList
+            key={skill.id}
             items={learners}
             itemKey={(l) => l.pal.id}
             text={(l) => l.pal.name}

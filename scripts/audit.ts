@@ -5,7 +5,14 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { gameVersion } from './paldb.ts';
-import { latestVersion, readJson, root, sleep, wikitext } from './wiki.ts';
+import {
+  latestVersion,
+  readJson,
+  root,
+  sleep,
+  tryFetch,
+  wikitext,
+} from './wiki.ts';
 import { createBreeder } from '../src/Utils/breeding.ts';
 import type {
   Building,
@@ -44,7 +51,7 @@ const file = (...parts: string[]) =>
   existsSync(path.join(root, 'public', ...parts));
 
 section('Version');
-const paldb = await gameVersion();
+const paldb = await gameVersion(true);
 const wiki = await latestVersion();
 console.log(`Our data: ${meta.gameVersion}, scraped ${meta.scrapedAt}`);
 console.log(`paldb.cc: ${paldb.version} (${paldb.date})`);
@@ -157,11 +164,11 @@ for (let i = 0; i < pals.length; i += 40) {
       .map((p) => p.name)
       .join('|'),
   });
-  const res = await fetch(`https://palworld.fandom.com/api.php?${params}`, {
-    headers: { 'User-Agent': 'paldex-audit/1.0' },
-  });
+  const res = await tryFetch(`https://palworld.fandom.com/api.php?${params}`);
+  if (!res.ok) throw new Error(`Fandom answered ${res.status}`);
   const json = (await res.json()) as {
     query: {
+      redirects?: { from: string; to: string }[];
       pages: {
         title: string;
         revisions?: { slots: { main: { content: string } } }[];
@@ -170,6 +177,9 @@ for (let i = 0; i < pals.length; i += 40) {
   };
   for (const p of json.query.pages)
     fandom.set(p.title, p.revisions?.[0]?.slots.main.content ?? '');
+  // a renamed Pal's page is filed under its new title
+  for (const r of json.query.redirects ?? [])
+    fandom.set(r.from, fandom.get(r.to) ?? '');
   await sleep(200);
 }
 const field = (t: string, k: string) =>
@@ -200,7 +210,7 @@ for (const p of pals) {
     ours: number | null | undefined
   ) => {
     const theirs = field(t, key);
-    if (theirs && Number(theirs) !== ours)
+    if (theirs && Number(theirs.replace(/,/g, '')) !== ours)
       off.push(`${p.name} ${label}: ours ${ours}, Fandom ${theirs}`);
   };
   same('breeding rank', 'breedpower', p.breeding.rank);

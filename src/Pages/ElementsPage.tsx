@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 import ElementBadge from '../Components/ElementBadge';
 import PalCard from '../Components/PalCard';
 import { Chip, Page, PageHeader, Panel, SectionLabel } from '../Components/ui';
@@ -89,7 +90,14 @@ export default function ElementsPage() {
                           m === 1 && 'text-pw-line'
                         )}
                       >
-                        {m === 1 ? '·' : formatMultiplier(m)}
+                        {m === 1 ? (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="sr-only">1×</span>
+                          </>
+                        ) : (
+                          formatMultiplier(m)
+                        )}
                       </td>
                     );
                   })}
@@ -106,7 +114,14 @@ export default function ElementsPage() {
             <SectionLabel className="mb-1">First element</SectionLabel>
             <div className="flex flex-wrap gap-1.5">
               {ELEMENTS.map((e) => (
-                <Chip key={e} active={a === e} onClick={() => setA(e)}>
+                <Chip
+                  key={e}
+                  active={a === e}
+                  onClick={() => {
+                    setA(e);
+                    if (b === e) setB(''); // it can't be both
+                  }}
+                >
                   {e}
                 </Chip>
               ))}
@@ -156,6 +171,14 @@ export default function ElementsPage() {
             <PalCard key={p.id} pal={p} />
           ))}
         </div>
+        {matching.length > 12 && (
+          <Link
+            to={`/paldex?el=${defenders.join(',')}`}
+            className="mt-3 tap inline-block text-sm font-semibold text-pw-link hover:underline"
+          >
+            See all {matching.length} in the Paldex
+          </Link>
+        )}
       </Panel>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,12 +208,12 @@ export default function ElementsPage() {
                   ', '
                 ) || 'nothing'}
               </p>
-              <a
-                href={`/paldex?el=${e}`}
+              <Link
+                to={`/paldex?el=${e}`}
                 className="mt-2 tap inline-block text-sm font-semibold text-pw-link hover:underline"
               >
                 {count} Pals →
-              </a>
+              </Link>
             </section>
           );
         })}

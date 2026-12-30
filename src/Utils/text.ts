@@ -4,9 +4,13 @@ export function compareNumbers(a: string, b: string) {
   return a.localeCompare(b, 'en', { numeric: true });
 }
 
-/** Lowercases and strips accents so searches match loosely */
+/** Lowercases, and strips accents and curly apostrophes, so searches match loosely */
 export function normalise(s: string) {
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[‘’]/g, "'");
 }
 
 export function formatNumber(n: number | null | undefined, digits = 0) {
@@ -18,6 +22,10 @@ export function formatNumber(n: number | null | undefined, digits = 0) {
 /** A drop's chance as text; a first-defeat reward has no percentage */
 export const dropChance = (d: Drop) =>
   d.firstDefeat ? 'First defeat' : d.chance == null ? '–' : `${d.chance}%`;
+
+/** "a Lamball", "an Azurobe" */
+export const withArticle = (name: string) =>
+  `${/^[AEIOU]/i.test(name) ? 'an' : 'a'} ${name}`;
 
 /** URL id for an item or building name; the scrapers use it too */
 export function slugify(s: string) {

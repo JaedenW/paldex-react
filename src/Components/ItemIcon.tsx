@@ -21,9 +21,9 @@ export default function ItemIcon({
   className?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
-  const [prev, setPrev] = React.useState(id);
-  if (prev !== id) {
-    setPrev(id);
+  const [prev, setPrev] = React.useState(kind + id);
+  if (prev !== kind + id) {
+    setPrev(kind + id);
     setFailed(false);
   }
   const colour = rarityColours[rarity ?? 'Common'];

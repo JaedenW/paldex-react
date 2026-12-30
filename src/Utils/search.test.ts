@@ -15,8 +15,14 @@ describe('matchScore', () => {
     expect(matchScore('Lamball', 'zzz')).toBe(0);
   });
 
-  it('ignores accents and case', () => {
+  it('ignores accents, case and the kind of apostrophe', () => {
     expect(matchScore('Lamball', 'LAM')).toBe(3);
+    expect(matchScore('Pokéball', 'pokeb')).toBe(3);
+    expect(matchScore("Demon's Hand", 'demon’s')).toBe(3);
+  });
+
+  it('counts a word in brackets as the start of a word', () => {
+    expect(matchScore('Schematic (Rare)', 'rare')).toBe(2);
   });
 });
 

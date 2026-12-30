@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router';
 import { CloseIcon, MenuIcon, SearchIcon } from './Icons';
 import { SidebarBody } from './Sidebar';
 import { useDialog } from '../Hooks/useDialog';
+import { useMediaQuery } from '../Hooks/useMediaQuery';
 import { useSearch } from '../Utils/SearchContext';
 
 /** A slide-in copy of the side navigation, for phones and tablets */
@@ -13,11 +14,6 @@ function Drawer({ onClose }: { onClose: () => void }) {
 
   React.useEffect(() => {
     closeRef.current?.focus();
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = overflow;
-    };
   }, []);
 
   return createPortal(
@@ -58,8 +54,11 @@ export default function TopBar() {
   const [open, setOpen] = React.useState(false);
   const close = React.useCallback(() => setOpen(false), []);
 
-  // a link chosen in the drawer closes it, as does any other navigation or search
-  React.useEffect(() => setOpen(false), [pathname, searching]);
+  const isWide = useMediaQuery('(min-width: 64rem)');
+
+  // a link chosen in the drawer closes it, as does any other navigation or
+  // search, or the window becoming wide enough for the side menu
+  React.useEffect(() => setOpen(false), [pathname, searching, isWide]);
 
   return (
     <>

@@ -25,7 +25,7 @@ import type { Building } from '../types';
 export default function BuildingPage() {
   const { id } = useParams();
   const building = buildingById.get(id ?? '');
-  useDocumentTitle(building?.name);
+  useDocumentTitle(building?.name ?? 'Not found');
   if (!building) return <NotFoundPage />;
   return <BuildingDetail key={building.id} building={building} />;
 }
@@ -74,15 +74,9 @@ function BuildingDetail({ building }: { building: Building }) {
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Stat label="HP">{formatNumber(building.hp)}</Stat>
             <Stat label="Capacity">{formatNumber(building.capacity)}</Stat>
-            <Stat label="Supports other buildings">
-              {building.support ? 'Yes' : 'No'}
-            </Stat>
             <Stat label="Unlocked by">
               {tech ? (
-                <Link
-                  to={`/technology?q=${encodeURIComponent(tech.name)}`}
-                  className="hover:underline"
-                >
+                <Link to={`/technology#${tech.id}`} className="hover:underline">
                   {tech.name}{' '}
                   <span className="text-sm font-semibold text-pw-muted">
                     (Lv. {tech.level})

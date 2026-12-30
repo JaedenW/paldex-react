@@ -35,12 +35,14 @@ const HIDDEN_BY_DEFAULT = 'Schematic';
 
 const types = [...new Set(items.map((i) => i.type))].sort();
 
+const SORT_KEYS = Object.keys(SORTS);
+
 export default function ItemsPage() {
   useDocumentTitle('Items');
   const [query, setQuery] = useQueryState('q');
-  const [type, setType] = useQueryState('type');
-  const [rarity, setRarity] = useQueryState('rarity');
-  const [sort, setSort] = useQueryState('sort', 'name');
+  const [type, setType] = useQueryState('type', '', types);
+  const [rarity, setRarity] = useQueryState('rarity', '', RARITIES);
+  const [sort, setSort] = useQueryState('sort', 'name', SORT_KEYS);
 
   const list = React.useMemo(() => {
     const q = normalise(query.trim());
@@ -55,11 +57,11 @@ export default function ItemsPage() {
           normalise(i.name).includes(q) ||
           normalise(i.subtype ?? '').includes(q)
       )
-      .sort(SORTS[sort as keyof typeof SORTS] ?? SORTS.name);
+      .sort(SORTS[sort as keyof typeof SORTS]);
   }, [query, type, rarity, sort]);
 
   const hiddenSchematics =
-    type || query
+    type || query.trim()
       ? 0
       : items.filter(
           (i) =>

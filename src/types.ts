@@ -92,7 +92,8 @@ export interface ActiveSkill {
   id: string;
   name: string;
   description: string;
-  element: Element;
+  /** A few boss attacks have none */
+  element?: Element;
   cooldown: number | null;
   power: number | null;
   fruit: boolean;
@@ -179,7 +180,6 @@ export interface Item {
   food?: {
     nutrition?: number;
     sanity?: number;
-    corruption?: number;
     effect?: string;
   };
   /** One row of stats per quality */
@@ -194,7 +194,6 @@ export interface Building {
   description?: string;
   hp?: number;
   capacity?: number;
-  support?: boolean;
   tech?: string;
 }
 
@@ -256,8 +255,6 @@ export interface ItemSources {
 export interface BreedingRules {
   /** Pals the wiki's rank table marks as eligible (true) or not; newer Pals are missing */
   pool: Record<string, boolean>;
-  /** Pals that only come from two parents of their own species */
-  sameOnly: string[];
   /** Fixed pairings: [parent, parent, child] */
   special: [string, string, string][];
   /** Pairings that depend on the mother: [mother, father, child] */

@@ -72,7 +72,8 @@ export function Select<T extends string>({
           rect.right > PANEL_MAX_WIDTH - 40,
         up:
           window.innerHeight - rect.bottom < 300 &&
-          rect.top > window.innerHeight - rect.bottom,
+          // the top bar covers some of the room above
+          rect.top - 64 > window.innerHeight - rect.bottom,
       });
     }
     setQuery('');
@@ -128,7 +129,7 @@ export function Select<T extends string>({
     } else if (e.key === 'End') {
       e.preventDefault();
       setIndex(shown.length - 1);
-    } else if (e.key === 'Enter') {
+    } else if (e.key === 'Enter' || (e.key === ' ' && !searchable)) {
       e.preventDefault();
       pick(shown[index]);
     } else if (e.key === 'Escape') {
@@ -202,7 +203,7 @@ export function Select<T extends string>({
                   setQuery(e.target.value);
                   setIndex(0);
                 }}
-                className="h-9 w-full rounded-full border bg-pw-field pr-3 pl-9 text-sm outline-none focus:border-pw-teal"
+                className="h-9 w-full rounded-full border bg-pw-field pr-3 pl-9 text-base outline-none focus:border-pw-teal sm:text-sm"
               />
             </div>
           )}
@@ -211,6 +212,9 @@ export function Select<T extends string>({
             id={listId}
             role="listbox"
             aria-label={label}
+            aria-activedescendant={
+              !searchable && shown[index] ? `${id}-${index}` : undefined
+            }
             tabIndex={-1}
             className="max-h-64 overflow-y-auto outline-none"
           >

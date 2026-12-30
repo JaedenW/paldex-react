@@ -54,10 +54,12 @@ export default function PalPicker({
   children?: React.ReactNode;
 }) {
   const pal = palById.get(value);
+  const inputId = React.useId();
   return (
     <div className="rounded-2xl bg-pw-cream/70 p-4">
       <SectionLabel className="mb-2">{label}</SectionLabel>
       <Combobox
+        inputId={inputId}
         label={`${label}: search for a Pal`}
         placeholder="Search by name or number…"
         suggest={suggestPals}
@@ -87,7 +89,11 @@ export default function PalPicker({
           </div>
           <button
             type="button"
-            onClick={() => onChange('')}
+            onClick={() => {
+              onChange('');
+              // the button goes away with the Pal
+              document.getElementById(inputId)?.focus();
+            }}
             aria-label={`Clear ${label}`}
             className="self-start rounded-full px-2 py-1 text-sm font-semibold text-pw-muted hover:bg-pw-cream"
           >

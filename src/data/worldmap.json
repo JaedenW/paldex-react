@@ -44,6 +44,17 @@
       "pal": "aegidron"
     },
     {
+      "id": "alpha/celesdir/-60,778",
+      "layer": "alpha",
+      "map": "tree",
+      "name": "Celesdir",
+      "pal": "celesdir",
+      "x": -60,
+      "y": 778,
+      "level": 79,
+      "region": "Sealed Sanctum"
+    },
+    {
       "id": "alpha/celesdir-noct/-60,778",
       "layer": "alpha",
       "map": "tree",
@@ -449,17 +460,6 @@
       "pal": "celesdir"
     },
     {
-      "id": "alpha/celesdir/-60,778",
-      "layer": "alpha",
-      "map": "world",
-      "name": "Celesdir",
-      "pal": "celesdir",
-      "x": -60,
-      "y": 778,
-      "level": 79,
-      "region": "Isle of the Glacial Core"
-    },
-    {
       "id": "alpha/chillet/172,-418",
       "layer": "alpha",
       "map": "world",
@@ -602,18 +602,6 @@
       "region": "Frozen Coral Hill",
       "name": "Faleris Aqua",
       "pal": "faleris-aqua"
-    },
-    {
-      "id": "alpha/faleris-aqua/-1306,-1320",
-      "layer": "alpha",
-      "map": "world",
-      "name": "Faleris Aqua",
-      "pal": "faleris-aqua",
-      "x": -1306,
-      "y": -1320,
-      "level": 66,
-      "region": "Deserted Ash Plateau",
-      "note": "Position from the wiki"
     },
     {
       "id": "alpha/fenglope/-258,-458",
@@ -1348,27 +1336,7 @@
       "name": "Amateur Hunter Hawk"
     },
     {
-      "id": "bounty/amateur-hunter-hawk/52,-513-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 52,
-      "y": -513,
-      "level": 12,
-      "region": "Small Settlement",
-      "name": "Amateur Hunter Hawk"
-    },
-    {
       "id": "bounty/attention-seeking-monster-dazzle/-845,-1281",
-      "layer": "bounty",
-      "map": "world",
-      "x": -845,
-      "y": -1281,
-      "level": 56,
-      "region": "Emberstone Plateau",
-      "name": "Attention-Seeking Monster Dazzle"
-    },
-    {
-      "id": "bounty/attention-seeking-monster-dazzle/-845,-1281-2",
       "layer": "bounty",
       "map": "world",
       "x": -845,
@@ -1388,27 +1356,7 @@
       "name": "Black Magic Fanatic Shadow"
     },
     {
-      "id": "bounty/black-magic-fanatic-shadow/-432,-453-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -432,
-      "y": -453,
-      "level": 41,
-      "region": "Foot of the Volcano",
-      "name": "Black Magic Fanatic Shadow"
-    },
-    {
       "id": "bounty/blundering-klutz-fumble/162,-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 162,
-      "y": -2,
-      "level": 28,
-      "region": "Verdant Stream",
-      "name": "Blundering Klutz Fumble"
-    },
-    {
-      "id": "bounty/blundering-klutz-fumble/162,-2-2",
       "layer": "bounty",
       "map": "world",
       "x": 162,
@@ -1428,27 +1376,7 @@
       "name": "Bounty Hunter Hunter Turncoat"
     },
     {
-      "id": "bounty/bounty-hunter-hunter-turncoat/-2,-386-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -2,
-      "y": -386,
-      "level": 15,
-      "region": "Desolate Church",
-      "name": "Bounty Hunter Hunter Turncoat"
-    },
-    {
       "id": "bounty/cannibal-gnaw/-740,-1003",
-      "layer": "bounty",
-      "map": "world",
-      "x": -740,
-      "y": -1003,
-      "level": 57,
-      "region": "Scorched Ashland",
-      "name": "Cannibal Gnaw"
-    },
-    {
-      "id": "bounty/cannibal-gnaw/-740,-1003-2",
       "layer": "bounty",
       "map": "world",
       "x": -740,
@@ -1468,27 +1396,7 @@
       "name": "Cattle Rustler Lasso"
     },
     {
-      "id": "bounty/cattle-rustler-lasso/-67,-203-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -67,
-      "y": -203,
-      "level": 21,
-      "region": "Crescent Moon Shore",
-      "name": "Cattle Rustler Lasso"
-    },
-    {
       "id": "bounty/chronic-spoiler-whisper/413,590",
-      "layer": "bounty",
-      "map": "world",
-      "x": 413,
-      "y": 590,
-      "level": 37,
-      "region": "Desiccated Dunes",
-      "name": "Chronic Spoiler Whisper"
-    },
-    {
-      "id": "bounty/chronic-spoiler-whisper/413,590-2",
       "layer": "bounty",
       "map": "world",
       "x": 413,
@@ -1508,27 +1416,7 @@
       "name": "Counterfeiter Mimic"
     },
     {
-      "id": "bounty/counterfeiter-mimic/-1193,-1707-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -1193,
-      "y": -1707,
-      "level": 57,
-      "region": "Frozen Coral Hill",
-      "name": "Counterfeiter Mimic"
-    },
-    {
       "id": "bounty/dango-thief-nimble/-524,105",
-      "layer": "bounty",
-      "map": "world",
-      "x": -524,
-      "y": 105,
-      "level": 52,
-      "region": "Sakurajima - Mushroom Wetlands",
-      "name": "Dango Thief Nimble"
-    },
-    {
-      "id": "bounty/dango-thief-nimble/-524,105-2",
       "layer": "bounty",
       "map": "world",
       "x": -524,
@@ -1548,27 +1436,7 @@
       "name": "Dine-and-Dasher Scoot"
     },
     {
-      "id": "bounty/dine-and-dasher-scoot/-20,-461-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -20,
-      "y": -461,
-      "level": 10,
-      "region": "Golden Hills",
-      "name": "Dine-and-Dasher Scoot"
-    },
-    {
       "id": "bounty/escape-artist-phantom/533,133",
-      "layer": "bounty",
-      "map": "world",
-      "x": 533,
-      "y": 133,
-      "level": 36,
-      "region": "Arena",
-      "name": "Escape Artist Phantom"
-    },
-    {
-      "id": "bounty/escape-artist-phantom/533,133-2",
       "layer": "bounty",
       "map": "world",
       "x": 533,
@@ -1588,27 +1456,7 @@
       "name": "Gloating Narcissist Ego"
     },
     {
-      "id": "bounty/gloating-narcissist-ego/-12,-88-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -12,
-      "y": -88,
-      "level": 23,
-      "region": "Twilight Dunes",
-      "name": "Gloating Narcissist Ego"
-    },
-    {
       "id": "bounty/horse-rustler-billy/-1080,-904",
-      "layer": "bounty",
-      "map": "world",
-      "x": -1080,
-      "y": -904,
-      "level": 57,
-      "region": "Scorched Hill",
-      "name": "Horse Rustler Billy"
-    },
-    {
-      "id": "bounty/horse-rustler-billy/-1080,-904-2",
       "layer": "bounty",
       "map": "world",
       "x": -1080,
@@ -1628,27 +1476,7 @@
       "name": "Hostile Defender Brick"
     },
     {
-      "id": "bounty/hostile-defender-brick/76,96-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 76,
-      "y": 96,
-      "level": 30,
-      "region": "Frostbound Mountains",
-      "name": "Hostile Defender Brick"
-    },
-    {
       "id": "bounty/human-collector-cache/-1387,-1485",
-      "layer": "bounty",
-      "map": "world",
-      "x": -1387,
-      "y": -1485,
-      "level": 58,
-      "region": "Feybreak Shipwreck",
-      "name": "Human Collector Cache"
-    },
-    {
-      "id": "bounty/human-collector-cache/-1387,-1485-2",
       "layer": "bounty",
       "map": "world",
       "x": -1387,
@@ -1668,27 +1496,7 @@
       "name": "Insurance Fraudster Crash"
     },
     {
-      "id": "bounty/insurance-fraudster-crash/-290,-622-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -290,
-      "y": -622,
-      "level": 15,
-      "region": "Sea Breeze Archipelago",
-      "name": "Insurance Fraudster Crash"
-    },
-    {
       "id": "bounty/intimidating-interviewer-grill/-265,-258",
-      "layer": "bounty",
-      "map": "world",
-      "x": -265,
-      "y": -258,
-      "level": 20,
-      "region": "Bamboo Groves",
-      "name": "Intimidating Interviewer Grill"
-    },
-    {
-      "id": "bounty/intimidating-interviewer-grill/-265,-258-2",
       "layer": "bounty",
       "map": "world",
       "x": -265,
@@ -1708,27 +1516,7 @@
       "name": "Kidnapper Whisk"
     },
     {
-      "id": "bounty/kidnapper-whisk/-9,292-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -9,
-      "y": 292,
-      "level": 45,
-      "region": "Foot of the Astral Mountains",
-      "name": "Kidnapper Whisk"
-    },
-    {
       "id": "bounty/pineapple-pizza-enthusiast-aloha/-592,-235",
-      "layer": "bounty",
-      "map": "world",
-      "x": -592,
-      "y": -235,
-      "level": 39,
-      "region": "Ruined Fortress City",
-      "name": "Pineapple Pizza Enthusiast Aloha"
-    },
-    {
-      "id": "bounty/pineapple-pizza-enthusiast-aloha/-592,-235-2",
       "layer": "bounty",
       "map": "world",
       "x": -592,
@@ -1748,27 +1536,7 @@
       "name": "Prolific Smoker Dart"
     },
     {
-      "id": "bounty/prolific-smoker-dart/261,-218-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 261,
-      "y": -218,
-      "level": 23,
-      "region": "Gobfin's Turf",
-      "name": "Prolific Smoker Dart"
-    },
-    {
       "id": "bounty/pyromaniac-flare/-520,-755",
-      "layer": "bounty",
-      "map": "world",
-      "x": -520,
-      "y": -755,
-      "level": 38,
-      "region": "Fisherman's Point",
-      "name": "Pyromaniac Flare"
-    },
-    {
-      "id": "bounty/pyromaniac-flare/-520,-755-2",
       "layer": "bounty",
       "map": "world",
       "x": -520,
@@ -1788,27 +1556,7 @@
       "name": "Scam Artist Jade"
     },
     {
-      "id": "bounty/scam-artist-jade/-323,-117-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -323,
-      "y": -117,
-      "level": 19,
-      "region": "Deep Bamboo Thicket",
-      "name": "Scam Artist Jade"
-    },
-    {
       "id": "bounty/serial-borrower-pinch/-1173,-1226",
-      "layer": "bounty",
-      "map": "world",
-      "x": -1173,
-      "y": -1226,
-      "level": 57,
-      "region": "Hidden Passage to the Oculus Gate",
-      "name": "Serial Borrower Pinch"
-    },
-    {
-      "id": "bounty/serial-borrower-pinch/-1173,-1226-2",
       "layer": "bounty",
       "map": "world",
       "x": -1173,
@@ -1828,27 +1576,7 @@
       "name": "Serial Cheater Siren"
     },
     {
-      "id": "bounty/serial-cheater-siren/-266,-394-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -266,
-      "y": -394,
-      "level": 16,
-      "region": "Bamboo Groves",
-      "name": "Serial Cheater Siren"
-    },
-    {
       "id": "bounty/serial-embezzler-skim/-91,145",
-      "layer": "bounty",
-      "map": "world",
-      "x": -91,
-      "y": 145,
-      "level": 42,
-      "region": "Foot of the Astral Mountains",
-      "name": "Serial Embezzler Skim"
-    },
-    {
-      "id": "bounty/serial-embezzler-skim/-91,145-2",
       "layer": "bounty",
       "map": "world",
       "x": -91,
@@ -1868,27 +1596,7 @@
       "name": "Street Assassin Urchin"
     },
     {
-      "id": "bounty/street-assassin-urchin/-674,230-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -674,
-      "y": 230,
-      "level": 53,
-      "region": "Dancing Sakura Shrine",
-      "name": "Street Assassin Urchin"
-    },
-    {
       "id": "bounty/trigger-happy-gunslinger-clint/-362,318",
-      "layer": "bounty",
-      "map": "world",
-      "x": -362,
-      "y": 318,
-      "level": 49,
-      "region": "No. 1 Wildlife Sanctuary",
-      "name": "Trigger-Happy Gunslinger Clint"
-    },
-    {
-      "id": "bounty/trigger-happy-gunslinger-clint/-362,318-2",
       "layer": "bounty",
       "map": "world",
       "x": -362,
@@ -1908,27 +1616,7 @@
       "name": "Twin Bombers Dyna"
     },
     {
-      "id": "bounty/twin-bombers-dyna/349,-6-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 349,
-      "y": -6,
-      "level": 26,
-      "region": "Scars of War",
-      "name": "Twin Bombers Dyna"
-    },
-    {
       "id": "bounty/twin-bombers-mite/349,-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 349,
-      "y": -2,
-      "level": 26,
-      "region": "Scars of War",
-      "name": "Twin Bombers Mite"
-    },
-    {
-      "id": "bounty/twin-bombers-mite/349,-2-2",
       "layer": "bounty",
       "map": "world",
       "x": 349,
@@ -1948,27 +1636,7 @@
       "name": "Uninvited Guest Ram"
     },
     {
-      "id": "bounty/uninvited-guest-ram/-1237,-1183-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": -1237,
-      "y": -1183,
-      "level": 59,
-      "region": "Deserted Ash Plateau",
-      "name": "Uninvited Guest Ram"
-    },
-    {
       "id": "bounty/well-meaning-quack-quill/-195,481",
-      "layer": "bounty",
-      "map": "world",
-      "x": -195,
-      "y": 481,
-      "level": 43,
-      "region": "Astral Mountains",
-      "name": "Well-Meaning Quack Quill"
-    },
-    {
-      "id": "bounty/well-meaning-quack-quill/-195,481-2",
       "layer": "bounty",
       "map": "world",
       "x": -195,
@@ -1988,95 +1656,13 @@
       "name": "Workplace Tyrant Whip"
     },
     {
-      "id": "bounty/workplace-tyrant-whip/320,370-2",
-      "layer": "bounty",
-      "map": "world",
-      "x": 320,
-      "y": 370,
-      "level": 40,
-      "region": "Duneshelter",
-      "name": "Workplace Tyrant Whip"
-    },
-    {
-      "id": "camp/believer-02-01/111,134",
-      "layer": "camp",
-      "map": "world",
-      "x": 111,
-      "y": 134,
-      "region": "Frostbound Mountains",
-      "name": "Believer_02_01"
-    },
-    {
-      "id": "camp/desert-hunter/726,60",
-      "layer": "camp",
-      "map": "world",
-      "x": 726,
-      "y": 60,
-      "region": "Arena",
-      "name": "Desert_Hunter"
-    },
-    {
-      "id": "camp/desert-hunter/473,431",
-      "layer": "camp",
-      "map": "world",
-      "x": 473,
-      "y": 431,
-      "region": "Desiccated Dunes",
-      "name": "Desert_Hunter"
-    },
-    {
-      "id": "camp/desert-hunter/323,236",
-      "layer": "camp",
-      "map": "world",
-      "x": 323,
-      "y": 236,
-      "region": "Duneshelter",
-      "name": "Desert_Hunter"
-    },
-    {
-      "id": "camp/desert-hunter/479,150",
-      "layer": "camp",
-      "map": "world",
-      "x": 479,
-      "y": 150,
-      "region": "Scars of War",
-      "name": "Desert_Hunter"
-    },
-    {
-      "id": "camp/dlc3-areabarrier/-575,-1504",
-      "layer": "camp",
-      "map": "world",
-      "x": -575,
-      "y": -1504,
-      "region": "Waterlily Gorge",
-      "name": "DLC3_AreaBarrier"
-    },
-    {
-      "id": "camp/dlc3-areabarrier/-436,-1518",
-      "layer": "camp",
-      "map": "world",
-      "x": -436,
-      "y": -1518,
-      "region": "Crystalline Archipelago",
-      "name": "DLC3_AreaBarrier"
-    },
-    {
-      "id": "camp/dlc3-areabarrier/-473,-1351",
-      "layer": "camp",
-      "map": "world",
-      "x": -473,
-      "y": -1351,
-      "region": "Farcry Marsh",
-      "name": "DLC3_AreaBarrier"
-    },
-    {
       "id": "camp/enemy-camp/-608,-1146",
       "layer": "camp",
       "map": "world",
       "x": -608,
       "y": -1146,
       "region": "Withered Seaside",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-993,-1453",
@@ -2085,7 +1671,7 @@
       "x": -993,
       "y": -1453,
       "region": "Loess Plains",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1109,-1643",
@@ -2094,7 +1680,7 @@
       "x": -1109,
       "y": -1643,
       "region": "Frozen Coral Hill",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1369,-1468",
@@ -2103,7 +1689,7 @@
       "x": -1369,
       "y": -1468,
       "region": "Feybreak Shipwreck",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1267,-1444",
@@ -2112,7 +1698,7 @@
       "x": -1267,
       "y": -1444,
       "region": "Frozen Coral Hill",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1241,-812",
@@ -2121,7 +1707,7 @@
       "x": -1241,
       "y": -812,
       "region": "Sandstone Gate Islet",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-947,-1252",
@@ -2130,7 +1716,7 @@
       "x": -947,
       "y": -1252,
       "region": "Crystalized Ancient Tree",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1142,-1004",
@@ -2139,7 +1725,7 @@
       "x": -1142,
       "y": -1004,
       "region": "Scorched Hill",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1335,-1109",
@@ -2148,7 +1734,7 @@
       "x": -1335,
       "y": -1109,
       "region": "Deserted Ash Plateau",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-1211,-1315",
@@ -2157,7 +1743,7 @@
       "x": -1211,
       "y": -1315,
       "region": "The Oculus Gate, Tower in Sight",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
       "id": "camp/enemy-camp/-858,-913",
@@ -2166,698 +1752,430 @@
       "x": -858,
       "y": -913,
       "region": "Scorched Ashland",
-      "name": "Enemy Camp"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/firecult-02-01/-413,-447",
+      "id": "camp/enemy-camp/726,60",
       "layer": "camp",
       "map": "world",
-      "x": -413,
-      "y": -447,
-      "region": "Foot of the Volcano",
-      "name": "FireCult_02_01"
+      "x": 726,
+      "y": 60,
+      "region": "Arena",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/firecult-02-01/-690,-333",
+      "id": "camp/enemy-camp/473,431",
       "layer": "camp",
       "map": "world",
-      "x": -690,
-      "y": -333,
-      "region": "Ruined Fortress City",
-      "name": "FireCult_02_01"
+      "x": 473,
+      "y": 431,
+      "region": "Desiccated Dunes",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/firecult-02-01/-778,-499",
+      "id": "camp/enemy-camp/323,236",
       "layer": "camp",
       "map": "world",
-      "x": -778,
-      "y": -499,
-      "region": "Mount Obsidian",
-      "name": "FireCult_02_01"
+      "x": 323,
+      "y": 236,
+      "region": "Duneshelter",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/forest1/12,-303",
+      "id": "camp/enemy-camp/479,150",
+      "layer": "camp",
+      "map": "world",
+      "x": 479,
+      "y": 150,
+      "region": "Scars of War",
+      "name": "Enemy camp"
+    },
+    {
+      "id": "camp/enemy-camp/12,-303",
       "layer": "camp",
       "map": "world",
       "x": 12,
       "y": -303,
       "region": "Ancient Ritual Site",
-      "name": "Forest1"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/forest1/76,-201",
+      "id": "camp/enemy-camp/76,-201",
       "layer": "camp",
       "map": "world",
       "x": 76,
       "y": -201,
       "region": "Gobfin's Turf",
-      "name": "Forest1"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/forest1/267,-170",
+      "id": "camp/enemy-camp/267,-170",
       "layer": "camp",
       "map": "world",
       "x": 267,
       "y": -170,
       "region": "Gobfin's Turf",
-      "name": "Forest1"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/forest1/80,-103",
+      "id": "camp/enemy-camp/80,-103",
       "layer": "camp",
       "map": "world",
       "x": 80,
       "y": -103,
       "region": "Gobfin's Turf",
-      "name": "Forest1"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/forest1/235,-17",
+      "id": "camp/enemy-camp/235,-17",
       "layer": "camp",
       "map": "world",
       "x": 235,
       "y": -17,
       "region": "Verdant Stream",
-      "name": "Forest1"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass/-133,-659",
-      "layer": "camp",
-      "map": "world",
-      "x": -133,
-      "y": -659,
-      "region": "Sea Breeze Archipelago",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass/316,-301",
-      "layer": "camp",
-      "map": "world",
-      "x": 316,
-      "y": -301,
-      "region": "Marsh Island",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass/-486,-7",
-      "layer": "camp",
-      "map": "world",
-      "x": -486,
-      "y": -7,
-      "region": "Isle of Silence",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass/34,-495",
-      "layer": "camp",
-      "map": "world",
-      "x": 34,
-      "y": -495,
-      "region": "Golden Hills",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass/-52,-489",
-      "layer": "camp",
-      "map": "world",
-      "x": -52,
-      "y": -489,
-      "region": "Sea Breeze Archipelago Church",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass/-27,-420",
-      "layer": "camp",
-      "map": "world",
-      "x": -27,
-      "y": -420,
-      "region": "Golden Hills",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass/119,-408",
-      "layer": "camp",
-      "map": "world",
-      "x": 119,
-      "y": -408,
-      "region": "Desolate Church",
-      "name": "Grass"
-    },
-    {
-      "id": "camp/grass2/-187,-472",
+      "id": "camp/enemy-camp/-187,-472",
       "layer": "camp",
       "map": "world",
       "x": -187,
       "y": -472,
       "region": "Sea Breeze Archipelago Church",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass2/-186,-328",
+      "id": "camp/enemy-camp/-186,-328",
       "layer": "camp",
       "map": "world",
       "x": -186,
       "y": -328,
       "region": "Bamboo Groves",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass2/-271,-299",
+      "id": "camp/enemy-camp/-271,-299",
       "layer": "camp",
       "map": "world",
       "x": -271,
       "y": -299,
       "region": "Bamboo Groves",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass2/-306,-234",
+      "id": "camp/enemy-camp/-306,-234",
       "layer": "camp",
       "map": "world",
       "x": -306,
       "y": -234,
       "region": "Bamboo Groves",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass2/-144,-148",
+      "id": "camp/enemy-camp/-144,-148",
       "layer": "camp",
       "map": "world",
       "x": -144,
       "y": -148,
       "region": "Twilight Dunes",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass2/-225,-177",
+      "id": "camp/enemy-camp/-225,-177",
       "layer": "camp",
       "map": "world",
       "x": -225,
       "y": -177,
       "region": "Deep Bamboo Thicket",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/grass2/-400,-132",
+      "id": "camp/enemy-camp/-400,-132",
       "layer": "camp",
       "map": "world",
       "x": -400,
       "y": -132,
       "region": "Deep Bamboo Thicket",
-      "name": "Grass2"
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-01-01/814,588",
+      "id": "camp/enemy-camp/-133,-659",
       "layer": "camp",
       "map": "world",
-      "x": 814,
-      "y": 588,
-      "region": "Flamepulse Islet",
-      "name": "Hunter_SeaBase_01_01"
+      "x": -133,
+      "y": -659,
+      "region": "Sea Breeze Archipelago",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-01-01/492,792",
+      "id": "camp/enemy-camp/316,-301",
       "layer": "camp",
       "map": "world",
-      "x": 492,
-      "y": 792,
-      "region": "No. 3 Wildlife Sanctuary",
-      "name": "Hunter_SeaBase_01_01"
+      "x": 316,
+      "y": -301,
+      "region": "Marsh Island",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-01-02/-343,807",
+      "id": "camp/enemy-camp/-486,-7",
       "layer": "camp",
       "map": "world",
-      "x": -343,
-      "y": 807,
-      "region": "Astral Mountains",
-      "name": "Hunter_SeaBase_01_02"
+      "x": -486,
+      "y": -7,
+      "region": "Isle of Silence",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-01-04/700,-256",
+      "id": "camp/enemy-camp/34,-495",
       "layer": "camp",
       "map": "world",
-      "x": 700,
-      "y": -256,
-      "region": "Isle of Decayed Treasures",
-      "name": "Hunter_SeaBase_01_04"
+      "x": 34,
+      "y": -495,
+      "region": "Golden Hills",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-01-04/255,-692",
+      "id": "camp/enemy-camp/-52,-489",
       "layer": "camp",
       "map": "world",
-      "x": 255,
-      "y": -692,
-      "region": "Scouring Islet",
-      "name": "Hunter_SeaBase_01_04"
+      "x": -52,
+      "y": -489,
+      "region": "Sea Breeze Archipelago Church",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-02-01/-987,-1668",
+      "id": "camp/enemy-camp/-27,-420",
       "layer": "camp",
       "map": "world",
-      "x": -987,
-      "y": -1668,
-      "region": "Loess Plains",
-      "name": "Hunter_SeaBase_02_01"
+      "x": -27,
+      "y": -420,
+      "region": "Golden Hills",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-02-01/-1461,-881",
+      "id": "camp/enemy-camp/119,-408",
       "layer": "camp",
       "map": "world",
-      "x": -1461,
-      "y": -881,
-      "region": "Glacial Memento Islet",
-      "name": "Hunter_SeaBase_02_01"
+      "x": 119,
+      "y": -408,
+      "region": "Desolate Church",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-02-02/-343,-1070",
+      "id": "camp/enemy-camp/-575,-1504",
       "layer": "camp",
       "map": "world",
-      "x": -343,
-      "y": -1070,
-      "region": "Azure Woodland",
-      "name": "Hunter_SeaBase_02_02"
+      "x": -575,
+      "y": -1504,
+      "region": "Waterlily Gorge",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-02-02/-1131,-358",
+      "id": "camp/enemy-camp/-436,-1518",
       "layer": "camp",
       "map": "world",
-      "x": -1131,
-      "y": -358,
-      "region": "Phantom Isle",
-      "name": "Hunter_SeaBase_02_02"
+      "x": -436,
+      "y": -1518,
+      "region": "Crystalline Archipelago",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/hunter-seabase-02-03/-1495,-1752",
+      "id": "camp/enemy-camp/-473,-1351",
       "layer": "camp",
       "map": "world",
-      "x": -1495,
-      "y": -1752,
-      "region": "Feybreak Shipwreck",
-      "name": "Hunter_SeaBase_02_03"
+      "x": -473,
+      "y": -1351,
+      "region": "Farcry Marsh",
+      "name": "Enemy camp"
     },
     {
-      "id": "camp/ninja-01-01/-470,224",
+      "id": "camp/eternal-pyre-camp/-413,-447",
+      "layer": "camp",
+      "map": "world",
+      "x": -413,
+      "y": -447,
+      "region": "Foot of the Volcano",
+      "name": "Eternal Pyre camp"
+    },
+    {
+      "id": "camp/eternal-pyre-camp/-690,-333",
+      "layer": "camp",
+      "map": "world",
+      "x": -690,
+      "y": -333,
+      "region": "Ruined Fortress City",
+      "name": "Eternal Pyre camp"
+    },
+    {
+      "id": "camp/eternal-pyre-camp/-778,-499",
+      "layer": "camp",
+      "map": "world",
+      "x": -778,
+      "y": -499,
+      "region": "Mount Obsidian",
+      "name": "Eternal Pyre camp"
+    },
+    {
+      "id": "camp/free-pal-alliance-camp/111,134",
+      "layer": "camp",
+      "map": "world",
+      "x": 111,
+      "y": 134,
+      "region": "Frostbound Mountains",
+      "name": "Free Pal Alliance camp"
+    },
+    {
+      "id": "camp/moonflower-camp/-470,224",
       "layer": "camp",
       "map": "world",
       "x": -470,
       "y": 224,
       "region": "Sakurajima - Mushroom Wetlands",
-      "name": "Ninja_01_01"
+      "name": "Moonflower camp"
     },
     {
-      "id": "camp/ninja-01-02/-402,179",
-      "layer": "camp",
-      "map": "world",
-      "x": -402,
-      "y": 179,
-      "region": "Sakurajima - Mushroom Wetlands",
-      "name": "Ninja_01_02"
-    },
-    {
-      "id": "camp/ninja-02-01/-691,184",
-      "layer": "camp",
-      "map": "world",
-      "x": -691,
-      "y": 184,
-      "region": "Sakurajima - Southern Sandbar",
-      "name": "Ninja_02_01"
-    },
-    {
-      "id": "camp/ninja-02-02/-606,216",
+      "id": "camp/moonflower-camp/-606,216",
       "layer": "camp",
       "map": "world",
       "x": -606,
       "y": 216,
       "region": "Dancing Sakura Shrine",
-      "name": "Ninja_02_02"
+      "name": "Moonflower camp"
     },
     {
-      "id": "camp/scientist-01-01/-194,255",
+      "id": "camp/moonflower-camp/-691,184",
+      "layer": "camp",
+      "map": "world",
+      "x": -691,
+      "y": 184,
+      "region": "Sakurajima - Southern Sandbar",
+      "name": "Moonflower camp"
+    },
+    {
+      "id": "camp/moonflower-camp/-402,179",
+      "layer": "camp",
+      "map": "world",
+      "x": -402,
+      "y": 179,
+      "region": "Sakurajima - Mushroom Wetlands",
+      "name": "Moonflower camp"
+    },
+    {
+      "id": "camp/pal-genetic-research-unit-camp/-194,255",
       "layer": "camp",
       "map": "world",
       "x": -194,
       "y": 255,
       "region": "Abandoned Ruins",
-      "name": "Scientist_01_01"
+      "name": "PAL Genetic Research Unit camp"
     },
     {
-      "id": "camp/scientist-01-01/-299,459",
+      "id": "camp/pal-genetic-research-unit-camp/-299,459",
       "layer": "camp",
       "map": "world",
       "x": -299,
       "y": 459,
       "region": "Astral Mountains",
-      "name": "Scientist_01_01"
+      "name": "PAL Genetic Research Unit camp"
     },
     {
-      "id": "camp/scientist-02-03/-394,446",
+      "id": "camp/pal-genetic-research-unit-camp/-394,446",
       "layer": "camp",
       "map": "world",
       "x": -394,
       "y": 446,
       "region": "No. 1 Wildlife Sanctuary",
-      "name": "Scientist_02_03"
+      "name": "PAL Genetic Research Unit camp"
     },
     {
-      "id": "dungeon/x/120,-426",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/814,588",
+      "layer": "camp",
       "map": "world",
-      "x": 120,
-      "y": -426,
-      "level": null,
-      "region": "Desolate Church",
-      "name": ""
+      "x": 814,
+      "y": 588,
+      "region": "Flamepulse Islet",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/52,-525",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/492,792",
+      "layer": "camp",
       "map": "world",
-      "x": 52,
-      "y": -525,
-      "level": null,
-      "region": "Small Settlement",
-      "name": ""
+      "x": 492,
+      "y": 792,
+      "region": "No. 3 Wildlife Sanctuary",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/146,-400",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/-343,807",
+      "layer": "camp",
       "map": "world",
-      "x": 146,
-      "y": -400,
-      "level": null,
-      "region": "Fort Ruins",
-      "name": ""
+      "x": -343,
+      "y": 807,
+      "region": "Astral Mountains",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/-15,-409",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/700,-256",
+      "layer": "camp",
       "map": "world",
-      "x": -15,
-      "y": -409,
-      "level": null,
-      "region": "Desolate Church",
-      "name": ""
+      "x": 700,
+      "y": -256,
+      "region": "Isle of Decayed Treasures",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/-165,-670",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/255,-692",
+      "layer": "camp",
       "map": "world",
-      "x": -165,
-      "y": -670,
-      "level": null,
-      "region": "Sea Breeze Archipelago",
-      "name": ""
+      "x": 255,
+      "y": -692,
+      "region": "Scouring Islet",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/-139,-666",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/-987,-1668",
+      "layer": "camp",
       "map": "world",
-      "x": -139,
-      "y": -666,
-      "level": null,
-      "region": "Sea Breeze Archipelago",
-      "name": ""
+      "x": -987,
+      "y": -1668,
+      "region": "Loess Plains",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/-518,-2",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/-1461,-881",
+      "layer": "camp",
       "map": "world",
-      "x": -518,
-      "y": -2,
-      "level": null,
-      "region": "Isle of Silence",
-      "name": ""
+      "x": -1461,
+      "y": -881,
+      "region": "Glacial Memento Islet",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/47,-386",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/-343,-1070",
+      "layer": "camp",
       "map": "world",
-      "x": 47,
-      "y": -386,
-      "level": null,
-      "region": "Desolate Church",
-      "name": ""
+      "x": -343,
+      "y": -1070,
+      "region": "Azure Woodland",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/-203,-611",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/-1131,-358",
+      "layer": "camp",
       "map": "world",
-      "x": -203,
-      "y": -611,
-      "level": null,
-      "region": "Sea Breeze Archipelago",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-501,30",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -501,
-      "y": 30,
-      "level": null,
-      "region": "Isle of Silence",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/124,-485",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 124,
-      "y": -485,
-      "level": null,
-      "region": "Windswept Island",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/468,-143",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 468,
-      "y": -143,
-      "level": null,
-      "region": "Eastern Wild Island",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/20,-521",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 20,
-      "y": -521,
-      "level": null,
-      "region": "Golden Hills",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-238,-550",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -238,
-      "y": -550,
-      "level": null,
-      "region": "Sea Breeze Archipelago",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-291,36",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -291,
-      "y": 36,
-      "level": null,
-      "region": "Isle of Murmurs",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/8,-468",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 8,
-      "y": -468,
-      "level": null,
-      "region": "Golden Hills",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/387,-264",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 387,
-      "y": -264,
-      "level": null,
-      "region": "Marsh Island Church Ruins",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/7,-541",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 7,
-      "y": -541,
-      "level": null,
-      "region": "Sea Breeze Archipelago Church",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/263,-541",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 263,
-      "y": -541,
-      "level": null,
-      "region": "Flying Fish Coast",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/92,-449",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 92,
-      "y": -449,
-      "level": null,
-      "region": "Small Settlement",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/267,-294",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 267,
-      "y": -294,
-      "level": null,
-      "region": "Marsh Island",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/369,-314",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 369,
-      "y": -314,
-      "level": null,
-      "region": "Marsh Island",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/419,-125",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 419,
-      "y": -125,
-      "level": null,
-      "region": "Eastern Wild Island",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/150,-358",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 150,
+      "x": -1131,
       "y": -358,
-      "level": null,
-      "region": "Fort Ruins",
-      "name": ""
+      "region": "Phantom Isle",
+      "name": "Syndicate sea base"
     },
     {
-      "id": "dungeon/x/-108,-578",
-      "layer": "dungeon",
+      "id": "camp/syndicate-sea-base/-1495,-1752",
+      "layer": "camp",
       "map": "world",
-      "x": -108,
-      "y": -578,
-      "level": null,
-      "region": "Sea Breeze Archipelago Church",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-454,-29",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -454,
-      "y": -29,
-      "level": null,
-      "region": "Isle of Silence Church Ruins",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/525,-196",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 525,
-      "y": -196,
-      "level": null,
-      "region": "Eastern Wild Island",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/60,-433",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 60,
-      "y": -433,
-      "level": null,
-      "region": "Desolate Church",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/119,-377",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 119,
-      "y": -377,
-      "level": null,
-      "region": "Autumn Rocks",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/77,-469",
-      "layer": "dungeon",
-      "map": "world",
-      "x": 77,
-      "y": -469,
-      "level": null,
-      "region": "Small Settlement",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-127,-566",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -127,
-      "y": -566,
-      "level": null,
-      "region": "Sea Breeze Archipelago Church",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-331,-23",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -331,
-      "y": -23,
-      "level": null,
-      "region": "Isle of Murmurs",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-288,8",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -288,
-      "y": 8,
-      "level": null,
-      "region": "Isle of Murmurs",
-      "name": ""
-    },
-    {
-      "id": "dungeon/x/-420,-787",
-      "layer": "dungeon",
-      "map": "world",
-      "x": -420,
-      "y": -787,
-      "level": 33,
-      "region": "Isle of Eternal Summer",
-      "name": "???"
+      "x": -1495,
+      "y": -1752,
+      "region": "Feybreak Shipwreck",
+      "name": "Syndicate sea base"
     },
     {
       "id": "dungeon/astral-mountains-cavern/-152,567",
@@ -3308,6 +2626,346 @@
       "level": 47,
       "region": "Dancing Sakura Shrine",
       "name": "Cherry Blossom Cave"
+    },
+    {
+      "id": "dungeon/dungeon/120,-426",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 120,
+      "y": -426,
+      "level": null,
+      "region": "Desolate Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/52,-525",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 52,
+      "y": -525,
+      "level": null,
+      "region": "Small Settlement",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/146,-400",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 146,
+      "y": -400,
+      "level": null,
+      "region": "Fort Ruins",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-15,-409",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -15,
+      "y": -409,
+      "level": null,
+      "region": "Desolate Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-165,-670",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -165,
+      "y": -670,
+      "level": null,
+      "region": "Sea Breeze Archipelago",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-139,-666",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -139,
+      "y": -666,
+      "level": null,
+      "region": "Sea Breeze Archipelago",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-518,-2",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -518,
+      "y": -2,
+      "level": null,
+      "region": "Isle of Silence",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/47,-386",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 47,
+      "y": -386,
+      "level": null,
+      "region": "Desolate Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-203,-611",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -203,
+      "y": -611,
+      "level": null,
+      "region": "Sea Breeze Archipelago",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-501,30",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -501,
+      "y": 30,
+      "level": null,
+      "region": "Isle of Silence",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/124,-485",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 124,
+      "y": -485,
+      "level": null,
+      "region": "Windswept Island",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/468,-143",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 468,
+      "y": -143,
+      "level": null,
+      "region": "Eastern Wild Island",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/20,-521",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 20,
+      "y": -521,
+      "level": null,
+      "region": "Golden Hills",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-238,-550",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -238,
+      "y": -550,
+      "level": null,
+      "region": "Sea Breeze Archipelago",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-291,36",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -291,
+      "y": 36,
+      "level": null,
+      "region": "Isle of Murmurs",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/8,-468",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 8,
+      "y": -468,
+      "level": null,
+      "region": "Golden Hills",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/387,-264",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 387,
+      "y": -264,
+      "level": null,
+      "region": "Marsh Island Church Ruins",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/7,-541",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 7,
+      "y": -541,
+      "level": null,
+      "region": "Sea Breeze Archipelago Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/263,-541",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 263,
+      "y": -541,
+      "level": null,
+      "region": "Flying Fish Coast",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-420,-787",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -420,
+      "y": -787,
+      "level": 33,
+      "region": "Isle of Eternal Summer",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/92,-449",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 92,
+      "y": -449,
+      "level": null,
+      "region": "Small Settlement",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/267,-294",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 267,
+      "y": -294,
+      "level": null,
+      "region": "Marsh Island",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/369,-314",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 369,
+      "y": -314,
+      "level": null,
+      "region": "Marsh Island",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/419,-125",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 419,
+      "y": -125,
+      "level": null,
+      "region": "Eastern Wild Island",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/150,-358",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 150,
+      "y": -358,
+      "level": null,
+      "region": "Fort Ruins",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-108,-578",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -108,
+      "y": -578,
+      "level": null,
+      "region": "Sea Breeze Archipelago Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-454,-29",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -454,
+      "y": -29,
+      "level": null,
+      "region": "Isle of Silence Church Ruins",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/525,-196",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 525,
+      "y": -196,
+      "level": null,
+      "region": "Eastern Wild Island",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/60,-433",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 60,
+      "y": -433,
+      "level": null,
+      "region": "Desolate Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/119,-377",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 119,
+      "y": -377,
+      "level": null,
+      "region": "Autumn Rocks",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/77,-469",
+      "layer": "dungeon",
+      "map": "world",
+      "x": 77,
+      "y": -469,
+      "level": null,
+      "region": "Small Settlement",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-127,-566",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -127,
+      "y": -566,
+      "level": null,
+      "region": "Sea Breeze Archipelago Church",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-331,-23",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -331,
+      "y": -23,
+      "level": null,
+      "region": "Isle of Murmurs",
+      "name": "Dungeon"
+    },
+    {
+      "id": "dungeon/dungeon/-288,8",
+      "layer": "dungeon",
+      "map": "world",
+      "x": -288,
+      "y": 8,
+      "level": null,
+      "region": "Isle of Murmurs",
+      "name": "Dungeon"
     },
     {
       "id": "dungeon/feybreak-cavern/-1141,-1466",

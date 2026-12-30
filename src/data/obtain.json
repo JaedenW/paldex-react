@@ -24,7 +24,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 700,
+    "spawns": 350,
     "levels": [1, 3]
   },
   "cattiva": {
@@ -52,7 +52,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 744,
+    "spawns": 372,
     "levels": [1, 57]
   },
   "chikipi": {
@@ -79,7 +79,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 556,
+    "spawns": 278,
     "levels": [1, 28]
   },
   "lifmunk": {
@@ -106,7 +106,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 426,
+    "spawns": 213,
     "levels": [1, 18]
   },
   "fuack": {
@@ -128,7 +128,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1046,
+    "spawns": 523,
     "levels": [10, 31]
   },
   "fuack-ignis": {
@@ -138,7 +138,7 @@
       "Fuack Ignis also has an 8.72% to be fished out of a Large Fishing Pond."
     ],
     "eggTemperature": "Cool",
-    "spawns": 318,
+    "spawns": 159,
     "levels": [32, 32]
   },
   "vixy": {
@@ -160,7 +160,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 138,
+    "spawns": 69,
     "levels": [1, 40]
   },
   "celaray": {
@@ -191,7 +191,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1582,
+    "spawns": 791,
     "levels": [2, 10]
   },
   "celaray-lux": {
@@ -203,7 +203,7 @@
     ],
     "regions": ["Desiccated Dunes"],
     "eggTemperature": "Cool",
-    "spawns": 680,
+    "spawns": 340,
     "levels": [26, 26]
   },
   "cremis": {
@@ -229,7 +229,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 402,
+    "spawns": 201,
     "levels": [1, 14]
   },
   "croajiro": {
@@ -254,7 +254,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1238,
+    "spawns": 619,
     "levels": [4, 62]
   },
   "croajiro-noct": {
@@ -266,7 +266,7 @@
     ],
     "regions": ["Feybreak Island", "Scorched Hill"],
     "eggTemperature": "Cool",
-    "spawns": 1488,
+    "spawns": 744,
     "levels": [61, 61]
   },
   "herbil": {
@@ -286,7 +286,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 418,
+    "spawns": 209,
     "levels": [1, 40]
   },
   "teafant": {
@@ -313,7 +313,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 340,
+    "spawns": 170,
     "levels": [2, 16]
   },
   "gumoss": {
@@ -349,7 +349,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 230,
+    "spawns": 115,
     "levels": [2, 14]
   },
   "pupperai": {
@@ -360,7 +360,7 @@
     ],
     "regions": ["Windswept Hills"],
     "eggTemperature": "Hot",
-    "spawns": 46,
+    "spawns": 23,
     "levels": [2, 2]
   },
   "clovee": {
@@ -382,7 +382,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 120,
+    "spawns": 60,
     "levels": [3, 3]
   },
   "jolthog": {
@@ -403,7 +403,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 50,
+    "spawns": 25,
     "levels": [4, 41]
   },
   "jolthog-cryst": {
@@ -415,7 +415,7 @@
     ],
     "regions": ["Bamboo Groves"],
     "eggTemperature": "Cool",
-    "spawns": 140,
+    "spawns": 70,
     "levels": [10, 20]
   },
   "depresso": {
@@ -441,12 +441,12 @@
         "note": "As one of the possible Alpha bosses at the end of the dungeon."
       },
       {
-        "name": "Isolated  Island Cavern",
+        "name": "Isolated Island Cavern",
         "note": "As one of the possible Alpha bosses at the end of the dungeon."
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 418,
+    "spawns": 412,
     "levels": [4, 64]
   },
   "pengullet": {
@@ -482,7 +482,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 2110,
+    "spawns": 1055,
     "levels": [2, 35]
   },
   "pengullet-lux": {
@@ -493,7 +493,7 @@
       "Pengullet Lux can also be found caged in Rayne Syndicate camps in the Flamepulse Islet and near the No. 3 Wildlife Sanctuary."
     ],
     "eggTemperature": "Cool",
-    "spawns": 649
+    "spawns": 618
   },
   "penking": {
     "prose": [
@@ -519,7 +519,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 588,
+    "spawns": 294,
     "levels": [20, 39]
   },
   "penking-lux": {
@@ -528,7 +528,7 @@
       "Penking Lux can be fished up around Glacial Memento Islet, No. 3 Wildlife Sanctuary and Sakurajima."
     ],
     "eggTemperature": "Cool",
-    "spawns": 734
+    "spawns": 367
   },
   "hoocrates": {
     "prose": [
@@ -552,7 +552,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 268,
+    "spawns": 266,
     "levels": [4, 40]
   },
   "melpaca": {
@@ -578,7 +578,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 540,
+    "spawns": 270,
     "levels": [5, 14]
   },
   "kingpaca": {
@@ -599,7 +599,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "kingpaca-cryst": {
@@ -673,7 +673,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 146,
+    "spawns": 73,
     "levels": [4, 14]
   },
   "tanzee-ignis": {
@@ -682,7 +682,7 @@
     ],
     "regions": ["Autumn Rocks"],
     "eggTemperature": "Hot",
-    "spawns": 54,
+    "spawns": 27,
     "levels": [10, 10]
   },
   "nox": {
@@ -700,7 +700,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 154,
+    "spawns": 153,
     "levels": [4, 48]
   },
   "flambelle": {
@@ -725,7 +725,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 466,
+    "spawns": 233,
     "levels": [4, 32]
   },
   "rooby": {
@@ -752,7 +752,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 270,
+    "spawns": 135,
     "levels": [4, 16]
   },
   "mau": {
@@ -775,7 +775,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 6,
+    "spawns": 3,
     "levels": [25, 64]
   },
   "mau-cryst": {
@@ -792,7 +792,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 8,
+    "spawns": 4,
     "levels": [41, 41]
   },
   "rushoar": {
@@ -818,7 +818,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 294,
+    "spawns": 147,
     "levels": [5, 10]
   },
   "foxparks": {
@@ -839,7 +839,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 186,
+    "spawns": 93,
     "levels": [5, 5]
   },
   "foxparks-cryst": {
@@ -870,7 +870,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 88,
+    "spawns": 44,
     "levels": [30, 50]
   },
   "killamari": {
@@ -896,7 +896,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 547,
+    "spawns": 346,
     "levels": [34, 60]
   },
   "killamari-primo": {
@@ -914,7 +914,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 706,
+    "spawns": 353,
     "levels": [24, 24]
   },
   "fuddler": {
@@ -944,7 +944,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 684,
+    "spawns": 342,
     "levels": [16, 64]
   },
   "eikthyrdeer": {
@@ -970,8 +970,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 452,
-    "treeSpawns": 42,
+    "spawns": 226,
+    "treeSpawns": 21,
     "levels": [9, 80]
   },
   "eikthyrdeer-terra": {
@@ -981,8 +981,8 @@
     ],
     "regions": ["No. 1 Wildlife Sanctuary"],
     "eggTemperature": "Hot",
-    "spawns": 24,
-    "treeSpawns": 42,
+    "spawns": 12,
+    "treeSpawns": 21,
     "levels": [20, 80]
   },
   "direhowl": {
@@ -1025,7 +1025,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 918,
+    "spawns": 459,
     "levels": [10, 44]
   },
   "caprity": {
@@ -1053,7 +1053,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 786,
+    "spawns": 393,
     "levels": [14, 23]
   },
   "caprity-noct": {
@@ -1088,7 +1088,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 104,
+    "spawns": 52,
     "levels": [50, 56]
   },
   "swee": {
@@ -1106,7 +1106,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 200,
+    "spawns": 100,
     "levels": [7, 30]
   },
   "sweepa": {
@@ -1138,7 +1138,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 198,
+    "spawns": 99,
     "levels": [25, 37]
   },
   "turtacle": {
@@ -1164,7 +1164,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 2656,
+    "spawns": 1328,
     "levels": [10, 36]
   },
   "turtacle-terra": {
@@ -1176,7 +1176,7 @@
     ],
     "regions": ["Mount Obsidian"],
     "eggTemperature": "Cool",
-    "spawns": 1578,
+    "spawns": 789,
     "levels": [40, 46]
   },
   "hangyu": {
@@ -1203,7 +1203,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 288,
+    "spawns": 144,
     "levels": [9, 18]
   },
   "hangyu-cryst": {
@@ -1235,7 +1235,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 176,
+    "spawns": 88,
     "levels": [9, 9]
   },
   "woolipop-terra": {
@@ -1244,7 +1244,7 @@
       "It can be found exclusively in the Suncrest Islet."
     ],
     "eggTemperature": "Hot",
-    "spawns": 52,
+    "spawns": 26,
     "levels": [55, 55]
   },
   "mozzarina": {
@@ -1261,7 +1261,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 230,
+    "spawns": 115,
     "levels": [9, 21]
   },
   "azurobe": {
@@ -1283,8 +1283,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 382,
-    "treeSpawns": 42,
+    "spawns": 191,
+    "treeSpawns": 21,
     "levels": [35, 80]
   },
   "azurobe-cryst": {
@@ -1292,8 +1292,8 @@
       "Azurobe Cryst can be fished up in the Astral Mountains, around the Frozen Coral Hill on Feybreak, and on the Isle of the Glacial Core."
     ],
     "eggTemperature": "Cool",
-    "spawns": 852,
-    "treeSpawns": 42,
+    "spawns": 426,
+    "treeSpawns": 21,
     "levels": [50, 80]
   },
   "sparkit": {
@@ -1304,7 +1304,7 @@
     ],
     "regions": ["Golden Hills"],
     "eggTemperature": "Warm",
-    "spawns": 94,
+    "spawns": 47,
     "levels": [10, 32]
   },
   "kelpsea": {
@@ -1329,7 +1329,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 2474,
+    "spawns": 1237,
     "levels": [9, 10]
   },
   "kelpsea-ignis": {
@@ -1347,7 +1347,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 1708,
+    "spawns": 854,
     "levels": [20, 20]
   },
   "ribbuny": {
@@ -1372,7 +1372,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 798,
+    "spawns": 399,
     "levels": [1, 62]
   },
   "ribbuny-botan": {
@@ -1390,7 +1390,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 348,
+    "spawns": 174,
     "levels": [18, 50]
   },
   "jelliette": {
@@ -1416,7 +1416,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 907,
+    "spawns": 791,
     "levels": [10, 56]
   },
   "jellroy": {
@@ -1443,7 +1443,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1203,
+    "spawns": 1154,
     "levels": [30, 60]
   },
   "amione": {
@@ -1454,7 +1454,7 @@
     ],
     "regions": ["Bamboo Groves", "Sunreach", "Windswept Hills"],
     "eggTemperature": "Cool",
-    "spawns": 132,
+    "spawns": 66,
     "levels": [9, 64]
   },
   "gloopie": {
@@ -1478,7 +1478,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1158,
+    "spawns": 843,
     "levels": [10, 60]
   },
   "gloopie-primo": {
@@ -1490,8 +1490,8 @@
     ],
     "regions": ["Sunreach"],
     "eggTemperature": "Cool",
-    "spawns": 188,
-    "treeSpawns": 472,
+    "spawns": 94,
+    "treeSpawns": 236,
     "levels": [65, 65]
   },
   "galeclaw": {
@@ -1514,7 +1514,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 840,
+    "spawns": 420,
     "levels": [11, 38]
   },
   "wispaw": {
@@ -1524,7 +1524,7 @@
     "regions": ["Golden Hills", "Marsh Island", "Windswept Hills"],
     "eggTemperature": "Cool",
     "spawns": 159,
-    "treeSpawns": 44,
+    "treeSpawns": 22,
     "levels": [11, 71]
   },
   "nitewing": {
@@ -1559,7 +1559,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 456,
+    "spawns": 228,
     "levels": [12, 45]
   },
   "tombat": {
@@ -1592,13 +1592,13 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 161,
+    "spawns": 160,
     "levels": [12, 55]
   },
   "tocotoco": {
     "prose": [
       "Tocotoco is aggressive and will attack the player on sight, even if their level is much lower than the player.",
-      "Tocotoco can be found in the Twilight Dunes, Gobfin's Turf, the Desiccated Dunes, the Southern Sandbar, and the Northern Rock Field.  It typically spawns in groups of 3 to 4 individuals.",
+      "Tocotoco can be found in the Twilight Dunes, Gobfin's Turf, the Desiccated Dunes, the Southern Sandbar, and the Northern Rock Field. It typically spawns in groups of 3 to 4 individuals.",
       "A group or nest of Tocotoco can spawn as an incident. Tocotoco can also be found accompanying a Digtoise, a Dumud, a Fuddler, and a Hangyu.",
       "A group of Tocotoco can also show up as a raiding party to the player's base in the Volcano Region, accompanied by Surfent Terra, Vanwyrm, Ragnahawk, or Reptyro.",
       "Tocotoco can also be found caged in Rayne Syndicate camps in the Windswept Hills, the Sea Breeze Archipelago, the Marsh Island, the Isle of Silence, the Bamboo Groves, the Twilight Dunes, and the Verdant Brook. It can also be found caged in Free Pal Alliance camps in the Verdant Brook, Brothers of the Eternal Pyre camps in Mount Obsidian, and Moonflower Clan camps in Sakurajima.",
@@ -1621,7 +1621,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 1842,
+    "spawns": 921,
     "levels": [20, 55]
   },
   "univolt": {
@@ -1653,8 +1653,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 108,
-    "treeSpawns": 42,
+    "spawns": 54,
+    "treeSpawns": 21,
     "levels": [20, 80]
   },
   "univolt-cryst": {
@@ -1664,7 +1664,7 @@
       "There is no Alpha Univolt Cryst as an overworld boss."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 138,
+    "treeSpawns": 69,
     "levels": [75, 75]
   },
   "gobfin": {
@@ -1687,7 +1687,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 134,
+    "spawns": 67,
     "levels": [14, 55]
   },
   "gobfin-ignis": {
@@ -1706,7 +1706,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 150,
+    "spawns": 75,
     "levels": [34, 55]
   },
   "loupmoon": {
@@ -1728,7 +1728,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1112,
+    "spawns": 1111,
     "levels": [14, 47]
   },
   "loupmoon-cryst": {
@@ -1774,7 +1774,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 585,
+    "spawns": 462,
     "levels": [40, 64]
   },
   "cawgnito": {
@@ -1797,7 +1797,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1742,
+    "spawns": 1471,
     "levels": [15, 56]
   },
   "arsox": {
@@ -1834,7 +1834,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 218,
+    "spawns": 109,
     "levels": [16, 25]
   },
   "muffly": {
@@ -1852,7 +1852,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 540,
+    "spawns": 270,
     "levels": [15, 64]
   },
   "bristla": {
@@ -1870,7 +1870,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 498,
+    "spawns": 249,
     "levels": [16, 16]
   },
   "cinnamoth": {
@@ -1887,7 +1887,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 522,
+    "spawns": 261,
     "levels": [16, 16]
   },
   "puffolt": {
@@ -1905,7 +1905,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 230,
+    "spawns": 115,
     "levels": [18, 71]
   },
   "elphidran": {
@@ -1943,8 +1943,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 522,
-    "treeSpawns": 42,
+    "spawns": 261,
+    "treeSpawns": 21,
     "levels": [20, 80]
   },
   "elphidran-aqua": {
@@ -1961,8 +1961,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 110,
-    "treeSpawns": 42,
+    "spawns": 55,
+    "treeSpawns": 21,
     "levels": [33, 80]
   },
   "vanwyrm": {
@@ -2000,7 +2000,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 1102,
+    "spawns": 551,
     "levels": [20, 61]
   },
   "vanwyrm-cryst": {
@@ -2025,7 +2025,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 564,
+    "spawns": 300,
     "levels": [23, 65]
   },
   "felbat": {
@@ -2046,7 +2046,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 242,
+    "spawns": 121,
     "levels": [63, 63]
   },
   "vaelet": {
@@ -2068,7 +2068,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 44,
+    "spawns": 32,
     "levels": [20, 55]
   },
   "beegarde": {
@@ -2086,7 +2086,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 88,
+    "spawns": 44,
     "levels": [28, 30]
   },
   "elizabee": {
@@ -2110,7 +2110,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 84,
+    "spawns": 42,
     "levels": [34, 34]
   },
   "lovander": {
@@ -2173,7 +2173,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 680,
+    "spawns": 620,
     "levels": [20, 46]
   },
   "tarantriss": {
@@ -2216,7 +2216,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 91,
+    "spawns": 47,
     "levels": [30, 50]
   },
   "polapup": {
@@ -2234,7 +2234,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 720,
+    "spawns": 360,
     "levels": [33, 35]
   },
   "polapup-terra": {
@@ -2243,7 +2243,7 @@
       "It can be found exclusively in the Suncrest Islet."
     ],
     "eggTemperature": "Cool",
-    "spawns": 114,
+    "spawns": 57,
     "levels": [55, 55]
   },
   "leezpunk": {
@@ -2259,7 +2259,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1028,
+    "spawns": 853,
     "levels": [10, 58]
   },
   "leezpunk-ignis": {
@@ -2281,7 +2281,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 102,
+    "spawns": 51,
     "levels": [28, 55]
   },
   "gorirat": {
@@ -2311,8 +2311,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 134,
-    "treeSpawns": 42,
+    "spawns": 67,
+    "treeSpawns": 21,
     "levels": [30, 80]
   },
   "gorirat-terra": {
@@ -2330,8 +2330,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 134,
-    "treeSpawns": 42,
+    "spawns": 67,
+    "treeSpawns": 21,
     "levels": [35, 80]
   },
   "surfent": {
@@ -2348,7 +2348,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 570,
+    "spawns": 299,
     "levels": [12, 30]
   },
   "surfent-terra": {
@@ -2372,7 +2372,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 1258,
+    "spawns": 629,
     "levels": [31, 61]
   },
   "robinquill": {
@@ -2391,7 +2391,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 104,
+    "spawns": 52,
     "levels": [30, 30]
   },
   "robinquill-terra": {
@@ -2410,7 +2410,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 1098,
+    "spawns": 549,
     "levels": [31, 55]
   },
   "flopie": {
@@ -2429,7 +2429,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 172,
+    "spawns": 86,
     "levels": [22, 22]
   },
   "wixen": {
@@ -2459,7 +2459,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 120,
+    "spawns": 60,
     "levels": [23, 55]
   },
   "wixen-noct": {
@@ -2496,7 +2496,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 656,
+    "spawns": 608,
     "levels": [25, 61]
   },
   "katress-ignis": {
@@ -2511,7 +2511,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 2,
+    "spawns": 1,
     "levels": [62, 62]
   },
   "helzephyr": {
@@ -2529,8 +2529,8 @@
       "Verdant Brook"
     ],
     "eggTemperature": "Cool",
-    "spawns": 1648,
-    "treeSpawns": 42,
+    "spawns": 1118,
+    "treeSpawns": 21,
     "levels": [24, 80]
   },
   "helzephyr-lux": {
@@ -2549,8 +2549,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 160,
-    "treeSpawns": 42,
+    "spawns": 80,
+    "treeSpawns": 21,
     "levels": [47, 80]
   },
   "elgrove": {
@@ -2561,8 +2561,8 @@
     ],
     "regions": ["Bamboo Groves", "No. 1 Wildlife Sanctuary"],
     "eggTemperature": "Warm",
-    "spawns": 152,
-    "treeSpawns": 42,
+    "spawns": 76,
+    "treeSpawns": 21,
     "levels": [24, 80]
   },
   "elgrove-cryst": {
@@ -2573,7 +2573,7 @@
       "An Elgrove Cryst can also spawn as a Predator Pal around the map."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 138,
+    "treeSpawns": 69,
     "levels": [75, 75]
   },
   "lunaris": {
@@ -2603,7 +2603,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 126,
+    "spawns": 63,
     "levels": [25, 46]
   },
   "fenglope": {
@@ -2630,8 +2630,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 22,
-    "treeSpawns": 42,
+    "spawns": 11,
+    "treeSpawns": 21,
     "levels": [45, 80]
   },
   "fenglope-lux": {
@@ -2652,8 +2652,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 524,
-    "treeSpawns": 42,
+    "spawns": 262,
+    "treeSpawns": 21,
     "levels": [57, 80]
   },
   "dinossom": {
@@ -2694,7 +2694,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 522,
+    "spawns": 261,
     "levels": [25, 32]
   },
   "dinossom-lux": {
@@ -2724,7 +2724,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 1146,
+    "spawns": 573,
     "levels": [34, 36]
   },
   "bushi": {
@@ -2764,7 +2764,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 3676,
+    "spawns": 1838,
     "levels": [25, 55]
   },
   "bushi-noct": {
@@ -2794,7 +2794,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 3732,
+    "spawns": 2051,
     "levels": [47, 65]
   },
   "munchill": {
@@ -2812,7 +2812,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 692,
+    "spawns": 346,
     "levels": [10, 32]
   },
   "mammorest": {
@@ -2842,8 +2842,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 968,
-    "treeSpawns": 42,
+    "spawns": 484,
+    "treeSpawns": 21,
     "levels": [26, 80]
   },
   "mammorest-cryst": {
@@ -2861,8 +2861,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 168,
-    "treeSpawns": 42,
+    "spawns": 84,
+    "treeSpawns": 21,
     "levels": [36, 80]
   },
   "finsider": {
@@ -2879,7 +2879,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1200,
+    "spawns": 600,
     "levels": [1, 32]
   },
   "finsider-ignis": {
@@ -2888,7 +2888,7 @@
       "Finsider Ignis can also show up in Palpagos Islands Defense Force raiding parties to the player's base if the Gold Coin Assembly Line is constructed."
     ],
     "eggTemperature": "Cool",
-    "spawns": 1124
+    "spawns": 562
   },
   "petallia": {
     "prose": [
@@ -2899,7 +2899,7 @@
     ],
     "regions": ["Dancing Sakura Shrine"],
     "eggTemperature": "Warm",
-    "spawns": 212,
+    "spawns": 106,
     "levels": [28, 55]
   },
   "petallia-ignis": {
@@ -2909,7 +2909,7 @@
       "An Alpha Petallia Ignis can spawn together with an Alpha Petallia as an incident in the World Tree."
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 44,
+    "treeSpawns": 22,
     "levels": [71, 71]
   },
   "leafan": {
@@ -2923,7 +2923,7 @@
     ],
     "regions": ["Verdant Brook"],
     "eggTemperature": "Warm",
-    "spawns": 212,
+    "spawns": 106,
     "levels": [28, 67]
   },
   "incineram": {
@@ -2935,7 +2935,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 214,
+    "spawns": 107,
     "levels": [10, 36]
   },
   "incineram-noct": {
@@ -2945,7 +2945,7 @@
     ],
     "regions": ["No. 2 Wildlife Sanctuary"],
     "eggTemperature": "Cool",
-    "spawns": 32,
+    "spawns": 16,
     "levels": [16, 58]
   },
   "dazzi": {
@@ -2965,7 +2965,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 280,
+    "spawns": 140,
     "levels": [30, 32]
   },
   "dazzi-noct": {
@@ -3002,7 +3002,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 274,
+    "spawns": 137,
     "levels": [50, 65]
   },
   "pyrin": {
@@ -3018,8 +3018,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 190,
-    "treeSpawns": 42,
+    "spawns": 95,
+    "treeSpawns": 21,
     "levels": [30, 80]
   },
   "pyrin-noct": {
@@ -3040,8 +3040,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 421,
-    "treeSpawns": 42,
+    "spawns": 411,
+    "treeSpawns": 21,
     "levels": [34, 80]
   },
   "relaxaurus": {
@@ -3062,8 +3062,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 76,
-    "treeSpawns": 42,
+    "spawns": 38,
+    "treeSpawns": 21,
     "levels": [30, 80]
   },
   "relaxaurus-lux": {
@@ -3072,8 +3072,8 @@
       "This Pal is aggressive and will attack the player on sight."
     ],
     "eggTemperature": "Hot",
-    "spawns": 36,
-    "treeSpawns": 42,
+    "spawns": 18,
+    "treeSpawns": 21,
     "levels": [48, 80]
   },
   "foxcicle": {
@@ -3095,7 +3095,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 374,
+    "spawns": 187,
     "levels": [30, 35]
   },
   "beakon": {
@@ -3126,8 +3126,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 1008,
-    "treeSpawns": 42,
+    "spawns": 504,
+    "treeSpawns": 21,
     "levels": [30, 80]
   },
   "beakon-cryst": {
@@ -3136,7 +3136,7 @@
       "It is found at the Boreal Summit in the World Tree."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 138,
+    "treeSpawns": 69,
     "levels": [75, 75]
   },
   "ghangler": {
@@ -3162,7 +3162,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 670,
+    "spawns": 495,
     "levels": [30, 56]
   },
   "ghangler-ignis": {
@@ -3170,7 +3170,7 @@
       "Ghangler Ignis can be fished up throughout most of Feybreak and near the No. 3 Wildlife Sanctuary"
     ],
     "eggTemperature": "Hot",
-    "spawns": 1202
+    "spawns": 601
   },
   "rayhound": {
     "prose": [
@@ -3201,7 +3201,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 474,
+    "spawns": 237,
     "levels": [31, 56]
   },
   "rayhound-cryst": {
@@ -3211,8 +3211,8 @@
     ],
     "regions": ["Astral Mountains"],
     "eggTemperature": "Cool",
-    "spawns": 152,
-    "treeSpawns": 138,
+    "spawns": 76,
+    "treeSpawns": 69,
     "levels": [35, 75]
   },
   "menasting": {
@@ -3233,7 +3233,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 1092,
+    "spawns": 546,
     "levels": [31, 55]
   },
   "menasting-terra": {
@@ -3264,7 +3264,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 22,
+    "spawns": 11,
     "levels": [48, 48]
   },
   "needoll": {
@@ -3285,7 +3285,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 732,
+    "spawns": 366,
     "levels": [31, 32]
   },
   "needoll-noct": {
@@ -3300,8 +3300,8 @@
   "reindrix": {
     "regions": ["Astral Mountains", "Frostbound Mountains"],
     "eggTemperature": "Cool",
-    "spawns": 128,
-    "treeSpawns": 42,
+    "spawns": 64,
+    "treeSpawns": 21,
     "levels": [32, 80]
   },
   "mossanda": {
@@ -3328,8 +3328,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 104,
-    "treeSpawns": 42,
+    "spawns": 52,
+    "treeSpawns": 21,
     "levels": [32, 80]
   },
   "mossanda-lux": {
@@ -3356,7 +3356,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 122,
+    "treeSpawns": 61,
     "levels": [70, 80]
   },
   "chillet": {
@@ -3383,8 +3383,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 234,
-    "treeSpawns": 42,
+    "spawns": 117,
+    "treeSpawns": 21,
     "levels": [32, 80]
   },
   "chillet-ignis": {
@@ -3400,8 +3400,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 106,
-    "treeSpawns": 42,
+    "spawns": 53,
+    "treeSpawns": 21,
     "levels": [52, 80]
   },
   "ragnahawk": {
@@ -3428,8 +3428,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 326,
-    "treeSpawns": 42,
+    "spawns": 163,
+    "treeSpawns": 21,
     "levels": [32, 80]
   },
   "moldron": {
@@ -3450,8 +3450,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 202,
-    "treeSpawns": 42,
+    "spawns": 101,
+    "treeSpawns": 21,
     "levels": [32, 80]
   },
   "moldron-cryst": {
@@ -3485,7 +3485,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 84,
+    "spawns": 42,
     "levels": [32, 40]
   },
   "digtoise": {
@@ -3516,7 +3516,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 1322,
+    "spawns": 661,
     "levels": [19, 40]
   },
   "broncherry": {
@@ -3543,8 +3543,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 966,
-    "treeSpawns": 42,
+    "spawns": 483,
+    "treeSpawns": 21,
     "levels": [33, 80]
   },
   "broncherry-aqua": {
@@ -3553,8 +3553,8 @@
       "Broncherry Aqua has a neutral temperament, only attacking if attacked first."
     ],
     "eggTemperature": "Warm",
-    "spawns": 14,
-    "treeSpawns": 42,
+    "spawns": 7,
+    "treeSpawns": 21,
     "levels": [51, 80]
   },
   "dumud": {
@@ -3593,7 +3593,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 728,
+    "spawns": 364,
     "levels": [20, 55]
   },
   "dumud-gild": {
@@ -3609,7 +3609,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 758,
+    "spawns": 379,
     "levels": [25, 48]
   },
   "braloha": {
@@ -3630,8 +3630,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 494,
-    "treeSpawns": 42,
+    "spawns": 247,
+    "treeSpawns": 21,
     "levels": [33, 80]
   },
   "kitsun": {
@@ -3653,7 +3653,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 41,
+    "spawns": 31,
     "levels": [34, 35]
   },
   "kitsun-noct": {
@@ -3690,7 +3690,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 708,
+    "spawns": 354,
     "levels": [61, 63]
   },
   "blazehowl": {
@@ -3723,8 +3723,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 136,
-    "treeSpawns": 42,
+    "spawns": 68,
+    "treeSpawns": 21,
     "levels": [35, 80]
   },
   "blazehowl-noct": {
@@ -3759,8 +3759,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 697,
-    "treeSpawns": 42,
+    "spawns": 549,
+    "treeSpawns": 21,
     "levels": [35, 80]
   },
   "warsect": {
@@ -3769,8 +3769,8 @@
       "Warsect is aggressive and will attack the player on sight."
     ],
     "eggTemperature": "Hot",
-    "spawns": 20,
-    "treeSpawns": 42,
+    "spawns": 10,
+    "treeSpawns": 21,
     "levels": [34, 80]
   },
   "warsect-terra": {
@@ -3797,7 +3797,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 116,
+    "spawns": 58,
     "levels": [53, 62]
   },
   "frostplume": {
@@ -3813,7 +3813,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 200,
+    "spawns": 100,
     "levels": [65, 65]
   },
   "majex": {
@@ -3822,8 +3822,8 @@
     ],
     "regions": ["No. 2 Wildlife Sanctuary"],
     "eggTemperature": "Cool",
-    "spawns": 20,
-    "treeSpawns": 52,
+    "spawns": 10,
+    "treeSpawns": 26,
     "levels": [35, 75]
   },
   "sibelyx": {
@@ -3851,16 +3851,16 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 98,
+    "spawns": 49,
     "levels": [36, 43]
   },
   "sibelyx-primo": {
     "prose": [
-      "is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed,  can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages."
+      "Sibelyx Primo is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed, Sibelyx Primo can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages."
     ],
     "regions": ["Gilded City"],
     "eggTemperature": "Warm",
-    "treeSpawns": 164,
+    "treeSpawns": 82,
     "levels": [75, 76]
   },
   "maraith": {
@@ -3927,8 +3927,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 118,
-    "treeSpawns": 2,
+    "spawns": 59,
+    "treeSpawns": 1,
     "levels": [47, 75]
   },
   "shroomer-noct": {
@@ -3952,8 +3952,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 438,
-    "treeSpawns": 2,
+    "spawns": 219,
+    "treeSpawns": 1,
     "levels": [47, 75]
   },
   "icelyn": {
@@ -3973,7 +3973,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 76,
+    "spawns": 38,
     "levels": [45, 45]
   },
   "gildra": {
@@ -3982,8 +3982,8 @@
       "It is found in the Desiccated Dunes."
     ],
     "eggTemperature": "Cool",
-    "spawns": 650,
-    "treeSpawns": 42,
+    "spawns": 325,
+    "treeSpawns": 21,
     "levels": [39, 80]
   },
   "jormuntide": {
@@ -4003,7 +4003,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "jormuntide-ignis": {
@@ -4024,8 +4024,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 70,
-    "treeSpawns": 42,
+    "spawns": 35,
+    "treeSpawns": 21,
     "levels": [55, 80]
   },
   "suzaku": {
@@ -4045,8 +4045,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 26,
-    "treeSpawns": 42,
+    "spawns": 13,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "suzaku-aqua": {
@@ -4058,8 +4058,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 100,
-    "treeSpawns": 42,
+    "spawns": 50,
+    "treeSpawns": 21,
     "levels": [68, 80]
   },
   "dazemu": {
@@ -4090,7 +4090,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 810,
+    "spawns": 405,
     "levels": [31, 47]
   },
   "quivern": {
@@ -4107,8 +4107,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 848,
-    "treeSpawns": 42,
+    "spawns": 424,
+    "treeSpawns": 21,
     "levels": [40, 80]
   },
   "quivern-botan": {
@@ -4124,8 +4124,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 118,
-    "treeSpawns": 42,
+    "spawns": 59,
+    "treeSpawns": 21,
     "levels": [45, 80]
   },
   "lullu": {
@@ -4141,7 +4141,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 40,
+    "spawns": 20,
     "levels": [55, 55]
   },
   "kikit": {
@@ -4160,7 +4160,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 140,
+    "spawns": 70,
     "levels": [46, 46]
   },
   "yakumo": {
@@ -4176,7 +4176,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 106,
+    "spawns": 53,
     "levels": [53, 64]
   },
   "skutlass": {
@@ -4186,7 +4186,7 @@
     ],
     "regions": ["Sunreach"],
     "eggTemperature": "Cool",
-    "spawns": 236,
+    "spawns": 118,
     "levels": [30, 65]
   },
   "skutlass-ignis": {
@@ -4195,8 +4195,8 @@
       "It can be found exclusively at the Flamepulse Islet."
     ],
     "eggTemperature": "Cool",
-    "spawns": 214,
-    "treeSpawns": 56,
+    "spawns": 107,
+    "treeSpawns": 28,
     "levels": [40, 40]
   },
   "reptyro": {
@@ -4222,7 +4222,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 44,
+    "spawns": 22,
     "levels": [46, 46]
   },
   "reptyro-cryst": {
@@ -4245,7 +4245,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 266,
+    "spawns": 133,
     "levels": [48, 66]
   },
   "starryon": {
@@ -4301,8 +4301,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 193,
-    "treeSpawns": 42,
+    "spawns": 191,
+    "treeSpawns": 21,
     "levels": [50, 80]
   },
   "starryon-primo": {
@@ -4311,7 +4311,7 @@
       "It is found at the Whimsical Wisteria Grove in the World Tree."
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 126,
+    "treeSpawns": 63,
     "levels": [74, 74]
   },
   "pierdon": {
@@ -4331,19 +4331,17 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 32,
+    "spawns": 16,
     "levels": [42, 42]
   },
   "pierdon-cryst": {
     "prose": [
       "Pierdon Cryst is peaceful and shows no interest in engaging the player, remaining non-hostile unless directly attacked. It will not initiate combat under any circumstances and only retaliates if provoked.",
-      "It can be found in the northern part of the Crystalline Archipelago on Sunreach.",
-      "<There is no Alpha Pierdon Cryst as an overworld boss.",
-      "<!-- Dungeon section: Uncomment this section only if the Pal can be found in a dungeon. If you do, make sure to delete the explanation arrows (<=) and text.\nUse the first list item if the Pal spawns as a regular encounter and/or the second list item if the Pal can spawn as one of the Alpha Pals at the end of the dungeon."
+      "It can be found in the northern part of the Crystalline Archipelago on Sunreach."
     ],
     "regions": ["Sunreach"],
     "eggTemperature": "Cool",
-    "spawns": 100,
+    "spawns": 50,
     "levels": [68, 68]
   },
   "cryolinx": {
@@ -4359,7 +4357,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 78,
+    "spawns": 39,
     "levels": [44, 46]
   },
   "cryolinx-terra": {
@@ -4395,7 +4393,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 312,
+    "spawns": 156,
     "levels": [62, 62]
   },
   "snugloo": {
@@ -4405,7 +4403,7 @@
     ],
     "regions": ["Frostbound Mountains"],
     "eggTemperature": "Cool",
-    "spawns": 42,
+    "spawns": 21,
     "levels": [32, 32]
   },
   "wumpo": {
@@ -4432,8 +4430,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 106,
-    "treeSpawns": 42,
+    "spawns": 53,
+    "treeSpawns": 21,
     "levels": [45, 80]
   },
   "wumpo-botan": {
@@ -4454,8 +4452,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 166,
-    "treeSpawns": 42,
+    "spawns": 83,
+    "treeSpawns": 21,
     "levels": [53, 80]
   },
   "sootseer": {
@@ -4477,7 +4475,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 690,
+    "spawns": 680,
     "levels": [45, 64]
   },
   "carnibora": {
@@ -4486,7 +4484,7 @@
     ],
     "regions": ["No. 3 Wildlife Sanctuary"],
     "eggTemperature": "Warm",
-    "spawns": 22,
+    "spawns": 11,
     "levels": [45, 45]
   },
   "blazamut": {
@@ -4506,8 +4504,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 32,
-    "treeSpawns": 42,
+    "spawns": 16,
+    "treeSpawns": 21,
     "levels": [46, 80]
   },
   "blazamut-ryu": {
@@ -4555,8 +4553,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 70,
-    "treeSpawns": 122,
+    "spawns": 35,
+    "treeSpawns": 61,
     "levels": [46, 80]
   },
   "dualith-noct": {
@@ -4576,7 +4574,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 6,
+    "treeSpawns": 3,
     "levels": [75, 75]
   },
   "anubis": {
@@ -4597,14 +4595,14 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 70,
-    "treeSpawns": 42,
+    "spawns": 35,
+    "treeSpawns": 21,
     "levels": [68, 80]
   },
   "sekhmet": {
     "eggTemperature": "Hot",
-    "spawns": 720,
-    "treeSpawns": 42,
+    "spawns": 360,
+    "treeSpawns": 21,
     "levels": [37, 80]
   },
   "prixter": {
@@ -4625,12 +4623,12 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 140,
+    "spawns": 70,
     "levels": [48, 48]
   },
   "prixter-lux": {
     "prose": [
-      "is highly aggressive and will attack the player on sight as soon as it notices them. It does not require provocation to engage and will immediately initiate combat upon detecting a nearby player."
+      "Prixter Lux is highly aggressive and will attack the player on sight as soon as it notices them. It does not require provocation to engage and will immediately initiate combat upon detecting a nearby player."
     ],
     "bosses": [
       {
@@ -4644,7 +4642,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 70,
+    "spawns": 35,
     "levels": [65, 65]
   },
   "tetroise": {
@@ -4664,8 +4662,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 650,
-    "treeSpawns": 42,
+    "spawns": 325,
+    "treeSpawns": 21,
     "levels": [48, 80]
   },
   "tetroise-primo": {
@@ -4687,7 +4685,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 80,
+    "treeSpawns": 40,
     "levels": [76, 76]
   },
   "nyafia": {
@@ -4714,7 +4712,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 528,
+    "spawns": 264,
     "levels": [50, 56]
   },
   "mimog": {
@@ -4738,8 +4736,8 @@
       "Verdant Brook"
     ],
     "eggTemperature": "Warm",
-    "spawns": 9968,
-    "treeSpawns": 806,
+    "spawns": 4984,
+    "treeSpawns": 403,
     "levels": [10, 80]
   },
   "xenovader": {
@@ -4748,7 +4746,7 @@
       "Xenovader is aggressive and will attack the player on sight. Additionally, as it is a Dark-element Pal, it does not sleep at night."
     ],
     "eggTemperature": "Cool",
-    "spawns": 26,
+    "spawns": 13,
     "levels": [56, 58]
   },
   "xenogard": {
@@ -4784,7 +4782,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 1304,
+    "spawns": 652,
     "levels": [52, 63]
   },
   "nitemary": {
@@ -4817,15 +4815,15 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 274,
+    "spawns": 137,
     "levels": [65, 66]
   },
   "nitemary-botan": {
     "prose": [
-      "is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed,  can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages."
+      "Nitemary Botan is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed, Nitemary Botan can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages."
     ],
     "eggTemperature": "Warm",
-    "spawns": 26,
+    "spawns": 13,
     "levels": [50, 50]
   },
   "smokie": {
@@ -4859,15 +4857,15 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 3364,
+    "spawns": 1682,
     "levels": [50, 64]
   },
   "smokie-cryst": {
     "prose": [
-      "is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed,  can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages."
+      "Smokie Cryst is naturally passive and will attempt to flee immediately upon spotting a player rather than engaging in combat. It often prioritizes escape over confrontation and may cower briefly when first attacked. If pursued or harmed, Smokie Cryst can shift from evasive behavior to active aggression, defending itself against the player. Once provoked, it will engage in combat and remain hostile until defeated or the player disengages."
     ],
     "eggTemperature": "Cool",
-    "spawns": 16,
+    "spawns": 8,
     "levels": [62, 62]
   },
   "omascul": {
@@ -4915,7 +4913,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 3368,
+    "spawns": 1684,
     "levels": [50, 65]
   },
   "whalaska": {
@@ -4942,8 +4940,8 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 389,
-    "treeSpawns": 42,
+    "spawns": 329,
+    "treeSpawns": 21,
     "levels": [50, 80]
   },
   "whalaska-ignis": {
@@ -4963,7 +4961,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 502,
+    "treeSpawns": 251,
     "levels": [71, 80]
   },
   "verdash": {
@@ -4985,7 +4983,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 166,
+    "spawns": 83,
     "levels": [52, 52]
   },
   "splatterina": {
@@ -5023,7 +5021,7 @@
     ],
     "eggTemperature": "Cool",
     "spawns": 787,
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [56, 80]
   },
   "gildane": {
@@ -5074,7 +5072,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 708,
+    "spawns": 354,
     "levels": [53, 63]
   },
   "dogen": {
@@ -5101,7 +5099,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 104,
+    "spawns": 52,
     "levels": [53, 53]
   },
   "bulldosu": {
@@ -5110,7 +5108,7 @@
     ],
     "regions": ["Dancing Sakura Shrine"],
     "eggTemperature": "Hot",
-    "spawns": 104,
+    "spawns": 52,
     "levels": [53, 53]
   },
   "celesdir": {
@@ -5133,31 +5131,31 @@
     "bosses": [
       {
         "variant": "Alpha",
+        "location": "Sealed Sanctum",
+        "level": 79,
+        "x": -60,
+        "y": 778,
+        "map": "tree",
+        "markerId": "alpha/celesdir/-60,778"
+      },
+      {
+        "variant": "Alpha",
         "location": "Crystalized Ancient Tree",
         "level": 65,
         "x": -965,
         "y": -1172,
         "map": "world",
         "markerId": "alpha/celesdir/-965,-1172"
-      },
-      {
-        "variant": "Alpha",
-        "location": "Isle of the Glacial Core",
-        "level": 79,
-        "x": -60,
-        "y": 778,
-        "map": "world",
-        "markerId": "alpha/celesdir/-60,778"
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 3350,
-    "treeSpawns": 42,
+    "spawns": 1675,
+    "treeSpawns": 21,
     "levels": [54, 80]
   },
   "celesdir-noct": {
     "prose": [
-      "is peaceful and shows no interest in engaging the player, remaining non-hostile unless directly attacked. It will not initiate combat under any circumstances and only retaliates if provoked. Its Alpha variant is Warlike."
+      "Celesdir Noct is peaceful and shows no interest in engaging the player, remaining non-hostile unless directly attacked. It will not initiate combat under any circumstances and only retaliates if provoked. Its Alpha variant is Warlike."
     ],
     "regions": ["Gilded City"],
     "bosses": [
@@ -5191,7 +5189,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "knocklem": {
@@ -5212,8 +5210,8 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 24,
-    "treeSpawns": 86,
+    "spawns": 12,
+    "treeSpawns": 43,
     "levels": [55, 80]
   },
   "knocklem-ignis": {
@@ -5222,8 +5220,8 @@
       "It is found in the Bicornis Islet."
     ],
     "eggTemperature": "Hot",
-    "spawns": 72,
-    "treeSpawns": 44,
+    "spawns": 36,
+    "treeSpawns": 22,
     "levels": [65, 71]
   },
   "silvegis": {
@@ -5244,7 +5242,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "azurmane": {
@@ -5265,8 +5263,8 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 224,
-    "treeSpawns": 42,
+    "spawns": 112,
+    "treeSpawns": 21,
     "levels": [63, 80]
   },
   "valentail": {
@@ -5281,7 +5279,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 64,
+    "spawns": 32,
     "levels": [64, 64]
   },
   "snock": {
@@ -5307,17 +5305,16 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 66,
+    "spawns": 33,
     "levels": [64, 64]
   },
   "snock-terra": {
     "prose": [
-      "is peaceful and shows no interest in engaging the player, remaining non-hostile unless directly attacked. It will not initiate combat under any circumstances and only retaliates if provoked.",
-      "Snock Terra is found at the Dusty Ravine in the World Tree.",
-      "<!-- Dungeon section: Uncomment this section only if the Pal can be found in a dungeon. If you do, make sure to delete the explanation arrows (<=) and text.\nUse the first list item if the Pal spawns as a regular encounter and/or the second list item if the Pal can spawn as one of the Alpha Pals at the end of the dungeon."
+      "Snock Terra is peaceful and shows no interest in engaging the player, remaining non-hostile unless directly attacked. It will not initiate combat under any circumstances and only retaliates if provoked.",
+      "Snock Terra is found at the Dusty Ravine in the World Tree."
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 66,
+    "treeSpawns": 33,
     "levels": [74, 74]
   },
   "souffline": {
@@ -5333,7 +5330,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 108,
+    "spawns": 54,
     "levels": [64, 64]
   },
   "lapiron": {
@@ -5349,7 +5346,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "spawns": 76,
+    "spawns": 38,
     "levels": [65, 65]
   },
   "hoodle": {
@@ -5365,7 +5362,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 155,
+    "spawns": 117,
     "levels": [65, 65]
   },
   "slowatt": {
@@ -5385,7 +5382,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 84,
+    "spawns": 42,
     "levels": [65, 65]
   },
   "bakemi": {
@@ -5395,7 +5392,7 @@
     ],
     "regions": ["Sunreach"],
     "eggTemperature": "Cool",
-    "spawns": 155,
+    "spawns": 117,
     "levels": [65, 65]
   },
   "solmora": {
@@ -5404,7 +5401,7 @@
     ],
     "regions": ["Sunreach"],
     "eggTemperature": "Cool",
-    "spawns": 196,
+    "spawns": 98,
     "levels": [66, 66]
   },
   "solmora-lux": {
@@ -5413,8 +5410,8 @@
       "It is found at various spots on Sunreach and the World Tree, but mostly in the Gilded City."
     ],
     "eggTemperature": "Cool",
-    "spawns": 160,
-    "treeSpawns": 576,
+    "spawns": 80,
+    "treeSpawns": 288,
     "levels": [76, 76]
   },
   "lapure": {
@@ -5430,7 +5427,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 60,
+    "spawns": 30,
     "levels": [65, 72]
   },
   "eidrolon": {
@@ -5456,7 +5453,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "eidrolon-ignis": {
@@ -5465,7 +5462,7 @@
       "It is found exclusively in the Corroded Hollow."
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 52,
+    "treeSpawns": 26,
     "levels": [75, 75]
   },
   "dynamoff": {
@@ -5492,7 +5489,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 54,
+    "spawns": 27,
     "levels": [66, 70]
   },
   "tropicaw": {
@@ -5508,7 +5505,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "spawns": 100,
+    "spawns": 50,
     "levels": [66, 66]
   },
   "flaracle": {
@@ -5529,7 +5526,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 94,
+    "treeSpawns": 47,
     "levels": [75, 80]
   },
   "ophydia": {
@@ -5550,7 +5547,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "dupin": {
@@ -5561,8 +5558,8 @@
     ],
     "regions": ["Windswept Hills"],
     "eggTemperature": "Hot",
-    "spawns": 42,
-    "treeSpawns": 126,
+    "spawns": 21,
+    "treeSpawns": 63,
     "levels": [55, 72]
   },
   "roujay": {
@@ -5570,7 +5567,7 @@
       "Roujay can be found at the Lacrymal Shoal, Dusty Ravine, Corroded Hollow, and Remnant Riverside. It is not interested towards the player and only attacks upon being provoked."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 160,
+    "treeSpawns": 80,
     "levels": [74, 76]
   },
   "venusa": {
@@ -5579,7 +5576,7 @@
       "It is found at the Corroded Hollow in the World Tree."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 52,
+    "treeSpawns": 26,
     "levels": [75, 75]
   },
   "mycora": {
@@ -5598,7 +5595,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 84,
+    "treeSpawns": 42,
     "levels": [75, 75]
   },
   "loomen": {
@@ -5607,7 +5604,7 @@
       "It is found in the Spore Cloister."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 84,
+    "treeSpawns": 42,
     "levels": [75, 75]
   },
   "wistella": {
@@ -5629,7 +5626,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 80,
+    "treeSpawns": 40,
     "levels": [76, 76]
   },
   "solenne": {
@@ -5638,7 +5635,7 @@
       "It is found at the Lacrymal Shoal in the World Tree."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 94,
+    "treeSpawns": 47,
     "levels": [76, 76]
   },
   "renjishi": {
@@ -5658,7 +5655,7 @@
       }
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 42,
+    "treeSpawns": 21,
     "levels": [80, 80]
   },
   "aegidron": {
@@ -5697,7 +5694,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 122,
+    "treeSpawns": 61,
     "levels": [70, 80]
   },
   "lyleen": {
@@ -5718,7 +5715,7 @@
       }
     ],
     "eggTemperature": "Warm",
-    "treeSpawns": 126,
+    "treeSpawns": 63,
     "levels": [75, 80]
   },
   "lyleen-noct": {
@@ -5735,7 +5732,7 @@
       }
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 126,
+    "treeSpawns": 63,
     "levels": [75, 80]
   },
   "orserk": {
@@ -5745,7 +5742,7 @@
       "World Tree: Orserk can be found throughout the Dusty Ravine, spawning in groups of 2 to 3 individuals."
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 108,
+    "treeSpawns": 54,
     "levels": [74, 80]
   },
   "faleris": {
@@ -5754,7 +5751,7 @@
       "Faleris can be found at the Lacrymal Shoal in the World Tree."
     ],
     "eggTemperature": "Hot",
-    "treeSpawns": 136,
+    "treeSpawns": 68,
     "levels": [76, 80]
   },
   "faleris-aqua": {
@@ -5774,16 +5771,6 @@
         "markerId": "alpha/faleris-aqua/-1306,-1620"
       },
       {
-        "variant": "Alpha",
-        "location": "Deserted Ash Plateau",
-        "level": 66,
-        "x": -1306,
-        "y": -1320,
-        "map": "world",
-        "markerId": "alpha/faleris-aqua/-1306,-1320",
-        "note": "Position from the wiki"
-      },
-      {
         "variant": "Predator",
         "location": "Foot of the Astral Mountains",
         "level": null,
@@ -5800,15 +5787,15 @@
       }
     ],
     "eggTemperature": "Cool",
-    "spawns": 300,
-    "treeSpawns": 136,
+    "spawns": 150,
+    "treeSpawns": 68,
     "levels": [65, 80]
   },
   "shadowbeak": {
     "regions": ["No. 3 Wildlife Sanctuary"],
     "eggTemperature": "Cool",
-    "spawns": 22,
-    "treeSpawns": 42,
+    "spawns": 11,
+    "treeSpawns": 21,
     "levels": [50, 80]
   },
   "selyne": {
@@ -5818,7 +5805,7 @@
       "Selyne can also be found at the Gilded City in the World Tree."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 122,
+    "treeSpawns": 61,
     "levels": [76, 80]
   },
   "bastigor": {
@@ -5827,12 +5814,12 @@
       "Bastigor can only be found at the Boreal Summit in the World Tree."
     ],
     "eggTemperature": "Cool",
-    "treeSpawns": 180,
+    "treeSpawns": 90,
     "levels": [75, 80]
   },
   "shaolong": {
     "eggTemperature": "Hot",
-    "treeSpawns": 126,
+    "treeSpawns": 63,
     "levels": [76, 76]
   },
   "silvance": {

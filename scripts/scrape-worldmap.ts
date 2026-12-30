@@ -4,7 +4,7 @@
 // map pictures come from the wiki on wiki.gg, which is where they are published.
 // Writes src/data/worldmap.json and public/map.
 // Run with `npm run scrape:worldmap` (needs src/data/pals.json).
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import {
@@ -21,13 +21,15 @@ import {
   api,
   cargo,
   decodeEntities,
+  notFewer,
   readJson,
   root,
   slug,
   stripMarkup,
-  UA,
+  tryFetch,
   wikitext,
 } from './wiki.ts';
+import { skipImages, wanted } from './images.ts';
 import type { Pal } from '../src/types.ts';
 import type { MapMarker } from '../src/Utils/worldmap.ts';
 
@@ -38,13 +40,7 @@ await mkdir(mapDir, { recursive: true });
 
 // ---- images
 async function download(name: string, file: string) {
-  if (
-    await access(file).then(
-      () => true,
-      () => false
-    )
-  )
-    return;
+  if (!(await wanted(file))) return;
   const json = await api({
     action: 'query',
     titles: `File:${name}`,
@@ -53,15 +49,18 @@ async function download(name: string, file: string) {
   });
   const url = Object.values(json.query.pages)[0].imageinfo?.[0]?.url;
   if (!url) throw new Error(`No image for ${name}`);
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  const res = await tryFetch(url);
   if (!res.ok) throw new Error(`Download of ${name} failed: ${res.status}`);
   await writeFile(file, Buffer.from(await res.arrayBuffer()));
 }
-await download('World_Map.webp', path.join(mapDir, 'world.webp'));
-await download('Tree_Map.webp', path.join(mapDir, 'tree.webp'));
+if (!skipImages) {
+  await download('World_Map.webp', path.join(mapDir, 'world.webp'));
+  await download('Tree_Map.webp', path.join(mapDir, 'tree.webp'));
+}
 // small versions load first; the full ones only when someone zooms in
 for (const name of ['world', 'tree']) {
   const small = path.join(mapDir, `${name}-2048.webp`);
+  if (skipImages || !(await wanted(small))) continue;
   await sharp(path.join(mapDir, `${name}.webp`))
     .resize(2048)
     .webp({ quality: 78 })
@@ -133,6 +132,18 @@ function add(
 ) {
   if (!e.pos) return;
   const p = place(e.pos);
+  // the site lists each bounty target twice
+  if (
+    markers.some(
+      (m) =>
+        m.layer === layer &&
+        m.map === p.map &&
+        m.x === p.x &&
+        m.y === p.y &&
+        m.name === extra.name
+    )
+  )
+    return;
   markers.push({
     layer,
     ...p,
@@ -141,6 +152,16 @@ function add(
     ...extra,
   });
 }
+
+/** Whose camp it is, from the game's internal name for it */
+const CAMPS: [RegExp, string][] = [
+  [/^Believer/, 'Free Pal Alliance camp'],
+  [/^FireCult/, 'Eternal Pyre camp'],
+  [/^Hunter_SeaBase/, 'Syndicate sea base'],
+  [/^Hunter/, 'Syndicate camp'],
+  [/^Ninja/, 'Moonflower camp'],
+  [/^Scientist/, 'PAL Genetic Research Unit camp'],
+];
 
 for (const e of entries) {
   const name = clean(e.item);
@@ -169,8 +190,12 @@ for (const e of entries) {
     e.type === 'Black Marketeer'
   )
     add('merchant', e, { name: e.type, level: undefined });
-  else if (e.type === 'Dungeon') add('dungeon', e, { name });
-  else if (e.type === 'Enemy Camp') add('camp', e, { name });
+  else if (e.type === 'Dungeon')
+    add('dungeon', e, { name: /\w/.test(name) ? name : 'Dungeon' });
+  else if (e.type === 'Enemy Camp')
+    add('camp', e, {
+      name: CAMPS.find(([re]) => re.test(name))?.[1] ?? 'Enemy camp',
+    });
 }
 for (const r of regionRows) {
   if (!r.id?.startsWith('REGION_Oilrig') || !r.ipos) continue;
@@ -196,6 +221,7 @@ const wikiAlphas = await cargo(
 );
 const near = (m: NewMarker, x: number, y: number) =>
   Math.abs(m.x - x) <= 8 && Math.abs(m.y - y) <= 8;
+const treeRegions = new Set(treeStatues.map((t) => t.name));
 let fromPages = 0;
 let fromWiki = 0;
 for (const pal of pals) {
@@ -211,6 +237,8 @@ for (const pal of pals) {
       /^boss_/i.test(td.eq(0).find('[data-pal-id]').attr('data-pal-id') ?? '')
     );
   if (!rows.length) continue;
+  const levelOf = (td: (typeof rows)[number]) =>
+    num(tidy(td.eq(1).text()).split(/[–-]/)[0]) ?? undefined;
   const own = () =>
     markers.filter((m) => m.layer === 'alpha' && m.pal === pal.id);
   for (const td of rows) {
@@ -220,30 +248,36 @@ for (const pal of pals) {
     const x = Number(c[1]),
       y = Number(c[2]);
     if (own().some((m) => near(m, x, y))) continue;
+    const map = treeRegions.has(tidy(where.slice(0, c.index)))
+      ? 'tree'
+      : 'world';
     markers.push({
       layer: 'alpha',
-      map: 'world',
+      map,
       name: pal.name,
       pal: pal.id,
       x,
       y,
-      level: num(tidy(td.eq(1).text()).split(/[–-]/)[0]) ?? undefined,
-      region: regionAt('world', x, y),
+      level: levelOf(td),
+      region: regionAt(map, x, y),
     });
     fromPages++;
   }
   // Field-boss spawners the page lists without a position: the game's own ids
   // (with a map link) or a World Tree region. Dungeon and Sealed Realm bosses
   // also appear without one, and are left out.
-  const treeRegions = new Set(treeStatues.map((t) => t.name));
-  let unplaced = rows.filter((td) => {
-    const where = tidy(td.eq(3).text());
-    if (/-?\d+,\s*-?\d+$/.test(where)) return false;
-    return tidy(td.eq(2).text()) === 'Map' || treeRegions.has(where);
-  }).length;
+  const unplaced = rows
+    .filter((td) => {
+      const where = tidy(td.eq(3).text());
+      if (/-?\d+,\s*-?\d+$/.test(where)) return false;
+      return tidy(td.eq(2).text()) === 'Map' || treeRegions.has(where);
+    })
+    .map(levelOf);
   for (const r of wikiAlphas) {
-    if (unplaced <= 0) break;
     if (decodeEntities(r.entityName) !== pal.name) continue;
+    // the wiki also has bosses that have since moved, at their old level
+    const level = num(r.level) ?? undefined;
+    if (!unplaced.includes(level)) continue;
     const c = r.coords?.match(/(-?[\d.]+)\s*,\s*(-?[\d.]+)/);
     if (!c) continue;
     const x = Math.round(Number(c[1])),
@@ -261,12 +295,12 @@ for (const pal of pals) {
       pal: pal.id,
       x,
       y,
-      level: num(r.level) ?? undefined,
+      level,
       region: regionAt(onTree ? 'tree' : 'world', x, y),
       note: 'Position from the wiki',
     });
     fromWiki++;
-    unplaced--;
+    unplaced.splice(unplaced.indexOf(level), 1);
   }
 }
 console.log(
@@ -320,8 +354,12 @@ const unknownPals = markers.filter(
   (m) => (m.layer === 'alpha' || m.layer === 'predator') && !m.pal
 );
 for (const m of unknownPals) console.log('  no such Pal:', m.layer, m.name);
-if (markers.length < 300 || (counts.get('world/alpha') ?? 0) < 60)
-  throw new Error('Far fewer markers than expected; paldb.cc may have changed');
+await notFewer(
+  'markers',
+  markers.length,
+  'src/data/worldmap.json',
+  (d: { markers: unknown[] }) => d.markers.length
+);
 
 // ---- the landmass on the World Tree picture, so the map opens framed on it
 const N = 1024;

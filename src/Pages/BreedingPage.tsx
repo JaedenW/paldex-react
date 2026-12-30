@@ -311,9 +311,7 @@ function FindParents({
           <PalPicker
             label="Pal you want"
             value={child?.id ?? ''}
-            onChange={(id) =>
-              patch({ c: id || undefined, with: undefined, how: undefined })
-            }
+            onChange={(id) => patch({ c: id || undefined, how: undefined })}
           />
           <PalPicker
             label="Must include (optional)"
@@ -331,11 +329,11 @@ function FindParents({
         <CannotBreed pal={child} />
       ) : (
         <Panel
-          title={`${shown.length} pair${shown.length === 1 ? '' : 's'} make ${child.name}`}
+          title={`${shown.length} ${shown.length === 1 ? 'pair makes' : 'pairs make'} ${child.name}`}
         >
           <div className="mb-4">
             <MethodChips
-              pairs={all}
+              pairs={filterPairs(all, { palId: withPal?.id })}
               value={how}
               onChange={(m) => patch({ how: m || undefined })}
             />

@@ -40,6 +40,16 @@ export default function TraitPicker({
     () => new Map(options.map((o) => [o.id, o])),
     [options]
   );
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  /** Once the chips have changed: on to the one at this place, or the search box */
+  const focusChip = (i: number) =>
+    requestAnimationFrame(() => {
+      const chips = wrapRef.current?.querySelectorAll('button') ?? [];
+      (
+        chips[Math.min(i, chips.length - 1)] ??
+        wrapRef.current?.querySelector('input')
+      )?.focus();
+    });
   const full = max !== undefined && selected.length >= max;
 
   const suggest = React.useCallback(
@@ -66,7 +76,7 @@ export default function TraitPicker({
   );
 
   return (
-    <div>
+    <div ref={wrapRef}>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
         <SectionLabel>{label}</SectionLabel>
         {max !== undefined && (
@@ -80,7 +90,11 @@ export default function TraitPicker({
         placeholder={full ? `Up to ${max} chosen` : placeholder}
         disabled={full}
         suggest={suggest}
-        onPick={(o) => onChange([...selected, o.id])}
+        onPick={(o) => {
+          onChange([...selected, o.id]);
+          // the search box is switched off now, so it can't keep the focus
+          if (selected.length + 1 === max) focusChip(selected.length);
+        }}
         keyOf={(o) => o.id}
         render={(o) => (
           <span className="block">
@@ -100,7 +114,7 @@ export default function TraitPicker({
       />
       {selected.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-1.5">
-          {selected.map((id) => {
+          {selected.map((id, i) => {
             const o = byId.get(id);
             return (
               <li key={id}>
@@ -115,7 +129,10 @@ export default function TraitPicker({
                   <button
                     type="button"
                     aria-label={`Remove ${o?.name ?? id}`}
-                    onClick={() => onChange(selected.filter((x) => x !== id))}
+                    onClick={() => {
+                      onChange(selected.filter((x) => x !== id));
+                      focusChip(i);
+                    }}
                     className="flex size-6 items-center justify-center rounded-full hover:bg-black/10 pointer-coarse:size-8"
                   >
                     ×

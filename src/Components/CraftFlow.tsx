@@ -339,7 +339,8 @@ export default function CraftFlow({
         </span>
       </p>
 
-      <div className="-mx-1 overflow-x-auto px-1 pb-2">
+      {/* scrolls sideways only as columns, with room under them for an open menu */}
+      <div className="-mx-1 px-1 pb-2 lg:overflow-x-auto lg:has-[[aria-expanded=true]]:pb-64">
         <div
           ref={innerRef}
           className="relative flex flex-col gap-5 lg:min-w-max lg:flex-row lg:gap-12 lg:p-1"
@@ -382,7 +383,7 @@ export default function CraftFlow({
           {layout.columns.map((col, i) => (
             <section
               key={i}
-              className="relative z-10 pl-11 lg:w-56 lg:shrink-0 lg:pl-0"
+              className="relative z-10 pl-11 has-[[aria-expanded=true]]:z-20 lg:w-56 lg:shrink-0 lg:pl-0"
               aria-label={
                 i === 0
                   ? 'Raw materials'
@@ -426,6 +427,19 @@ export default function CraftFlow({
                   };
                   const step = node.step;
                   const into = goesInto.get(node.id);
+                  const recipePicker = step && step.variants.length > 1 && (
+                    <Select
+                      label={`Recipe for ${node.id}`}
+                      value={String(step.variantIndex)}
+                      onChange={(v) => onChoose(node.id, Number(v))}
+                      options={step.variants.map((v, k) => ({
+                        value: String(k),
+                        label: recipeSummary(v.recipe),
+                      }))}
+                      className="mt-2"
+                      triggerClassName="h-9 w-full text-xs"
+                    />
+                  );
                   return (
                     <li key={node.id}>
                       {node.kind === 'raw' ? (
@@ -498,7 +512,7 @@ export default function CraftFlow({
                               <span className="text-xs text-white/70">
                                 {step && step.stations.length > 0 ? (
                                   <>
-                                    craft {step.batches}× at{' '}
+                                    craft {formatNumber(step.batches)}× at{' '}
                                     {step.stations.map((s, k) => (
                                       <React.Fragment key={s}>
                                         {k > 0 && ' or '}
@@ -509,11 +523,11 @@ export default function CraftFlow({
                                     ))}
                                   </>
                                 ) : (
-                                  step && `craft ${step.batches}×`
+                                  step && `craft ${formatNumber(step.batches)}×`
                                 )}
                                 {step &&
                                   step.recipe.qty > 1 &&
-                                  ` · makes ${step.made}`}
+                                  ` · makes ${formatNumber(step.made)}`}
                               </span>
                             </span>
                             <span className="font-display text-3xl leading-none font-bold text-pw-sun">
@@ -526,6 +540,9 @@ export default function CraftFlow({
                               edges={layout.edges}
                               stageOf={stageOf}
                             />
+                          )}
+                          {recipePicker && (
+                            <div className="text-pw-ink">{recipePicker}</div>
                           )}
                         </div>
                       ) : (
@@ -547,10 +564,10 @@ export default function CraftFlow({
                                 className="block truncate font-semibold pointer-coarse:py-1"
                               />
                               <span className="text-xs text-pw-muted">
-                                craft {step?.batches}×
+                                craft {formatNumber(step?.batches)}×
                                 {step &&
                                   step.recipe.qty > 1 &&
-                                  ` · makes ${step.made}, need ${step.needed}`}
+                                  ` · makes ${formatNumber(step.made)}, need ${formatNumber(step.needed)}`}
                               </span>
                             </span>
                             <span className="font-display text-2xl leading-none font-bold">
@@ -580,19 +597,7 @@ export default function CraftFlow({
                               → goes into {into.join(', ')}
                             </p>
                           )}
-                          {step && step.variants.length > 1 && (
-                            <Select
-                              label={`Recipe for ${node.id}`}
-                              value={String(step.variantIndex)}
-                              onChange={(v) => onChoose(node.id, Number(v))}
-                              options={step.variants.map((v, k) => ({
-                                value: String(k),
-                                label: recipeSummary(v.recipe),
-                              }))}
-                              className="mt-2"
-                              triggerClassName="h-9 w-full text-xs"
-                            />
-                          )}
+                          {recipePicker}
                         </div>
                       )}
                     </li>

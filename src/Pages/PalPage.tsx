@@ -69,17 +69,24 @@ const STAT_MAX = {
   workSpeed: maxStat('workSpeed'),
 };
 
+const times = (n: number | null) =>
+  n == null ? '–' : `${formatNumber(n, 2)}×`;
+
 export default function PalPage() {
   const { id } = useParams();
   const pal = palById.get(id ?? '');
   const navigate = useNavigate();
   const { search } = useLocation();
-  const [tab, setTab] = useQueryState('tab', 'overview');
-  useDocumentTitle(pal?.name);
+  const [tab, setTab] = useQueryState(
+    'tab',
+    'overview',
+    TABS.map((t) => t.id)
+  );
+  useDocumentTitle(pal?.name ?? 'Not found');
 
   const index = pal ? ordered.indexOf(pal) : -1;
   const prev = ordered[index - 1],
-    next = ordered[index + 1];
+    next = pal && ordered[index + 1];
 
   // ← → move between neighbouring Pals
   React.useEffect(() => {
@@ -90,6 +97,7 @@ export default function PalPage() {
         (e.target as HTMLElement).closest(
           'input, select, textarea, [contenteditable], [role="dialog"]'
         ) ||
+        e.shiftKey ||
         e.metaKey ||
         e.ctrlKey ||
         e.altKey // Alt+arrow is the browser's back and forward
@@ -232,12 +240,12 @@ export default function PalPage() {
           pal.breeding.never ? (
             <NoBreeding pal={pal} />
           ) : (
-            <BreedingTab pal={pal} />
+            <BreedingTab key={pal.id} pal={pal} />
           )
         ) : tab === 'drops' ? (
           <DropsTab pal={pal} />
         ) : (
-          <OverviewTab pal={pal} />
+          <OverviewTab key={pal.id} pal={pal} />
         )}
       </div>
     </Page>
@@ -327,11 +335,9 @@ function OverviewTab({ pal }: { pal: Pal }) {
             <Stat label="Ride sprint">{formatNumber(stats.rideSprint)}</Stat>
             <Stat label="Swim">{formatNumber(stats.swim)}</Stat>
             <Stat label="Transport">{formatNumber(stats.transport)}</Stat>
-            <Stat label="Capture rate">
-              {formatNumber(stats.captureRate, 2)}×
-            </Stat>
+            <Stat label="Capture rate">{times(stats.captureRate)}</Stat>
             <Stat label="Food">{pal.hunger ?? '–'}</Stat>
-            <Stat label="EXP ratio">{formatNumber(stats.expRatio, 2)}×</Stat>
+            <Stat label="EXP ratio">{times(stats.expRatio)}</Stat>
           </dl>
         </Panel>
 
@@ -413,7 +419,9 @@ function SkillsTab({ pal }: { pal: Pal }) {
           <ul className="grid-fluid [--min:17rem]">
             {pal.activeSkills.map((s) => {
               const info = skillByName.get(s.name);
-              const colour = info ? elementColours[info.element] : undefined;
+              const colour = info?.element
+                ? elementColours[info.element]
+                : undefined;
               const body = (
                 <>
                   {colour && (
@@ -478,19 +486,32 @@ function SkillsTab({ pal }: { pal: Pal }) {
           <p className="text-pw-muted">This Pal has no fixed passive skills.</p>
         ) : (
           <ul className="grid-fluid [--min:17rem]">
-            {pal.passiveSkills.map((name) => (
-              <li key={name}>
-                <Link
-                  to={`/passives#${passiveByName.get(name)?.id ?? ''}`}
-                  className="flex h-full card-link flex-col gap-1 card bg-pw-cream/40 p-4"
-                >
+            {pal.passiveSkills.map((name) => {
+              const info = passiveByName.get(name);
+              const body = (
+                <>
                   <span className="font-display text-xl font-bold">{name}</span>
                   <span className="text-sm text-pw-muted">
-                    {passiveByName.get(name)?.description}
+                    {info?.description ?? 'Its effect isn’t listed.'}
                   </span>
-                </Link>
-              </li>
-            ))}
+                </>
+              );
+              const cls = 'flex h-full flex-col gap-1 card bg-pw-cream/40 p-4';
+              return (
+                <li key={name}>
+                  {info ? (
+                    <Link
+                      to={`/passives#${info.id}`}
+                      className={cn(cls, 'card-link')}
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className={cls}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </Panel>
@@ -525,7 +546,9 @@ function BreedingTab({ pal }: { pal: Pal }) {
           <Stat label="Breeding rank">{pal.breeding.rank}</Stat>
           <Stat label="Egg">{pal.breeding.egg || '–'}</Stat>
           <Stat label="Male chance">
-            {pal.breeding.maleProbability ?? '–'}%
+            {pal.breeding.maleProbability == null
+              ? '–'
+              : `${pal.breeding.maleProbability}%`}
           </Stat>
         </dl>
         <p className="mt-4 text-sm text-pw-muted">
@@ -551,7 +574,11 @@ function BreedingTab({ pal }: { pal: Pal }) {
               onChange={setText}
               placeholder="Filter by a parent’s name"
             />
-            <MethodChips pairs={parents} value={how} onChange={setHow} />
+            <MethodChips
+              pairs={filterPairs(parents, { text })}
+              value={how}
+              onChange={setHow}
+            />
           </div>
           <ParentPairList pairs={shown} resetKey={`${pal.id}|${text}|${how}`} />
         </>
@@ -566,7 +593,9 @@ function DropList({ drops }: { drops: Drop[] }) {
   return (
     <ul className="grid-fluid [--min:9rem]">
       {drops.map((d) => (
-        <li key={`${d.item}${d.minLevel ?? ''}${d.worldTree ?? ''}`}>
+        <li
+          key={`${d.item}${d.minLevel ?? ''}${d.worldTree ?? ''}${d.firstDefeat ?? ''}`}
+        >
           <Tile
             to={
               linkableDrops.has(d.item) ? `/item/${slugify(d.item)}` : undefined

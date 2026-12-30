@@ -103,7 +103,11 @@ export default function PalMap({
     [here, pal.id]
   );
 
+  // once the reader has moved the map or picked a place, it stays where it is
+  const moved = React.useRef(false);
+
   const changeMap = (id: MapId) => {
+    moved.current = false;
     setMapId(id);
     setSelectedId(undefined);
     setPin(undefined);
@@ -111,6 +115,7 @@ export default function PalMap({
 
   // frame everything of this Pal's on the map that's showing
   React.useEffect(() => {
+    if (moved.current) return;
     const points = own
       .filter((m) => m.map === mapId)
       .map((m): [number, number] => [m.x, m.y]);
@@ -127,6 +132,7 @@ export default function PalMap({
       return;
     }
     handled.current = focus.key;
+    moved.current = true;
     setSelectedId(focus.markerId);
     setPin(focus.markerId ? undefined : [focus.x, focus.y]);
     mapRef.current?.flyTo(focus.x, focus.y, flySpan(MAPS[focus.map]));
@@ -148,6 +154,10 @@ export default function PalMap({
       */}
       <div
         ref={wrapRef}
+        onClick={() => (moved.current = true)}
+        onKeyDown={(e) => {
+          if (e.defaultPrevented) moved.current = true; // a key the map used
+        }}
         className="relative -mx-4 aspect-[4/5] max-h-[calc(100svh-12rem)] min-h-72 w-[calc(100%+2rem)] scroll-mt-32 overflow-hidden sm:mx-0 sm:aspect-[4/3] sm:w-full sm:rounded-xl lg:max-h-[calc(100svh-9rem)]"
       >
         <WorldMap
@@ -219,6 +229,7 @@ export default function PalMap({
 
       {selected && (
         <MarkerCard
+          key={selected.id}
           marker={selected}
           mainMapHref={mainMapLink(pal, info, selected)}
           onClose={() => setSelectedId(undefined)}

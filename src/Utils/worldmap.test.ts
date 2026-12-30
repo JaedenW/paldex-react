@@ -120,9 +120,9 @@ describe('nearestMarker', () => {
 describe('address helpers', () => {
   it('round-trips a view', () => {
     expect(parseAt(formatAt({ cx: -123.4, cy: 56.6, span: 800.2 }))).toEqual({
-      cx: -123,
-      cy: 57,
-      span: 800,
+      cx: -123.4,
+      cy: 56.6,
+      span: 800.2,
     });
   });
 

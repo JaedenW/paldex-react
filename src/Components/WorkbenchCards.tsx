@@ -3,6 +3,7 @@ import ItemIcon from './ItemIcon';
 import { Panel } from './ui';
 import { buildingByName, itemByName, techByName } from '../data/gear';
 import type { CraftPlan } from '../Utils/crafting';
+import { formatNumber } from '../Utils/text';
 import { cn } from '../Utils/cn';
 
 interface Bench {
@@ -10,6 +11,7 @@ interface Bench {
   /** Player level that unlocks it, when known */
   level?: number;
   tech?: string;
+  techId?: string;
   id?: string;
   kind?: string;
 }
@@ -22,6 +24,7 @@ function benchOf(name: string): Bench {
     id: b?.id,
     level: tech?.level,
     tech: tech?.name,
+    techId: tech?.id,
     kind: [b?.type, b?.subtype].filter(Boolean).join(' · ') || undefined,
   };
 }
@@ -132,7 +135,7 @@ export default function WorkbenchCards({ plan }: { plan: CraftPlan }) {
                       )}
                       <span className="font-medium">{s.product}</span>
                       <span className="text-xs text-pw-muted">
-                        {s.batches}×
+                        {formatNumber(s.batches)}×
                       </span>
                     </li>
                   );
@@ -183,7 +186,7 @@ export default function WorkbenchCards({ plan }: { plan: CraftPlan }) {
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-2 text-sm">
                 {main.tech && (
                   <Link
-                    to={`/technology?q=${encodeURIComponent(main.tech)}`}
+                    to={`/technology#${main.techId}`}
                     className="tap font-semibold text-pw-link hover:underline"
                   >
                     Unlock: {main.tech}

@@ -41047,14 +41047,8 @@
         "max": 1
       },
       {
-        "item": "Incarnation of the Eternal Flame Blazamut Ryu",
+        "item": "Huge Dragon Egg",
         "chance": 10,
-        "min": 1,
-        "max": 1
-      },
-      {
-        "item": "Blazamut Ryu",
-        "chance": 90,
         "min": 1,
         "max": 1
       }
@@ -58795,14 +58789,8 @@
         "max": 1
       },
       {
-        "item": "Eclipsed Siren Bellanoir",
+        "item": "Huge Dark Egg",
         "chance": 10,
-        "min": 1,
-        "max": 1
-      },
-      {
-        "item": "Bellanoir",
-        "chance": 90,
         "min": 1,
         "max": 1
       }
@@ -59011,14 +58999,8 @@
         "max": 1
       },
       {
-        "item": "Twilight Siren Bellanoir Libero",
+        "item": "Huge Dark Egg",
         "chance": 10,
-        "min": 1,
-        "max": 1
-      },
-      {
-        "item": "Bellanoir Libero",
-        "chance": 90,
         "min": 1,
         "max": 1
       }

@@ -56,7 +56,7 @@ export default function LongList<T>({
     step,
     `${resetKey}|${query}`
   );
-  const showFilter = !!text && items.length > filterFrom;
+  const showFilter = !!text && (items.length > filterFrom || !!q);
 
   return (
     <div className={className}>

@@ -31,9 +31,22 @@ export default class ErrorBoundary extends React.Component<
       <div className="mx-auto max-w-xl px-4 py-12">
         <EmptyState title="Something went wrong">
           <p>{this.state.error.message}</p>
-          <Link to="/paldex" className={buttonClass('primary', 'mt-4')}>
-            Back to the Paldex
-          </Link>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className={buttonClass('primary')}
+            >
+              Reload the page
+            </button>
+            <Link
+              to="/paldex"
+              onClick={() => this.setState({ error: null })}
+              className={buttonClass('secondary')}
+            >
+              Back to the Paldex
+            </Link>
+          </div>
         </EmptyState>
       </div>
     );

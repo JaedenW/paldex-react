@@ -103,7 +103,8 @@ describe('planCrafting', () => {
       ['B', [recipe('B', [['A', 1]])]],
     ]);
     const plan = planCrafting('A', 1, { recipesOf: (n) => loop.get(n) ?? [] });
-    expect(plan.steps.length).toBeGreaterThan(0);
+    expect(plan.steps.map((s) => s.product)).toEqual(['B', 'A']);
+    expect(plan.raw).toEqual([{ name: 'A', qty: 1 }]); // needed to start the loop
   });
 
   it('uses the way to make something that the caller chooses', () => {

@@ -37,7 +37,7 @@ const GEAR_COLUMNS: { key: keyof GearStats; label: string }[] = [
 export default function ItemPage() {
   const { id } = useParams();
   const item = itemById.get(id ?? '');
-  useDocumentTitle(item?.name);
+  useDocumentTitle(item?.name ?? 'Not found');
   if (!item) return <NotFoundPage />;
   // keyed, so filters don't carry over from one item to the next
   return <ItemDetail key={item.id} item={item} />;
@@ -113,15 +113,15 @@ function ItemDetail({ item }: { item: Item }) {
           <Panel title="Details">
             <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {item.weight != null && (
-                <Stat label="Weight">{formatNumber(item.weight, 2)}</Stat>
+                <Stat label="Weight">{formatNumber(item.weight, 3)}</Stat>
               )}
               {!!item.sell && (
-                <Stat label="Sell value">{formatNumber(item.sell)}</Stat>
+                <Stat label="Sell value">{formatNumber(item.sell, 2)}</Stat>
               )}
               {showTech && tech && (
                 <Stat label="Unlocked by">
                   <Link
-                    to={`/technology?q=${encodeURIComponent(tech.name)}`}
+                    to={`/technology#${tech.id}`}
                     className="hover:underline"
                   >
                     {tech.name}{' '}
@@ -189,7 +189,7 @@ function ItemDetail({ item }: { item: Item }) {
                           key={c.key}
                           className="px-2 py-2 text-right font-display text-lg font-bold"
                         >
-                          {formatNumber(g[c.key] as number | undefined)}
+                          {formatNumber(g[c.key] as number | undefined, 2)}
                         </td>
                       ))}
                       {hasEffect && (

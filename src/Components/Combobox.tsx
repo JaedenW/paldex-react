@@ -40,6 +40,7 @@ export default function Combobox<T>({
   const [open, setOpen] = React.useState(false);
   const [index, setIndex] = React.useState(0);
   const wrapRef = React.useRef<HTMLDivElement>(null);
+  const listRef = React.useRef<HTMLUListElement>(null);
   const items = React.useMemo(
     () => (query.trim() ? suggest(query) : []),
     [query, suggest]
@@ -57,6 +58,11 @@ export default function Combobox<T>({
       document.removeEventListener('touchstart', onDown);
     };
   }, [open]);
+
+  React.useEffect(() => {
+    if (open)
+      listRef.current?.children[index]?.scrollIntoView({ block: 'nearest' });
+  }, [index, open]);
 
   const pick = (item: T | undefined) => {
     if (item === undefined) return;
@@ -76,20 +82,30 @@ export default function Combobox<T>({
     } else if (e.key === 'Enter' && open) {
       e.preventDefault();
       pick(items[index]);
-    } else if (e.key === 'Escape') {
+    } else if (e.key === 'Escape' || e.key === 'Tab') {
       setOpen(false);
     }
   };
 
   const listId = `${id}-list`;
+  // with nothing typed there is only the hint to show, if there is one
+  const showing = open && (!!query.trim() || !!emptyHint);
   return (
-    <div ref={wrapRef} className={cn('relative', className)}>
+    <div
+      ref={wrapRef}
+      onBlur={(e) => {
+        // nothing takes focus when the list's scrollbar is pressed
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          setOpen(false);
+      }}
+      className={cn('relative', className)}
+    >
       <input
         id={inputId}
         type="text"
         role="combobox"
         aria-label={label}
-        aria-expanded={open}
+        aria-expanded={showing}
         aria-controls={listId}
         aria-autocomplete="list"
         aria-describedby={`${id}-current`}
@@ -127,8 +143,9 @@ export default function Combobox<T>({
           </>
         )}
       </div>
-      {open && (
+      {showing && (
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
           aria-label={`${label} suggestions`}

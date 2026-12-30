@@ -52,6 +52,7 @@ const SORTS = {
   },
 } as const;
 type SortKey = keyof typeof SORTS;
+const SORT_KEYS = Object.keys(SORTS);
 
 const PAGE_SIZE = 72;
 
@@ -59,10 +60,13 @@ export default function PaldexPage() {
   useDocumentTitle();
   const [query, setQuery] = useQueryState('q');
   const [elementParam, setElementParam] = useQueryState('el');
-  const [work, setWork] = useQueryState('work');
-  const [sort, setSort] = useQueryState('sort', 'number');
-  const [view, setView] = useQueryState('view', 'grid');
-  const [variants, setVariants] = useQueryState('variants', 'show');
+  const [work, setWork] = useQueryState('work', '', WORK_TYPES);
+  const [sort, setSort] = useQueryState('sort', 'number', SORT_KEYS);
+  const [view, setView] = useQueryState('view', 'grid', ['grid', 'list']);
+  const [variants, setVariants] = useQueryState('variants', 'show', [
+    'show',
+    'hide',
+  ]);
 
   const selected = React.useMemo(
     () =>
@@ -89,7 +93,7 @@ export default function PaldexPage() {
       .filter((p) => selected.every((e) => p.elements.includes(e)))
       .filter((p) => !work || (p.work[work as WorkType] ?? 0) > 0)
       .filter((p) => variants === 'show' || !/[A-Z]$/.test(p.number))
-      .sort((SORTS[sort as SortKey] ?? SORTS.number).cmp);
+      .sort(SORTS[sort as SortKey].cmp);
   }, [query, selected, work, sort, variants]);
 
   const { limit, hasMore, sentinelRef, showAll } = useInfiniteScroll(

@@ -4,6 +4,7 @@
 //   npm run scrape                     everything
 //   npm run scrape -- --refresh        everything, downloaded afresh
 //   npm run scrape:gear -- --no-images one part, with its flags
+//   npm run scrape -- --refresh-images fetches pictures we already have again
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import * as prettier from 'prettier';
@@ -19,7 +20,7 @@ type Part = keyof typeof PARTS;
 const order = Object.keys(PARTS) as Part[];
 
 const args = process.argv.slice(2);
-const FLAGS = ['--refresh', '--no-images'];
+const FLAGS = ['--refresh', '--no-images', '--refresh-images'];
 const unknown = args.filter(
   (a) => !FLAGS.includes(a) && !order.includes(a as Part)
 );

@@ -138,7 +138,9 @@ export function planCrafting(
   const demand = new Map<string, number>([[target, qty]]);
   const steps: CraftStep[] = [];
   const raw = new Map<string, number>();
+  const done = new Set<string>();
   for (const name of order) {
+    done.add(name);
     const needed = demand.get(name) ?? 0;
     const pick = chosen.get(name);
     if (!pick) {
@@ -157,8 +159,11 @@ export function planCrafting(
       variants: pick.variants,
       variantIndex: pick.index,
     });
-    for (const ing of recipe.ingredients)
-      demand.set(ing.name, (demand.get(ing.name) ?? 0) + batches * ing.qty);
+    for (const ing of recipe.ingredients) {
+      // in a recipe loop, what leads back has to be had already
+      const into = done.has(ing.name) ? raw : demand;
+      into.set(ing.name, (into.get(ing.name) ?? 0) + batches * ing.qty);
+    }
   }
 
   // `order` runs from the target down; crafting runs the other way
@@ -222,12 +227,15 @@ export function flowLayout(plan: CraftPlan): FlowLayout {
     );
 
   const nodes: FlowNode[] = [
-    ...plan.raw.map((r): FlowNode => ({
-      id: r.name,
-      kind: 'raw',
-      qty: r.qty,
-      tier: 0,
-    })),
+    // each name has one box: in a loop, the one for making it
+    ...plan.raw
+      .filter((r) => !plan.steps.some((s) => s.product === r.name))
+      .map((r): FlowNode => ({
+        id: r.name,
+        kind: 'raw',
+        qty: r.qty,
+        tier: 0,
+      })),
     ...plan.steps.map((s): FlowNode => ({
       id: s.product,
       kind: 'craft',

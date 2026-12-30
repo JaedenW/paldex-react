@@ -43,13 +43,20 @@ const RING = '#fde047';
 
 // Pal pictures for Alpha and predator markers, shared by every map
 const icons = new Map<string, HTMLImageElement | undefined>();
+// maps waiting for a picture, by Pal: two can be drawn while it loads
+const waiting = new Map<string, Set<() => void>>();
 function icon(id: string, onLoad: () => void) {
-  if (icons.has(id)) return icons.get(id); // undefined until it has loaded
+  if (icons.has(id)) {
+    waiting.get(id)?.add(onLoad);
+    return icons.get(id); // undefined until it has loaded
+  }
   icons.set(id, undefined);
+  waiting.set(id, new Set([onLoad]));
   const img = new Image();
   img.onload = () => {
     icons.set(id, img);
-    onLoad();
+    waiting.get(id)?.forEach((redraw) => redraw());
+    waiting.delete(id);
   };
   img.src = palIcon({ id });
   return undefined;
@@ -213,7 +220,14 @@ const WorldMap = React.forwardRef<
       labelZoom: nameAt,
       pin: pinned,
     } = live.current;
+    // sized here, as the pixel ratio can change while the box stays the same
     const dpr = window.devicePixelRatio || 1;
+    const cw = Math.round(s.w * dpr);
+    const ch = Math.round(s.h * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = BACKGROUND;
     ctx.fillRect(0, 0, s.w, s.h);
@@ -407,11 +421,18 @@ const WorldMap = React.forwardRef<
     [minSpan, requestDraw]
   );
 
+  // where a flight is heading, so that quick presses of a zoom button add up
+  const flyingTo = React.useRef<View | undefined>(undefined);
+  const stopFlying = React.useCallback(() => {
+    cancelAnimationFrame(flyRef.current);
+    flyingTo.current = undefined;
+  }, []);
+
   /** The view after zooming by `factor` around a point on the screen */
   const zoomed = React.useCallback(
-    (factor: number, sx: number, sy: number) =>
+    (factor: number, sx: number, sy: number, from = viewRef.current) =>
       zoomAround(
-        viewRef.current,
+        from,
         sizeRef.current,
         factor,
         sx,
@@ -432,6 +453,8 @@ const WorldMap = React.forwardRef<
         sizeRef.current,
         minSpan
       );
+      flyingTo.current = target;
+      setHover(undefined); // the marker it pointed at is moving
       const start = performance.now();
       const reduce = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
@@ -450,6 +473,7 @@ const WorldMap = React.forwardRef<
           span,
         });
         if (t < 1) flyRef.current = requestAnimationFrame(step);
+        else flyingTo.current = undefined;
       };
       flyRef.current = requestAnimationFrame(step);
     },
@@ -464,7 +488,7 @@ const WorldMap = React.forwardRef<
       fit: (points) => fly(fitFree(points)),
       zoomBy: (factor) => {
         const s = sizeRef.current;
-        fly(zoomed(factor, s.w / 2, s.h / 2));
+        fly(zoomed(factor, s.w / 2, s.h / 2, flyingTo.current));
       },
       reset: () => fly(fitFree()),
     }),
@@ -480,12 +504,6 @@ const WorldMap = React.forwardRef<
       const first = sizeRef.current.w === 0;
       const prev = sizeRef.current;
       sizeRef.current = next;
-      const canvas = canvasRef.current;
-      if (canvas) {
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.round(next.w * dpr);
-        canvas.height = Math.round(next.h * dpr);
-      }
       if (first && next.w > 0) {
         viewRef.current = clampView(
           initialView ?? fitFree(),
@@ -525,7 +543,14 @@ const WorldMap = React.forwardRef<
     fullRequested.current = false;
     window.clearTimeout(notifyTimer.current); // a view on the old map means nothing here
     if (shownMap.current !== map && sizeRef.current.w > 0) {
-      viewRef.current = fitFree();
+      stopFlying(); // to a place on the old map
+      setHover(undefined);
+      viewRef.current = clampView(
+        fitFree(),
+        map.bounds,
+        sizeRef.current,
+        minSpan
+      );
     }
     shownMap.current = map;
     let cancelled = false;
@@ -542,7 +567,7 @@ const WorldMap = React.forwardRef<
     return () => {
       cancelled = true;
     };
-  }, [map, fitFree, requestDraw]);
+  }, [map, minSpan, fitFree, requestDraw, stopFlying]);
 
   React.useEffect(
     () => requestDraw(),
@@ -565,12 +590,18 @@ const WorldMap = React.forwardRef<
     const onWheel = (e: WheelEvent) => {
       if (!awakeRef.current) return; // let the page scroll past
       e.preventDefault();
-      cancelAnimationFrame(flyRef.current);
+      stopFlying();
       setHover(undefined); // the marker it pointed at is moving
       const rect = canvas.getBoundingClientRect();
       setView(
         zoomed(
-          Math.exp(e.deltaY * 0.0016),
+          // some browsers count lines rather than pixels, and a trackpad pinch
+          // arrives as small steps with Ctrl held
+          Math.exp(
+            e.deltaY *
+              (e.deltaMode === 1 ? 16 : 1) *
+              (e.ctrlKey ? 0.01 : 0.0016)
+          ),
           e.clientX - rect.left,
           e.clientY - rect.top
         )
@@ -578,11 +609,12 @@ const WorldMap = React.forwardRef<
     };
     canvas.addEventListener('wheel', onWheel, { passive: false });
     return () => canvas.removeEventListener('wheel', onWheel);
-  }, [setView, zoomed]);
+  }, [setView, stopFlying, zoomed]);
 
   // pointers: one finger or the mouse pans, two fingers pinch, a quick touch is a tap
   const pointers = React.useRef(new Map<number, [number, number]>());
   const moved = React.useRef(0);
+  const pinched = React.useRef(false); // more than one finger, so not a tap
   const local = (e: React.PointerEvent): [number, number] => {
     const rect = e.currentTarget.getBoundingClientRect();
     return [e.clientX - rect.left, e.clientY - rect.top];
@@ -606,7 +638,8 @@ const WorldMap = React.forwardRef<
   React.useEffect(() => {
     if (!inPage || !awake) return;
     const onDown = (e: PointerEvent) => {
-      if (wrapRef.current?.contains(e.target as Node)) return;
+      // the buttons over the map are beside it, in the box it is in
+      if (wrapRef.current?.parentElement?.contains(e.target as Node)) return;
       awakeRef.current = false;
       setAwake(false);
     };
@@ -615,9 +648,11 @@ const WorldMap = React.forwardRef<
   }, [inPage, awake]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    cancelAnimationFrame(flyRef.current);
+    if (e.button !== 0) return;
+    stopFlying();
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, local(e));
+    pinched.current = pointers.current.size > 1;
     moved.current = 0;
   };
   const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -627,6 +662,9 @@ const WorldMap = React.forwardRef<
       const [wx, wy] = toWorld(viewRef.current, s, pos[0], pos[1]);
       coordsRef.current.textContent = formatCoords(wx, wy);
     }
+    // let go somewhere we weren't told about
+    if (e.pointerType === 'mouse' && e.buttons === 0)
+      pointers.current.delete(e.pointerId);
     const prev = pointers.current.get(e.pointerId);
     if (!prev) {
       // hovering with a mouse
@@ -669,7 +707,11 @@ const WorldMap = React.forwardRef<
     }
   };
   const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const wasTap = pointers.current.size === 1 && moved.current < 6;
+    const wasTap =
+      pointers.current.has(e.pointerId) &&
+      pointers.current.size === 1 &&
+      !pinched.current &&
+      moved.current < 6;
     pointers.current.delete(e.pointerId);
     if (wasTap) {
       if (!awake) wake(true);
@@ -693,6 +735,7 @@ const WorldMap = React.forwardRef<
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // the browser's shortcuts
     const v = viewRef.current;
     const step = v.span * 0.12;
     const s = sizeRef.current;
@@ -712,7 +755,7 @@ const WorldMap = React.forwardRef<
     const run = keys[e.key];
     if (run) {
       e.preventDefault();
-      cancelAnimationFrame(flyRef.current);
+      stopFlying();
       setHover(undefined);
       run();
     }
@@ -723,7 +766,7 @@ const WorldMap = React.forwardRef<
       ref={wrapRef}
       role="application"
       tabIndex={0}
-      aria-label={`${map.name} map. Arrow keys pan, plus and minus zoom, zero shows the whole map. Use search and the layers panel to find places.`}
+      aria-label={`${map.name} map. Arrow keys pan, plus and minus zoom, zero shows the whole map.${inPage ? '' : ' Use search and the layers panel to find places.'}`}
       onKeyDown={onKeyDown}
       style={{ backgroundColor: BACKGROUND }}
       className={cn(
@@ -769,8 +812,15 @@ const WorldMap = React.forwardRef<
       {hover && (
         <div
           role="tooltip"
-          className="pointer-events-none absolute z-10 max-w-60 -translate-x-1/2 -translate-y-full rounded-lg bg-pw-deep/95 px-2.5 py-1.5 text-xs text-white shadow-lift ring-1 ring-white/15"
-          style={{ left: hover.x, top: hover.y - 16 }}
+          className={cn(
+            'pointer-events-none absolute z-10 max-w-60 -translate-x-1/2 rounded-lg bg-pw-deep/95 px-2.5 py-1.5 text-xs text-white shadow-lift ring-1 ring-white/15',
+            // below the marker when there is no room above it
+            hover.y > 72 && '-translate-y-full'
+          )}
+          style={{
+            left: `clamp(7.5rem, ${hover.x}px, calc(100% - 7.5rem))`,
+            top: hover.y > 72 ? hover.y - 16 : hover.y + 16,
+          }}
         >
           <span className="font-semibold">{hover.marker.name}</span>
           <span className="block text-white/60">

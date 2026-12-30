@@ -18,9 +18,10 @@ export default function PalImage({
   className?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
-  const [prevSrc, setPrevSrc] = React.useState(pal.id);
-  if (prevSrc !== pal.id) {
-    setPrevSrc(pal.id);
+  const src = variant === 'art' ? palArt(pal) : palIcon(pal);
+  const [prevSrc, setPrevSrc] = React.useState(src);
+  if (prevSrc !== src) {
+    setPrevSrc(src);
     setFailed(false);
   }
 
@@ -45,7 +46,7 @@ export default function PalImage({
   }
   return (
     <img
-      src={variant === 'art' ? palArt(pal) : palIcon(pal)}
+      src={src}
       alt=""
       loading="lazy"
       onError={() => setFailed(true)}

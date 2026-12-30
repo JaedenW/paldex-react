@@ -18,7 +18,7 @@ import NotFoundPage from './NotFoundPage';
 export default function WorkPage() {
   const { type } = useParams();
   const work = workFromId(type);
-  useDocumentTitle(work ?? 'Work suitability');
+  useDocumentTitle(work ?? (type ? 'Not found' : 'Work suitability'));
 
   if (type && !work) return <NotFoundPage />;
   if (!work) {

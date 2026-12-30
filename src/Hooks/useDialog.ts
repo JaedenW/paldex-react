@@ -1,6 +1,7 @@
 import React from 'react';
 
 let openDialogs = 0;
+let overflow = '';
 
 /**
  * What a dialog drawn outside #root needs while it is open: Escape closes it,
@@ -19,13 +20,21 @@ export function useDialog(onClose: () => void) {
 
   React.useEffect(() => {
     const root = document.getElementById('root');
-    openDialogs++;
+    if (openDialogs++ === 0) {
+      overflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden'; // the page behind stays put
+    }
     if (root) root.inert = true;
     return () => {
       openDialogs--;
       if (openDialogs > 0) return; // another dialog took over
+      document.body.style.overflow = overflow;
       if (root) root.inert = false;
-      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+      // opened from the phone menu, which has closed since: back to its button
+      const target = opener?.isConnected
+        ? opener
+        : document.querySelector('#root [aria-haspopup="dialog"]');
+      if (target instanceof HTMLElement) target.focus({ preventScroll: true });
     };
   }, [opener]);
 }
